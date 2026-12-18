@@ -11,17 +11,19 @@ mkdir my-vela-app
 cd my-vela-app
 npm init -y
 npm pkg set license=GPL-3.0-or-later
-npm install --save-dev https://github.com/heDuke/vela-wear-m3/releases/download/v0.1.0/vela-wear-m3-0.1.0.tgz aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
+npm install --save-dev vela-wear-m3@0.2.0 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
 ```
 
-如果已经下载 tarball，可把上面的 URL 替换为它的本地绝对路径。Windows 路径带空格时加引号。库未发布 npm registry，不要直接运行 `npm install vela-wear-m3`。
+运行 `npx vela-wear-m3 --version`，应显示 `0.2.0`。可在 [npm 版本页](https://www.npmjs.com/package/vela-wear-m3/v/0.2.0) 查看包信息。
 
-## 2. 复制并生成最小示例
+## 2. 初始化并生成最小示例
+
+`init` 只创建模板目录，目标已存在时拒绝写入。默认创建 minimal 示例。可改用 `npx vela-wear-m3 init --example media` 初始化媒体示例，或用 `--out` 选择新的模板目录，再用 `gen --input` 指向该目录。
 
 继续在 `my-vela-app` 执行：
 
 ```sh
-node -e "require('fs').cpSync('node_modules/vela-wear-m3/examples/minimal/template','template',{recursive:true,errorOnExist:true,force:false})"
+npx vela-wear-m3 init
 npx vela-wear-m3 gen --input template --out src --device round --animation basic
 ```
 
@@ -86,7 +88,7 @@ export default {
 
 修改 `label` 和 `toggle()` 即可观察业务状态如何连接组件。UI 写在 `<template>` 的 `fun …Screen()` 里，业务状态与回调写在 `<script> export default`。生成器注入所需样式和控制器，并把同名生命周期钩子合并进同一 ViewModel。组件一览见[组件指南](COMPONENTS.md)，生成器及模板语法见 [API 参考](API.md)。
 
-GitHub 预发布 `v0.1.0` tarball 可能仍是旧的 `#component` 模板。Compose DSL（`.m3.tpl`）以本仓库源码为准；从源码接入时在仓库根目录执行 `npm pack ./packages/vela-wear-m3`，把得到的 `.tgz` 装到消费项目。
+GitHub 的 `v0.1.0` 附件是历史版本，不含本教程使用的 `init` 命令。请使用 npm 的 0.2.0 版本。
 
 注意：
 
