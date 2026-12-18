@@ -8,7 +8,7 @@
 
 ## 提供什么
 
-- 27 个注册模板：按钮、卡片、选择控件、数值与分页指示器、时间、列表变换、进度、覆盖层，以及媒体播放页与音量页。
+- 30 个注册模板：按钮、卡片、选择控件、数值与分页指示器、时间、列表变换、进度、覆盖层，以及媒体播放页与音量页。
 - `round`、`pro`、`band10`、`band9` 四种布局配置，`basic`／`enhanced` 分别要求最低 API 1／API 2。
 - 随包图片和 GPL 最小示例；日常生成不依赖 Python、Chrome、字体下载或父仓库 Demo。
 - CLI 与 CommonJS 接口，分别用于项目构建脚本和工具集成。
@@ -25,11 +25,20 @@ const result = generate({
 console.log(result.device, result.images)
 ```
 
-首次接入请按[完整教程](docs/GETTING-STARTED.md)准备模板与工具链，再执行生成和构建。当前通过 GitHub 预发布 tarball 安装，**尚未发布 npm registry**。
+### 从 npm 安装
+
+在已执行 `npm init -y` 的空项目中安装 [vela-wear-m3@0.2.0](https://www.npmjs.com/package/vela-wear-m3/v/0.2.0) 与构建工具。需要 Node.js 18 及以上，详细步骤见[快速上手](docs/GETTING-STARTED.md)。
+
+```sh
+npm install -D vela-wear-m3@0.2.0 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
+npx vela-wear-m3 init
+npx vela-wear-m3 gen --device round
+npx aiot build
+```
 
 ## 使用前了解
 
-组件是**编译期模板**，不是可直接 `<import>` 的自定义组件。页面在 `.m3.tpl` 里用 `Button` / `ScreenScaffold` 等函数描述 UI，在 `<script>` 里写业务 ViewModel；生成器注入控制器并合并同名钩子。函数名、接线范围与 0.1 未接线的回调见[组件指南](docs/COMPONENTS.md#compose-函数名)。部分控制器保留固定字段和范围。不支持的 Compose 参数会在编译期失败。
+组件是**编译期模板**，不是可直接 `<import>` 的自定义组件。页面在 `.m3.tpl` 里用 `Button` / `ScreenScaffold` 等函数描述 UI，在 `<script>` 里写业务 ViewModel；生成器注入控制器并合并同名钩子。函数名、接线范围与 0.2 未接线的回调见[组件指南](docs/COMPONENTS.md#compose-函数名)。部分控制器保留固定字段和范围。不支持的 Compose 参数会在编译期失败。
 
 只编译可信模板：模板表达式会在构建机器上执行。输出目录默认必须为空或带有生成器标记；后续生成会替换它，不要在里面存放手写文件。详见 [generate() 的覆盖行为](docs/API.md#generateoptions)。
 
