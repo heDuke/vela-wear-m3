@@ -6,7 +6,11 @@
 
 为圆屏、矩形屏（Pro）和胶囊屏手环（band10／band9）提供组件、布局与交互动效，并随附一个使用该库的九页 Demo。
 
-[下载预发布](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.1.0) · [开始接入](packages/vela-wear-m3/docs/GETTING-STARTED.md) · [API 文档](packages/vela-wear-m3/docs/API.md) · [组件指南](packages/vela-wear-m3/docs/COMPONENTS.md) · [AI 开发工具使用声明](#ai-开发工具使用声明)
+[npm 0.2.0](https://www.npmjs.com/package/vela-wear-m3/v/0.2.0) · [快速开始](#快速开始) · [API 文档](packages/vela-wear-m3/docs/API.md) · [组件指南](packages/vela-wear-m3/docs/COMPONENTS.md) · [Demo 下载](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.1.0) · [AI 开发工具使用声明](#ai-开发工具使用声明)
+
+```sh
+npm install -D vela-wear-m3
+```
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="docs/promotion/bandbbs/cover-dark.png">
@@ -32,7 +36,7 @@
 
 ## 组件一览
 
-共 27 个注册模板，用法与最小示例见组件指南：
+共 30 个注册模板，用法与最小示例见组件指南：
 
 | 类别 | 组件（Compose 名 · 锚点仍为注册模板） |
 |---|---|
@@ -69,22 +73,29 @@
 
 ### 作为独立库接入
 
-独立库通过 GitHub 预发布的 tarball 安装，**尚未发布 npm registry**；需要 Node.js 18 及以上。在空目录中依次执行（bash 与 PowerShell 均可）：
+需要 Node.js 18 及以上。以下命令从 npm 安装 [vela-wear-m3@0.2.0](https://www.npmjs.com/package/vela-wear-m3/v/0.2.0) 和构建工具，在新目录中生成圆屏示例并构建 debug 包。
 
 ```sh
 mkdir my-vela-app
 cd my-vela-app
 npm init -y
 npm pkg set license=GPL-3.0-or-later
-npm install --save-dev https://github.com/heDuke/vela-wear-m3/releases/download/v0.1.0/vela-wear-m3-0.1.0.tgz aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
-node -e "require('fs').cpSync('node_modules/vela-wear-m3/examples/minimal/template','template',{recursive:true,errorOnExist:true,force:false})"
+npm install --save-dev vela-wear-m3@0.2.0 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
+npx vela-wear-m3 init
 npx vela-wear-m3 gen --input template --out src --device round --animation basic
 npx aiot build
 ```
 
-`node -e` 一行把库内的 GPL 最小示例复制为你自己的 `template/`，生成结果写入 `src/`（生成目录，勿手改）；构建成功后得到 `dist/com.example.wearm3.debug.0.1.0.rpk`。逐步说明、编写页面与离线准备见[从空目录到首个 debug 包](packages/vela-wear-m3/docs/GETTING-STARTED.md)；生成器与 CLI 见 [API 文档](packages/vela-wear-m3/docs/API.md)。
+`init` 命令把库内的 GPL 最小示例复制为你自己的 `template/`，生成结果写入 `src/`（生成目录，勿手改）；构建成功后得到 `dist/com.example.wearm3.debug.0.1.0.rpk`。逐步说明、编写页面与离线准备见[从空目录到首个 debug 包](packages/vela-wear-m3/docs/GETTING-STARTED.md)；生成器与 CLI 见 [API 文档](packages/vela-wear-m3/docs/API.md)。
 
-v0.1.0 附件早于之后的组件修正。要使用最新源码，在仓库根目录执行 `npm pack ./packages/vela-wear-m3`，再把上面的 URL 换成所得 `.tgz` 的绝对路径。注意：打出的文件名同样是 `vela-wear-m3-0.1.0.tgz`（版本号未变，内容与 Release 附件不同），请放在不同目录，避免与已下载的附件混淆。
+要切换到手环布局，在同一项目中重新生成并构建。以下示例使用 API 2 动效。
+
+```sh
+npx vela-wear-m3 gen --device band10 --animation enhanced
+npx aiot build
+```
+
+已有项目请先备份手写源码。`init` 默认只创建新的 `template/` 目录，`gen` 会替换已标记的生成目录。可用 `--out` 另选输出路径。
 
 ### 运行九页 Demo
 
@@ -127,6 +138,8 @@ npm run build
 逐项令牌、降级方案与无法消除的差异见 [Wear M3 → Vela 映射](docs/wear-m3-vela-mapping.md)，Vela 语法坑点见 [Vela 开发规范](docs/VELA_DEV_SPEC.md)。
 
 ## 当前状态
+
+- npm 0.2.0 已通过空缓存安装、CLI 初始化和 band10 增强版生成验证。安装包 SHA-512 与发布候选包一致，独立项目的 round 基础版 debug RPK 构建通过。
 
 - 四布局 × 两种 API 的生成、构建、tarball 消费、资源和许可完整性均已自动检查。
 - 2026-10-23 版 Demo 的全部页面已在 Vela 官方模拟器（`vela-watch-5.0`，round 与 band10）上完成截图验证（[模拟器截图](docs/screenshots/README.md)，为 10-24 UI 重做前的基线）；10-24 重做后仅 Stepper 在同一模拟器的 round 与 band10 上复测，数据见[映射文档](docs/wear-m3-vela-mapping.md)。Pro、band9 暂无模拟器配置。
