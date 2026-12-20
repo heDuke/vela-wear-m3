@@ -32,10 +32,10 @@ def segment(dr,w,h,sw,a,s,c,gap,diameter=None):
  if s<=g:
   cr=sw/2*s/g;c=ImageColor.getrgb(c)+(round(255*min(1,s/g)),) if isinstance(c,str) else c;q=math.radians(a+s/2);x=w/2+mid*math.cos(q);y=h/2+mid*math.sin(q);ellipse(dr,(x-cr,y-cr,x+cr,y+cr),c)
  else:arc(dr,w/2,h/2,min(w,h)/2,a+g/2,s-g,c,sw)
-def save(im,name,w=None,h=None):
- im=im.resize((max(1,round(w or im.width/S)),max(1,round(h or im.height/S))),Image.Resampling.LANCZOS)
+def save(im,name,w=None,h=None,colors=16,resample=Image.Resampling.LANCZOS):
+ im=im.resize((max(1,round(w or im.width/S)),max(1,round(h or im.height/S))),resample)
  key=hashlib.sha256(str(im.size).encode()+im.tobytes()).hexdigest();uri='/common/img/'+name+'.png'
- im.quantize(colors=16,method=Image.Quantize.FASTOCTREE).save(folder+'/'+name+'.png',optimize=True)
+ im.quantize(colors=colors,method=Image.Quantize.FASTOCTREE).save(folder+'/'+name+'.png',optimize=True)
  return dedup.setdefault(key,uri)
 SW_MS=33;SW_N=14  # androidx SwitchButton: SWITCH_PROGRESS = fastEffectsSpec, COLOR = slowEffectsSpec
 def crit(k,ms):
@@ -88,6 +88,38 @@ def save_sw(im,name):
  if key in dedup:return dedup[key]
  p=pal8(im);p.save(folder+'/'+name+'.png',optimize=True,transparency=p.info['transparency'])
  return dedup.setdefault(key,uri)
+def scroll_assets(d):
+ k=d['k'];px=lambda n:round(n*k);W,H=d['W'],d['H']
+ # ScrollIndicator.kt: convert the 50dp height and (stroke + 3dp) cap-centre gap with asin at the usable radius.
+ R=W/2;stroke=px(6 if W/k>=225 else 5);usable=R-px(2);ra=usable-stroke/2;L=px(50);gap=px(3);tw=stroke+12;hh=L+2*gap+2*stroke+4;frames=[]
+ gap_angle=2*math.asin((stroke+gap)/(2*usable));height_angle=2*math.asin(L/(2*usable));sweep=height_angle+gap_angle
+ th=math.ceil(2*(ra*math.sin(height_angle/2)+stroke/2))+4
+ # Sample geometric pixel centres, not Pillow's inclusive arc bounds. The same circle is used by runtime caps.
+ # Area averaging avoids Lanczos ringing (old opaque thumb edges reached 211 instead of the token's 198).
+ ss=4;radius2=(stroke/2)**2
+ def grid(h):
+  return [(W-tw+(x+.5)/ss-R,(H-h)/2+(y+.5)/ss-R) for y in range(h*ss) for x in range(tw*ss)]
+ def draw_scroll(h,half,color,cut=None):
+  ex=ra*math.cos(half);ey=ra*math.sin(half);pixels=[]
+  for x,y in grid(h):
+   angle=math.atan2(y,x);distance=abs(math.hypot(x,y)-ra)
+   ink=abs(angle)<=half and distance<=stroke/2 or (x-ex)**2+(y-ey)**2<=radius2 or (x-ex)**2+(y+ey)**2<=radius2
+   pixels.append((*color,255) if ink else (0,0,0,255) if cut is not None and abs(angle)<=cut and distance<=stroke/2+2 else (0,0,0,0))
+  im=Image.new('RGBA',(tw*ss,h*ss));im.putdata(pixels);return im
+ save(draw_scroll(th,height_angle/2,(48,48,48)),'scroll_track_arc',tw,th,64,Image.Resampling.BOX)
+ for f in range(30,71):
+  half=(sweep*f/100-gap_angle)/2;cut=(sweep*f/100+gap_angle)/2
+  # Butt-ended eraser stops at the track cap centres; round caps/dots are supplied by siEnds at runtime.
+  # A round eraser extending by (gap + stroke) used to remove an extra full stroke on each side.
+  frames.append(save(draw_scroll(hh,half,(198,198,198),cut),'scroll_'+str(f),tw,hh,64,Image.Resampling.BOX))
+ return {'scroll':frames,'scrollBox':{'w':tw,'h':hh,'x':W-tw,'y':round((H-hh)/2),'L':ra*sweep,'Ra':ra,'sw':stroke,'cx':W/2,'cy':H/2,'sweep':math.degrees(sweep),'gap':math.degrees(gap_angle)}}
+if '--scroll-only' in sys.argv:
+ allmeta=json.load(open(ROOT+'/assets/animations.json',encoding='utf8'))
+ for ident,d in DEV.items():
+  if d['shape']!='circle':continue
+  folder=ROOT+'/assets/'+ident;dedup={};allmeta[ident].update(scroll_assets(d))
+ json.dump(allmeta,open(ROOT+'/assets/animations.json','w',encoding='utf8'),indent=1)
+ print('ScrollIndicator assets generated');sys.exit(0)
 allmeta={}
 for ident,d in DEV.items():
  k=d['k'];px=lambda n:round(n*k);W,H=d['W'],d['H'];pill=d['shape']=='pill';folder=ROOT+'/assets/'+ident;os.makedirs(folder,exist_ok=True);dedup={};m={}
@@ -188,12 +220,7 @@ for ident,d in DEV.items():
   if len(out)>1:line(dr,out,P,px(34*1.05556/10))
   frames.append(save(im,'check_draw_'+str(i)))
  m['check']=frames
- if d['shape']=='circle':
-  R=W/2;stroke=px(6 if W/k>=225 else 5);ra=R-px(2)-stroke/2;L=px(50);gap=px(3);tw=stroke+12;hh=L+2*gap+2*stroke+4;frames=[]
-  for f in range(30,71):
-   im,dr=canvas(W,H);length=L*f/100;half=math.degrees(max(0,length-stroke)/(2*ra));arc(dr,R,R,ra+stroke/2,-half-math.degrees((gap+stroke)/ra),2*half+2*math.degrees((gap+stroke)/ra),'#000000',stroke+2);arc(dr,R,R,ra+stroke/2,-half,2*half,'#C6C6C6',stroke)
-   im=im.crop((round((W-tw)*S),round((R-hh/2)*S),W*S,round((R+hh/2)*S)));frames.append(save(im,'scroll_'+str(f),tw,hh))
-  m['scroll']=frames;m['scrollBox']={'w':tw,'h':hh,'L':L,'Ra':ra,'sw':stroke}
+ if d['shape']=='circle':m.update(scroll_assets(d))
  # StepperLevelIndicator (androidx LevelIndicator.kt + ScrollIndicator.kt IndicatorImpl/drawCurvedIndicator), every
  # device: arc on the screen-width circle, edgePadding 2dp, stroke 6dp, SweepAngle 72 -> indicatorHeight, total sweep =
  # height sweep + gapSweep(stroke+3dp); fill from the bottom, track above, each piece inset gapSweep/2 with round caps.

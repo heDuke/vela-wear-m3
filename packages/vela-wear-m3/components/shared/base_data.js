@@ -10,6 +10,9 @@
     tt4: '8',
     h24: true,
     siSt: siStyle(SI, 0),
+    // #if round
+    siEnds: siEndStyles(SI, 0),
+    // #endif
     dbg: '',
 
     siVisible: false,

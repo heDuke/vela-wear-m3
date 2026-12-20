@@ -114,6 +114,39 @@ c.state.pick(0);c.advance(70);ok(c.state.radios[1].st.opacity>0&&c.state.radios[
  drag(.2);ok(p.state.pageIndex===0,'under 25% rebound');drag(.3);ok(p.state.pageIndex===1,'over 25% commit');drag(-.3);ok(p.state.pageIndex===0,'backward page owns swipe');drag(-.8);ok(p.state.pageIndex===0,'first-page clamp');p.state.pageIndex=7;p.state.updatePages();drag(.8);ok(p.state.pageIndex===7,'last-page clamp');p.state.togglePageCount();ok(p.state.pageIndex===2,'page count clamp');ok(p.state.dots.filter(x=>parseFloat(x.st.width)>0&&x.st.opacity>0).length<=6,'six visible dots');p.state.openHorizontalPager();p.state.pagerStart({touches:[{clientX:width,clientY:100}]});p.state.pagerMove({touches:[{clientX:width*.5,clientY:100}]});p.state.pagerEnd();p.state.doBack();const page=p.state.pageIndex;p.advance(500);ok(p.state.pageIndex===page,'closing demo cancels page settlement');p.state.onHide();ok(p.timers.size===0,'pager cleanup');
  const m=load('motion');m.state.onShow();for(const v of [0,1,5,50,95,100]){m.state.setProgress(v);m.advance(600);ok(m.state.pct===v,'progress '+v)}for(let i=0;i<11;i++)m.state.nextKind();m.state.onHide();ok(m.timers.size===0,'loading cleanup');
  const scroll=load('index');scroll.state.onShow();let calls=0;const apply=scroll.state.applyScroll;scroll.state.applyScroll=()=>{calls++;apply()};for(let i=0;i<180;i++){scroll.state.onScroll({scrollY:i*8});scroll.advance(8)}scroll.advance(100);ok(calls<=48,'scroll coalescing');scroll.state.onHide();ok(scroll.timers.size===0,'scroll cleanup');
+ if(device==='round'){
+  const box=JSON.parse(fs.readFileSync('packages/vela-wear-m3/assets/animations.json','utf8')).round.scrollBox;
+  const helper=require('vm').runInNewContext(scroll.common+'\n({siStyle,siEndStyles})'),SI={round:true,...box};
+  const usable=466/2-4,gap=2*Math.asin(18/(2*usable)),sweep=2*Math.asin(100/(2*usable))+gap;
+  ok(Math.abs(box.gap-gap*180/Math.PI)<1e-6&&Math.abs(box.L-223*sweep)<1e-6,'scroll arc and cap-centre gap use ScrollIndicator.kt asin geometry');
+  for(const f of [.3,.5,.7])for(const p of [0,.02,.1,.25,.5,.75,.9,.98,1]){
+   const ends=helper.siEndStyles(SI,p,f),top=sweep*(1-f)*p,bottom=sweep*(1-f)*(1-p);
+   ok(ends.cutTop.opacity===(top<=gap?1:0)&&ends.cutBottom.opacity===(bottom<=gap?1:0),'scroll suppresses old endpoint caps for short tracks');
+   for(const [name,span]of [['top',top],['bottom',bottom]]){
+    const e=ends[name],radius=6*Math.min(1,span/gap);ok(radius<.25?e.opacity===0:span>gap?e.opacity===1:e.opacity>0&&e.opacity<=1,'scroll '+name+' cap/dot alpha');
+    ok(Math.abs(parseFloat(e.width)-Math.max(1,12*Math.min(1,span/gap)))<=.5,'scroll '+name+' dot shrinks near the endpoint');
+    if(span>gap){const centre=-sweep/2+sweep*((1-f)*p+f/2),tip=centre+(name==='top'?-1:1)*(sweep*f-gap)/2;
+     const x=parseFloat(e.left)+parseFloat(e.width)/2,y=parseFloat(e.top)+parseFloat(e.height)/2;
+     const visibleGap=Math.hypot(x-(233+223*Math.cos(tip)),y-(233+223*Math.sin(tip)))-12;
+     ok(visibleGap>=4.5&&visibleGap<=7,'scroll visible gap = 3dp within physical-pixel rounding, not an extra stroke');}
+   }
+  }
+  const rest=load('index');rest.state.onShow();ok(rest.state.siEnds.top.opacity===0&&rest.state.siEnds.bottom.opacity===1,'first render paints scroll caps');rest.state.onHide();
+  let maxError=0;
+  for(let f=30;f<=70;f++)for(let p=0;p<=100;p++){
+   const fraction=f/100,position=p/100,st=helper.siStyle(SI,position,fraction),rotation=parseFloat(JSON.parse(st.transform).rotate);
+   ok(Number.isInteger(rotation),'scroll gives the native renderer an explicit integer angle');
+   const target=SI.sweep*(1-fraction)*(position-.5)*Math.PI/180,paint=rotation*Math.PI/180,half=(SI.sweep*fraction-SI.gap)*Math.PI/360;
+   for(const end of [-1,0,1])maxError=Math.max(maxError,Math.hypot(parseFloat(st.left)-SI.x+SI.Ra*(Math.cos(paint+end*half)-Math.cos(target+end*half)),parseFloat(st.top)-SI.y+SI.Ra*(Math.sin(paint+end*half)-Math.sin(target+end*half))));
+  }
+  ok(maxError<1,'scroll fractional-angle compensation keeps centre and endpoint geometry within 1px ('+maxError.toFixed(3)+')');
+  ok(JSON.stringify(helper.siStyle(SI,.25,466/1088))===JSON.stringify(helper.siStyle(SI,.25,.43))&&JSON.stringify(helper.siEndStyles(SI,.25,466/1088))===JSON.stringify(helper.siEndStyles(SI,.25,.43)),'thumb bitmap and caps share the same 1% fraction');
+  for(let f=30;f<=70;f++){
+   const im=readPng8('packages/vela-wear-m3/assets/round/scroll_'+f+'.png');let width=0,cx=0,halo=false;
+   for(let y=0;y<im.h;y++)for(let x=0;x<im.w;x++){const c=im.px(x,y);if(c[3]>240&&c[0]>198)halo=true;if(y===im.h/2){const a=c[0]*c[3]/255/198;width+=a;cx+=(x+.5)*a}}
+   ok(!halo,'scroll '+f+' has no Lanczos bright outline');ok(Math.abs(width-12)<.05&&Math.abs(cx/width-14)<.05,'scroll '+f+' bitmap stroke shares the cap radius and pixel-centre convention');
+  }
+ }else ok(!scroll.source.includes('siEnds')&&!scroll.common.includes('siEndStyles'),'straight indicators do not include round-only layers or helpers');
  console.log(device+' '+mode+' verified');
 }
 console.log(checks+' assertions passed');

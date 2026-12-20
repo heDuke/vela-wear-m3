@@ -2,7 +2,8 @@
 // Explicitly not a Vela emulator. Also emits states for all four devices.
 const fs=require('fs'),path=require('path'),http=require('http'),{spawnSync}=require('child_process');
 const {chromium}=require('playwright-core'),{load}=require('./runtime-page');
-const OUT=path.resolve(__dirname,'../docs/screenshots/ui-2026-10-24/previews');
+const scrollOnly=process.argv.includes('--scroll-indicator');
+const OUT=path.resolve(__dirname,scrollOnly?'../docs/screenshots/scroll-indicator-2026-12-20/previews':'../docs/screenshots/ui-2026-10-24/previews');
 const devices=require('vela-wear-m3/tools/devices.json');
 const cases=[
  ['index','home',null,0],['buttons','buttons',null,0],['cards','cards',null,0],
@@ -39,8 +40,8 @@ async function main(){
  try{for(const[id,d]of Object.entries(devices)){
  const r=spawnSync(process.execPath,['tools/gen.js',id,'--animation','enhanced'],{encoding:'utf8'});if(r.status)throw new Error(r.stderr);
  const page=await browser.newPage({viewport:{width:d.W,height:d.H},deviceScaleFactor:1});
- for(const[name,label,action,elapsed,targetSelector]of cases){
- const model=load(name);model.state.onShow();if(action){if(action.startsWith('kind:')){for(let i=0;i<+action.split(':')[1];i++)model.state.nextKind()}else if(action.startsWith('switch:')){for(let i=0;i<+action.split(':')[1];i++)model.state.nextSwitchVariant()}else if(action.startsWith('slider:')){model.state.sliderMode=+action.split(':')[1];model.state.updateSlider()}else model.state[action]();}model.advance(elapsed||1);
+ for(const[name,label,action,elapsed,targetSelector]of (scrollOnly?[["index","scroll-top","scroll:0",1500],["index","scroll-middle","scroll:0.5",1500],["index","scroll-bottom","scroll:1",1500]]:cases)){
+ const model=load(name);let scrollY=0;model.state.onShow();if(action){if(action.startsWith('scroll:')){const rows=JSON.parse(model.source.match(/const PAGE_LAYOUT = (\[[^\n]*\])/)[1]);const height=rows.reduce((sum,row)=>sum+row.height*(row.repeat?(model.state[row.repeat]||[]).length:1),0);scrollY=Math.max(0,height-d.H)*+action.split(':')[1];model.state.onScroll({scrollY});}else if(action.startsWith('kind:')){for(let i=0;i<+action.split(':')[1];i++)model.state.nextKind()}else if(action.startsWith('switch:')){for(let i=0;i<+action.split(':')[1];i++)model.state.nextSwitchVariant()}else if(action.startsWith('slider:')){model.state.sliderMode=+action.split(':')[1];model.state.updateSlider()}else model.state[action]();}model.advance(elapsed||1);
  const state=JSON.parse(JSON.stringify(model.state));model.state.onHide();
  const template=model.source.match(/<template>([\s\S]*?)<\/template>/)[1];
  const css=model.source.match(/<style>([\s\S]*?)<\/style>/)[1];
@@ -91,7 +92,7 @@ async function main(){
  }
  if(targetSelector){const hit=targetSelector.startsWith('switch-state:')?document.querySelectorAll('.switch-row')[+targetSelector.split(':')[1]]:document.querySelector(targetSelector);if(hit){const list=document.querySelector('list');list.scrollTop=hit.getBoundingClientRect().top-list.getBoundingClientRect().top+list.scrollTop-(d.H-hit.offsetHeight)/2;}}
  },{state,elapsed,d,targetSelector});
- await page.evaluate(()=>document.fonts.ready);
+ await page.evaluate(({scrollY,scrollOnly})=>{if(scrollOnly)document.querySelector('list').scrollTop=scrollY;return document.fonts.ready},{scrollY,scrollOnly});
  fs.mkdirSync('out/preview-html',{recursive:true}); fs.writeFileSync(path.join('out/preview-html',id+'_'+label+'.html'),await page.content());
  if(/^switch-k[01]-s[0-3]$/.test(label))await page.locator('.switch-row').nth(+targetSelector.split(':')[1]).screenshot({path:path.join(OUT,id+'_'+label+'.png')});else await page.screenshot({path:path.join(OUT,id+'_'+label+'.png')});
  if(['home','buttons','cards','list','edge','time','switches','dialogs','progress'].includes(label)){

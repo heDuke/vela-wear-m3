@@ -6,7 +6,7 @@
 
 为圆屏、矩形屏（Pro）和胶囊屏手环（band10／band9）提供组件、布局与交互动效，并随附一个使用该库的九页 Demo。
 
-[npm 0.2.0](https://www.npmjs.com/package/vela-wear-m3/v/0.2.0) · [快速开始](#快速开始) · [API 文档](packages/vela-wear-m3/docs/API.md) · [组件指南](packages/vela-wear-m3/docs/COMPONENTS.md) · [Demo 下载](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.1.0) · [AI 开发工具使用声明](#ai-开发工具使用声明)
+[npm 0.2.1](https://www.npmjs.com/package/vela-wear-m3/v/0.2.1) · [快速开始](#快速开始) · [API 文档](packages/vela-wear-m3/docs/API.md) · [组件指南](packages/vela-wear-m3/docs/COMPONENTS.md) · [Demo 下载](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.1.0) · [AI 开发工具使用声明](#ai-开发工具使用声明)
 
 ```sh
 npm install -D vela-wear-m3
@@ -73,14 +73,14 @@ npm install -D vela-wear-m3
 
 ### 作为独立库接入
 
-需要 Node.js 18 及以上。以下命令从 npm 安装 [vela-wear-m3@0.2.0](https://www.npmjs.com/package/vela-wear-m3/v/0.2.0) 和构建工具，在新目录中生成圆屏示例并构建 debug 包。
+需要 Node.js 18 及以上。以下命令从 npm 安装 [vela-wear-m3@0.2.1](https://www.npmjs.com/package/vela-wear-m3/v/0.2.1) 和构建工具，在新目录中生成圆屏示例并构建 debug 包。
 
 ```sh
 mkdir my-vela-app
 cd my-vela-app
 npm init -y
 npm pkg set license=GPL-3.0-or-later
-npm install --save-dev vela-wear-m3@0.2.0 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
+npm install --save-dev vela-wear-m3@0.2.1 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
 npx vela-wear-m3 init
 npx vela-wear-m3 gen --input template --out src --device round --animation basic
 npx aiot build
@@ -140,6 +140,7 @@ npm run build
 ## 当前状态
 
 - npm 0.2.0 已通过空缓存安装、CLI 初始化和 band10 增强版生成验证。安装包 SHA-512 与发布候选包一致，独立项目的 round 基础版 debug RPK 构建通过。
+- 2026-12-20：修正圆屏 ScrollIndicator 的过大间隔、旋转与端帽错位及额外亮边，保留 Wear M3 的 3dp 间隙；已在 AIoT IDE 的 Xiaomi S4 模拟器核对列表顶部、中段和底部，见[实测截图与验证记录](docs/screenshots/scroll-indicator-2026-12-20/README.md)。
 
 - 四布局 × 两种 API 的生成、构建、tarball 消费、资源和许可完整性均已自动检查。
 - 2026-10-23 版 Demo 的全部页面已在 Vela 官方模拟器（`vela-watch-5.0`，round 与 band10）上完成截图验证（[模拟器截图](docs/screenshots/README.md)，为 10-24 UI 重做前的基线）；10-24 重做后仅 Stepper 在同一模拟器的 round 与 band10 上复测，数据见[映射文档](docs/wear-m3-vela-mapping.md)。Pro、band9 暂无模拟器配置。

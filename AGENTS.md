@@ -177,3 +177,9 @@ box 上的环境（Linux x86_64；不随包提供，SDK ≈ 3.4 GB + AVD ≈ 1 G
 - 消费页默认 `.m3.tpl`：UI 用 `ScreenScaffold` / `TransformingLazyColumn` / `Button` 等函数，逻辑仍在页面 `export default`。生成器 `compileM3` 注入控制器并合并钩子，输出仍是普通 UX，不是 Vela 自定义组件，也不是 Android Compose。
 - 编译器在 `packages/vela-wear-m3/tools/compose.js`。不支持 `modifier` / `colors` / `shape` 等 Compose 参数。`#component` 仍是内部展开格式，文档用例保留供校验。
 - 验证：`node packages/vela-wear-m3/tools/compose-test.js`，`node tools/verify.js`，`npm run test:library`。
+
+## 17. 2026-12-20 圆屏 ScrollIndicator 实测
+
+- 本机 AIoT IDE 的 `xiaomi_s4`／`vela-pre-4.0`／API 1 release 上，小数角图片旋转的结果接近整数角，曾与按小数角定位的轨道端帽错开约 2px；当前用整数旋转加物理像素位置补偿，并统一到 PNG 的 1% 比例档。此观察不能推断为所有 Vela 镜像或真机的限制。
+- 圆弧与圆头统一像素中心；圆弧 PNG 使用面积平均，避免 LANCZOS 的亮边溢出。默认间隙仍为官方 3dp；不要通过改成 2dp 掩盖圆头或定位错误。
+- androidx 的 `position_indicator_round_size_medium_position_mid_emulator.png` 是 4dp 描边／250dp 屏宽的测试图，不能直接作为默认 6dp／233dp 的同参数验收图。来源、原生三位置截图和四设备预览见 `docs/screenshots/scroll-indicator-2026-12-20/README.md`。

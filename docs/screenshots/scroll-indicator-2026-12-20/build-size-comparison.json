@@ -1,0 +1,183 @@
+{
+  "date": "2026-12-20",
+  "timezone": "Asia/Shanghai",
+  "baseline": "当前 HEAD 的独立临时副本；同一 Node、toolkit、证书与消费模板",
+  "rows": [
+    {
+      "device": "round",
+      "api": 1,
+      "mode": "debug",
+      "file": "out/velam3demo-round-api1-debug.rpk",
+      "before": 542099,
+      "after": 540371,
+      "delta": -1728,
+      "warnings": 0,
+      "sha256": "ae7df951626bf339ae2c7eb8f5b489115f228e931be0b1f69140334ab08cbce5"
+    },
+    {
+      "device": "round",
+      "api": 1,
+      "mode": "release",
+      "file": "out/velam3demo-round-api1-release.rpk",
+      "before": 495126,
+      "after": 491777,
+      "delta": -3349,
+      "warnings": 0,
+      "sha256": "2686c999200a095532da1171570cc3aa958d20ee3316f44e8cac69338eb684a2"
+    },
+    {
+      "device": "round",
+      "api": 2,
+      "mode": "debug",
+      "file": "out/velam3demo-round-api2-debug.rpk",
+      "before": 671203,
+      "after": 669466,
+      "delta": -1737,
+      "warnings": 0,
+      "sha256": "b51df571212449ca6eb1e7237ceae1bf00b50da1a8a34709bb9dc16a9912d498"
+    },
+    {
+      "device": "round",
+      "api": 2,
+      "mode": "release",
+      "file": "out/velam3demo-round-api2-release.rpk",
+      "before": 623864,
+      "after": 620504,
+      "delta": -3360,
+      "warnings": 0,
+      "sha256": "921eee076b23b3377667d3f7a1d3c66747bc38ef1fadf8116842908bf6f25f63"
+    },
+    {
+      "device": "band10",
+      "api": 1,
+      "mode": "debug",
+      "file": "out/velam3demo-band10-api1-debug.rpk",
+      "before": 463064,
+      "after": 462521,
+      "delta": -543,
+      "warnings": 0,
+      "sha256": "d8f7c84b0b6fa873240f492718352d4a0a275755600d7dfa630ecee7141063e2"
+    },
+    {
+      "device": "band10",
+      "api": 1,
+      "mode": "release",
+      "file": "out/velam3demo-band10-api1-release.rpk",
+      "before": 415516,
+      "after": 415289,
+      "delta": -227,
+      "warnings": 0,
+      "sha256": "604858945cd40db42c11053c460de94bea86ff14682af69eb47870c007d43ab4"
+    },
+    {
+      "device": "band10",
+      "api": 2,
+      "mode": "debug",
+      "file": "out/velam3demo-band10-api2-debug.rpk",
+      "before": 569001,
+      "after": 568467,
+      "delta": -534,
+      "warnings": 0,
+      "sha256": "8125d631e3ac5f241cbd21d90acd8cc9a7276e42a9a816dbd7eff4303946c496"
+    },
+    {
+      "device": "band10",
+      "api": 2,
+      "mode": "release",
+      "file": "out/velam3demo-band10-api2-release.rpk",
+      "before": 521116,
+      "after": 520884,
+      "delta": -232,
+      "warnings": 0,
+      "sha256": "1994d801833c2576ec76f45ead4a4038bc80a948f99843134b5626d5be3c4aa5"
+    },
+    {
+      "device": "pro",
+      "api": 1,
+      "mode": "debug",
+      "file": "out/velam3demo-pro-api1-debug.rpk",
+      "before": 508172,
+      "after": 507638,
+      "delta": -534,
+      "warnings": 0,
+      "sha256": "bc3c07b899abd8b00228594efdcf552e3b1f4c5b1a4cea65564edcd78d5f47d6"
+    },
+    {
+      "device": "pro",
+      "api": 1,
+      "mode": "release",
+      "file": "out/velam3demo-pro-api1-release.rpk",
+      "before": 461332,
+      "after": 461087,
+      "delta": -245,
+      "warnings": 0,
+      "sha256": "6ae0854689257d06c5cd690f0d08086411ae9b75aded93bcfefc7bcc21091c8b"
+    },
+    {
+      "device": "pro",
+      "api": 2,
+      "mode": "debug",
+      "file": "out/velam3demo-pro-api2-debug.rpk",
+      "before": 637754,
+      "after": 637220,
+      "delta": -534,
+      "warnings": 0,
+      "sha256": "ff4aac3da83ce532c458c37ab123fdf85b9177ebc8235746cac625e9a498297b"
+    },
+    {
+      "device": "pro",
+      "api": 2,
+      "mode": "release",
+      "file": "out/velam3demo-pro-api2-release.rpk",
+      "before": 590554,
+      "after": 590320,
+      "delta": -234,
+      "warnings": 0,
+      "sha256": "a34ee72802133171159e6e14a315f72a67cc3c3a51045481729c6f17550309b8"
+    },
+    {
+      "device": "band9",
+      "api": 1,
+      "mode": "debug",
+      "file": "out/velam3demo-band9-api1-debug.rpk",
+      "before": 462716,
+      "after": 462158,
+      "delta": -558,
+      "warnings": 0,
+      "sha256": "725cef56aa2270ebed82da8f435b1c22b0cc448c18873df89b22524fa891df8c"
+    },
+    {
+      "device": "band9",
+      "api": 1,
+      "mode": "release",
+      "file": "out/velam3demo-band9-api1-release.rpk",
+      "before": 415153,
+      "after": 414919,
+      "delta": -234,
+      "warnings": 0,
+      "sha256": "820199018dec08c59b45c69f7e3e7147316d8f8a1b7902134f76f0785d3ebd6a"
+    },
+    {
+      "device": "band9",
+      "api": 2,
+      "mode": "debug",
+      "file": "out/velam3demo-band9-api2-debug.rpk",
+      "before": 567123,
+      "after": 566581,
+      "delta": -542,
+      "warnings": 0,
+      "sha256": "e024f49c53ef790337a86229fef77e4a3f9c8feaea19dc4c93469f920d401f0e"
+    },
+    {
+      "device": "band9",
+      "api": 2,
+      "mode": "release",
+      "file": "out/velam3demo-band9-api2-release.rpk",
+      "before": 519232,
+      "after": 519007,
+      "delta": -225,
+      "warnings": 0,
+      "sha256": "fef99e159118964a55ad334e35e8837b5b58385bf95c5685691aaeec8698dd02"
+    }
+  ]
+}

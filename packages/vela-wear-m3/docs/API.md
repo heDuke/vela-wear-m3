@@ -1,4 +1,4 @@
-# API 参考 · 0.1.0
+# API 参考 · 0.2.1
 
 [快速上手](GETTING-STARTED.md) · [组件与控制器](COMPONENTS.md)
 
@@ -26,9 +26,9 @@ const result = generate({
 
 ### 覆盖行为与信任边界
 
-**不要把手写文件放在输出目录**。空目录可以使用；非空目录默认需要包含 `.vela-wear-m3-output.json` 标记。存在标记，或显式传 `replace: true` 时，整个输出目录会被删除重建，而不只是覆盖同名文件。标记仅判断是否存在，不校验其中内容。
+**不要把手写文件放在输出目录**。空目录可以使用；非空目录默认需要包含 `.vela-wear-m3-output.json` 标记。存在标记，或显式传 `replace: true` 时，整个输出目录会被删除重建，而不只是覆盖同名文件。标记必须是普通 JSON 文件且 generator 为 vela-wear-m3。生成器在临时目录完成编译后才替换输出，编译失败会保留原有输出。
 
-生成器拒绝文件系统根目录、包含输入目录的输出目录，以及位于安装库内部的输出目录。这些检查不替代调用者的路径确认；请使用独立目录，不使用符号链接作为输入／输出边界。`replace` 不是沙箱或数据备份机制，CLI 不提供这个开关。
+生成器拒绝文件系统根目录、与输入目录或安装库重叠的目录、当前工作目录及其上级目录、作为输出的符号链接。这些检查不替代调用者的路径确认；请使用独立目录，不使用符号链接作为输入／输出边界。`replace` 不是沙箱或数据备份机制，CLI 不提供这个开关。
 
 模板表达式通过 JavaScript `Function` 在构建进程中执行，**只编译可信模板和绑定**。模板生成可能在写入部分结果之后失败；修复源文件再重新生成，不将失败目录视为可用产物。
 
@@ -74,7 +74,7 @@ console.log(Object.keys(components))
 console.log(devices.band10.W, devices.band10.H)
 ```
 
-`components` 是 `components/registry.json` 的对象：键为组件名，值含 `template`（包内模板路径）、`defaults`（默认绑定对象）、`styles`（登记的样式片段数组）。空 `styles` **不表示组件无需样式**，有些几何样式由构建上下文生成；以组件指南为准。共 27 个注册模板（含 P2 的 media-settings / media-volume-level / media-player）。
+`components` 是 `components/registry.json` 的对象：键为组件名，值含 `template`（包内模板路径）、`defaults`（默认绑定对象）、`styles`（登记的样式片段数组）。空 `styles` **不表示组件无需样式**，有些几何样式由构建上下文生成；以组件指南为准。共 30 个注册模板（含 P2 的 media-settings / media-volume-level / media-player）。
 
 `devices` 是布局配置对象，各项字段包含 `name`（描述文字）、`W`、`H`（物理像素）、`shape`（`circle` / `rect` / `pill`）和 `k`（每 dp 的像素数）。这不是运行时设备探测或兼容机型表。
 
@@ -91,6 +91,9 @@ console.log(devices.band10.W, devices.band10.H)
 
 ```sh
 npx vela-wear-m3 --help
+npx vela-wear-m3 --version
+npx vela-wear-m3 init
+npx vela-wear-m3 init --example media --out media-template
 npx vela-wear-m3 gen --input template --out src --device band10 --animation enhanced
 ```
 
@@ -101,7 +104,7 @@ npx vela-wear-m3 gen --input template --out src --device band10 --animation enha
 | `--device <名称>` | round | device |
 | `--animation <名称>` | basic | animation |
 
-成功向 stdout 打印生成结果 JSON，退出码 0；生成异常向 stderr 打印消息，退出码 1。单独 `--help` 打印用法并退出 0；无命令或不受支持的子命令打印用法并退出 1。帮助用上述独立形式，不使用 `gen --help`。不支持 `--key=value`、CLI `--replace` 或额外子命令；当前解析器不严格拒绝所有未知参数，请按列出的形式使用。
+生成成功向 stdout 打印结果 JSON，失败向 stderr 打印原因并返回 1。无参数、--help 或子命令后的 --help 显示帮助。--version 显示包版本。未知选项、重复选项、缺值、--key=value 和 --replace 均不支持。
 
 ## Compose 风格页面（`.m3.tpl`）
 
@@ -135,7 +138,7 @@ export default {
 
 `ScreenScaffold` 默认注入 TimeText、ScrollIndicator，以及非圆屏返回行。可用 `showBack` / `timeText` / `scrollIndicator` 关闭（布尔，默认 true）。`title` 写入 `pageTitle`（非胶囊屏顶栏；胶囊屏单独一行标题）。`siFrac` 传给滚动指示几何。`Stepper`、`AlertDialog`、`SuccessConfirmationDialog`、`EdgeButton`、分页器作为 Scaffold 的兄弟节点，展开为 list 外覆盖层。
 
-`onClick` 接到 Button / IconButton / CompactButton：方法调用 `{ toggle() }` 编成事件名；简单赋值 `{ flag = true }` 生成页面 setter。lambda 不能写 `if` / `await`。`SwitchButton` 的 `onCheckedChange`、`Slider` 的 `onValueChange`、`Stepper` / 对话框 / `EdgeButton` 上的 Compose 回调在 0.1 **不接线**，仍走控制器方法（`toggleSwitch`、`updateSlider`、`openStepper`、`dlgOn`、`showConfirm`）。函数总表见[组件指南](COMPONENTS.md#compose-函数名)。
+`onClick` 接到 Button / IconButton / CompactButton：方法调用 `{ toggle() }` 编成事件名；简单赋值 `{ flag = true }` 生成页面 setter。lambda 不能写 `if` / `await`。`SwitchButton` 的 `onCheckedChange`、`Slider` 的 `onValueChange`、`Stepper` / 对话框 / `EdgeButton` 上的 Compose 回调在 0.2 **不接线**，仍走控制器方法（`toggleSwitch`、`updateSlider`、`openStepper`、`dlgOn`、`showConfirm`）。函数总表见[组件指南](COMPONENTS.md#compose-函数名)。
 
 库控制器的 `pageShow` / `pageHide` / `onMotionFrame` 等钩子与页面同名方法自动合并。不支持的 Compose 参数（`modifier`、`colors`、`shape` 等）在编译期报错。
 

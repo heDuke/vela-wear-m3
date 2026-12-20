@@ -1,3 +1,5 @@
+> 2026-12-20：准备发布 npm `0.2.1`，包含圆屏 ScrollIndicator 修复；同步纳入 npm 0.2.0 已有的 CLI、类型声明和输出目录保护。该条目更新下文早期“未发布 npm”的历史状态。本轮验证见 [ScrollIndicator 记录](screenshots/scroll-indicator-2026-12-20/README.md)。
+
 # 组件库拆分与 GitHub 发布记录
 
 发布目标：https://github.com/heDuke/vela-wear-m3 。本轮组件库版本 `0.1.0`，Demo 版本 `1.2.0`（versionCode 3）。未向 npm registry 发布，也未自动授予闭源商业许可。

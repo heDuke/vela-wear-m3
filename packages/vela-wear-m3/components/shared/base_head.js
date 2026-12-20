@@ -2,7 +2,11 @@
 // Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 import router from '@system.router'
 import vibrator from '@system.vibrator'
+// #if round
+import { tlcStyle, IDENT, siStyle, siEndStyles, pad2, DEV, scrollFraction, timeGlyphs } from '../../common/m3.js'
+// #else
 import { tlcStyle, IDENT, siStyle, pad2, DEV, scrollFraction, timeGlyphs } from '../../common/m3.js'
+// #endif
 // page-local, non-UI state lives at module level, not in the ViewModel (SPEC §9.2)
 const SI = $[siJs()]
 let clockTimer = null

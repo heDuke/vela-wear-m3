@@ -1,0 +1,41 @@
+{
+  "method": "466px 原图；x∈[442,466), y∈[160,305)；中性色 max-min<10、min>120；以 min(meanRGB/198,1) 为权重，像素中心 (x+.5,y+.5)；角度 atan2(cy-233,cx-233)。中段两轮位置略有不同，不作角度相等比较。",
+  "metrics": [
+    {
+      "version": "第一轮",
+      "state": "top",
+      "angle": -7.906221,
+      "maximumChannel": 214
+    },
+    {
+      "version": "第一轮",
+      "state": "middle",
+      "angle": 0.022894,
+      "maximumChannel": 214
+    },
+    {
+      "version": "第一轮",
+      "state": "bottom",
+      "angle": 8.048726,
+      "maximumChannel": 206
+    },
+    {
+      "version": "本轮",
+      "state": "top",
+      "angle": -8.464598,
+      "maximumChannel": 198
+    },
+    {
+      "version": "本轮",
+      "state": "middle",
+      "angle": -0.25719,
+      "maximumChannel": 198
+    },
+    {
+      "version": "本轮",
+      "state": "bottom",
+      "angle": 8.528659,
+      "maximumChannel": 198
+    }
+  ]
+}

@@ -11,10 +11,10 @@ mkdir my-vela-app
 cd my-vela-app
 npm init -y
 npm pkg set license=GPL-3.0-or-later
-npm install --save-dev vela-wear-m3@0.2.0 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
+npm install --save-dev vela-wear-m3@0.2.1 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
 ```
 
-运行 `npx vela-wear-m3 --version`，应显示 `0.2.0`。可在 [npm 版本页](https://www.npmjs.com/package/vela-wear-m3/v/0.2.0) 查看包信息。
+运行 `npx vela-wear-m3 --version`，应显示 `0.2.1`。可在 [npm 版本页](https://www.npmjs.com/package/vela-wear-m3/v/0.2.1) 查看包信息。
 
 ## 2. 初始化并生成最小示例
 
@@ -88,7 +88,7 @@ export default {
 
 修改 `label` 和 `toggle()` 即可观察业务状态如何连接组件。UI 写在 `<template>` 的 `fun …Screen()` 里，业务状态与回调写在 `<script> export default`。生成器注入所需样式和控制器，并把同名生命周期钩子合并进同一 ViewModel。组件一览见[组件指南](COMPONENTS.md)，生成器及模板语法见 [API 参考](API.md)。
 
-GitHub 的 `v0.1.0` 附件是历史版本，不含本教程使用的 `init` 命令。请使用 npm 的 0.2.0 版本。
+GitHub 的 `v0.1.0` 附件是历史版本，不含本教程使用的 `init` 命令。请使用 npm 的 0.2.1 版本。
 
 注意：
 

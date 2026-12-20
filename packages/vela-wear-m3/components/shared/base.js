@@ -150,6 +150,9 @@
     this.siVisible = maxY > 0
     this.applyScroll()
     this.siSt=siStyle(SI,0,scrollFraction(DEV.H,maxY+DEV.H))
+    // #if round
+    this.siEnds=siEndStyles(SI,0,scrollFraction(DEV.H,maxY+DEV.H))
+    // #endif
   },
   rowBounds(type){return rowRanges[type]||{top:0,bottom:0}},
   onScroll(e){if(!active)return;sy=Math.max(0,Math.min(maxY,e.scrollY));this.cancelPress();scrollDirty=true;this.scheduleScroll()},
@@ -163,7 +166,12 @@
     shownPos+=(scrollGoal-shownPos)*.24
     if(Math.abs(shownPos-scrollGoal)<.001)shownPos=scrollGoal
     const st=siStyle(SI,shownPos,scrollFraction(DEV.H,maxY+DEV.H))
-    if(st.transform!==this.siSt.transform||st.top!==this.siSt.top||st.height!==this.siSt.height)this.siSt=st
+    if(st.transform!==this.siSt.transform||st.left!==this.siSt.left||st.top!==this.siSt.top||st.height!==this.siSt.height){
+      this.siSt=st
+      // #if round
+      this.siEnds=siEndStyles(SI,shownPos,scrollFraction(DEV.H,maxY+DEV.H))
+      // #endif
+    }
     if(scrollDirty||shownPos!==scrollGoal)this.scheduleScroll()
   },
   onTop(){this.onScroll({scrollY:0})},onBottom(){this.onScroll({scrollY:maxY})},

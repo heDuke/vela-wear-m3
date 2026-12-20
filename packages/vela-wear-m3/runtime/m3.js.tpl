@@ -39,13 +39,32 @@ export const IDENT = { transform: JSON.stringify({ scaleX: 1, scaleY: 1 }), opac
 export function siStyle(SI, pos, fraction = 0.3) {
   pos = clamp01(pos)
   const tl = SI.L * fraction
+  // #if round
   if (SI.round) {
-    const along = -SI.L / 2 + tl / 2 + (SI.L - tl) * pos
-    const deg = Math.round((along / SI.Ra) * 18000 / Math.PI) / 100
-    return { transform: JSON.stringify({ rotate: deg + 'deg' }) }
+    const f=Math.round(fraction*100)/100,angle=SI.sweep*(1-f)*(pos-.5),deg=Math.round(angle)
+    const a=angle*Math.PI/180,b=deg*Math.PI/180
+    // The current Vela renderer truncates decimal-degree image rotations. Send an integer explicitly and
+    // compensate its centre in physical pixels; the remaining endpoint error is <1px on the supported device.
+    return {transform:JSON.stringify({rotate:deg+'deg'}),left:SI.x+Math.round(SI.Ra*(Math.cos(a)-Math.cos(b)))+'px',top:SI.y+Math.round(SI.Ra*(Math.sin(a)-Math.sin(b)))+'px'}
   }
+  // #endif
   return { top: Math.round(SI.y0 + (SI.L - tl) * pos) + 'px', height: Math.round(tl) + 'px' }
 }
+
+// #if round
+// ScrollIndicator.kt drawCurvedIndicatorSegment: track caps, or fading/shrinking dots for segments <= gapSweep.
+// The thumb PNG erases only up to these cap centres, so the visible gap stays 3dp instead of an extra stroke.
+export function siEndStyles(SI, pos, fraction = 0.3) {
+  if (!SI.round) return {}
+  fraction=Math.round(fraction*100)/100
+  const start=-SI.sweep/2, top=SI.sweep*(1-fraction)*clamp01(pos), bottom=SI.sweep*(1-fraction)-top
+  const circle=(angle,r,opacity)=>{const a=angle*Math.PI/180,size=Math.max(1,Math.round(2*r)),px=v=>Math.round(v)+'px'
+    return {left:px(SI.cx+SI.Ra*Math.cos(a)-size/2),top:px(SI.cy+SI.Ra*Math.sin(a)-size/2),width:px(size),height:px(size),borderRadius:px(size/2),opacity:r<.25?0:opacity}}
+  const cap=(a,s,end)=>s>SI.gap?circle(a+(end?s-SI.gap/2:SI.gap/2),SI.sw/2,1):circle(a+s/2,SI.sw/2*s/SI.gap,s/SI.gap)
+  return {top:cap(start,top,true),bottom:cap(start+top+SI.sweep*fraction,bottom,false),
+    cutTop:circle(start+SI.gap/2,SI.sw/2+2,top<=SI.gap?1:0),cutBottom:circle(-start-SI.gap/2,SI.sw/2+2,bottom<=SI.gap?1:0)}
+}
+// #endif
 
 export function pad2(n) {
   return n < 10 ? '0' + n : '' + n

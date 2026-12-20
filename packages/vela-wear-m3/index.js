@@ -6,25 +6,20 @@ const META=require('./assets/meta.json'),{C,T}=require('./tools/tokens'),G=requi
 const registry=require('./components/registry.json');
 function contained(base,target){const rel=path.relative(base,target);return rel===''||(!rel.startsWith('..'+path.sep)&&rel!=='..'&&!path.isAbsolute(rel));}
 function componentSource(name,bindings={}){
- const entry=registry[name];if(!entry)throw new Error('Unknown component '+name);
+ if(!Object.hasOwn(registry,name))throw new Error('Unknown component '+name);
+ const entry=registry[name];
  const values={...entry.defaults,...bindings};
  return fs.readFileSync(path.join(ROOT,'components',entry.template),'utf8').trimEnd().replace(/@\{(\w+)\}/g,(_,key)=>{
   if(!(key in values)||typeof values[key]!=='string')throw new Error('Missing string binding '+name+'.'+key);return values[key];
  });
 }
-function prepareOutput(output,input,replace){
- if(output===path.parse(output).root||contained(output,input)||contained(ROOT,output))throw new Error('Unsafe output directory '+output);
- if(fs.existsSync(output)&&fs.readdirSync(output).length){
-  if(!replace&&!fs.existsSync(path.join(output,'.vela-wear-m3-output.json')))throw new Error('Output is not owned by this generator: '+output);
-  fs.rmSync(output,{recursive:true,force:true});
- }
- fs.mkdirSync(output,{recursive:true});
- fs.writeFileSync(path.join(output,'.vela-wear-m3-output.json'),JSON.stringify({generator:'vela-wear-m3'}));
-}
 function generate(options={}){
- const TPL=path.resolve(options.input||'template'),SRC=path.resolve(options.output||'src');
- const id=options.device||'round',d=DEV[id];if(!d)throw new Error('Unknown device '+id);
- const animation=options.animation||'basic';if(!['basic','enhanced'].includes(animation))throw new Error('animation must be basic or enhanced');
+ const {input='template',output='src',device:id='round',animation='basic'}=options;
+ if(typeof input!=='string'||!input.trim()||typeof output!=='string'||!output.trim())throw Error('输入和输出目录不能为空');
+ const TPL=path.resolve(input),target=path.resolve(output);
+ if(typeof id!=='string'||!Object.hasOwn(DEV,id))throw new Error('Unknown device '+id);
+ const d=DEV[id];
+ if(!['basic','enhanced'].includes(animation))throw new Error('animation must be basic or enhanced');
  const extendContext=require('./tools/ui-context');
  const png=n=>{const b=fs.readFileSync(path.join(ROOT,'assets',id,n+'.png'));return [b.readUInt32BE(16),b.readUInt32BE(20)];};
  function resolveInclude(arg){
@@ -166,7 +161,7 @@ function shakeUx(src) {
 }
 
 // ---- run ----
-prepareOutput(SRC,TPL,options.replace===true);
+return require('./tools/output')(target,TPL,options.replace===true,SRC=>{
 const used = new Set();
 (function walk(rel) {
   for (const f of fs.readdirSync(path.join(TPL, rel))) {
@@ -196,7 +191,7 @@ fs.copyFileSync(path.join(ROOT, 'assets', id, 'logo.png'), path.join(SRC, 'commo
 const legal=path.join(SRC,'common','legal','vela-wear-m3');fs.mkdirSync(legal,{recursive:true});
 for(const name of ['LICENSE','NOTICE','THIRD_PARTY_NOTICES.md','DEMO-EXCEPTION.md'])fs.copyFileSync(path.join(ROOT,name),path.join(legal,name+'.txt'));
 fs.cpSync(path.join(ROOT,'licenses'),path.join(legal,'licenses'),{recursive:true});
-return {device:id,animation,output:SRC,images:used.size};
-
+return {device:id,animation,output:target,images:used.size};
+});
 }
 module.exports={generate,componentSource,components:registry,devices:DEV};

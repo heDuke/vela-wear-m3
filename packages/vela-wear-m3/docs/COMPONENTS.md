@@ -1,4 +1,4 @@
-# 组件指南 · 0.1.0
+# 组件指南 · 0.2.1
 
 [从零接入](GETTING-STARTED.md) · [生成器 API 与模板语法](API.md)
 
@@ -40,7 +40,11 @@ Stepper / LevelIndicator 可以独立使用 range.head.js、range.data.js、rang
 
 TimeText 使用公共时间状态，默认分钟边界更新；用 onTick 扩展秒级展示时需用 clockSecondsVisible 限制可见范围。Pro 默认直排，round / band 使用 Arc。独立 Arc 可调用生成上下文的 arcTemplate(false/true)，绑定 clockGlyphs / statusGlyphs。字形度量来自随包资产记录，不可替换 PNG 却保留旧度量。Arc 遵守 Wear M3 MaxSweepAngle 70° 与 edgePadding 2dp；状态+分隔符+时间放不下时整段丢弃状态（保留时间），不做逐字截断。九页 Demo 中 `.arc-row` / `.arc-panel` 为短行内高度（字形行高+边距），弧字绝对定位且 transformOrigin 仍指向表盘圆心；全页顶栏 TimeText 叠层不受影响。TimeText 不绘制实心背景底板（无弧形黑底、无黑色胶囊）；按 Wear M3 行为，页面顶部叠一张 `top_scrim.png` 渐隐遮罩（列表之上、时间字形之下），内容滚到时间下方时渐隐。遮罩由 `tools/top-scrim.py` 按设备生成（Vela 未声明 CSS 渐变支持）：时间字形区上 75% 实黑，向下 smoothstep 渐隐至字形底 +10dp；图片会吞掉该条带内的触摸，因此只覆盖顶部窄条。
 
-ScrollIndicator 使用 siVisible / siSt / siSrc，由 setLayout 和共享滚动调度器更新；不可滚动时隐藏。TLC 列表消费项 items 需有 id / st，tlcBase 在派生布局中自动定位 items 的重复行，tlcOn 控制启停。每项外壳使用 transforming-list-item，参数 style 为当前项样式表达式，content 为可信 Vela 子树。
+ScrollIndicator 使用 siVisible / siSt / siSrc，由 setLayout 和共享滚动调度器更新；不可滚动时隐藏。圆屏另由 siEnds 更新轨道圆头与短段圆点：按 androidx `ScrollIndicator.kt` 的 50dp 高度、5/6dp 描边、3dp 间隙及 2dp 边距，使用 `2·asin(height / (2·usableRadius))` 计算弧角；间隙角包含描边宽度，是圆头中心之间的距离，不能再在黑色遮罩的圆头上重复添加描边。轨道段短于间隙角时，圆点半径和透明度按段长缩小；非圆屏不生成这些图层。仅重绘圆屏资源可执行 `python3 packages/vela-wear-m3/tools/ui-assets.py --scroll-only`（不需要重新生成字形）。
+
+本机 Xiaomi S4／vela-pre-4.0 模拟器的小数角图片旋转结果接近整数角，圆屏因此显式使用整数旋转并以物理像素位置补偿；比例统一到 PNG 的 1% 档，端帽落在同一像素格。圆弧 PNG 用像素中心采样和面积平均，避免与 CSS 圆头的中轴偏差及 LANCZOS 亮边。该适配已在 API 1 release 的顶部、中段、底部核对，尚未验证所有镜像或真机。
+
+TLC 列表消费项 items 需有 id / st，tlcBase 在派生布局中自动定位 items 的重复行，tlcOn 控制启停。每项外壳使用 transforming-list-item，参数 style 为当前项样式表达式，content 为可信 Vela 子树。
 
 进度引入 progress.head.js、progress.data.js、progress.methods.js、motion.css。kind 是 ring / ringThin / ringLarge / indeterminate / seg / segBinary / arcLoading / linear / linearThick / overflow / arc；pct 通常 0–100，overflow 允许超过 100。paintProgress 立即提交；setProgress 动画变化；updateLoading 控制当前可见播放器。模板中的 list-item type=progress 与控制器 rowBounds('progress') 对应，不可改名却不改控制器。显示、隐藏与滚动钩子由控制器管理，禁止额外自动播放循环。
 
@@ -66,7 +70,7 @@ edge-button 使用 ebSt、通用按压方法与 showConfirm 回调。应用不�
 
 ## Compose 函数名
 
-文档只列出当前能编过的函数。`modifier` / `colors` / `shape` 等参数会在编译期失败。lambda 只允许方法调用或简单赋值，不能写 `if` / `await`。`onClick` 接到 Button / IconButton / CompactButton；`SwitchButton` / `Slider` / `Stepper` / 对话框上的 Compose 回调在 0.1 **不接线**，仍走控制器方法。`PlayPauseButton`、`SettingsRow`、`VolumeLevelIndicator` 不能作为独立函数调用（会报 unknown component），由 `PlayerScreen` 内部展开。
+文档只列出当前能编过的函数。`modifier` / `colors` / `shape` 等参数会在编译期失败。lambda 只允许方法调用或简单赋值，不能写 `if` / `await`。`onClick` 接到 Button / IconButton / CompactButton；`SwitchButton` / `Slider` / `Stepper` / 对话框上的 Compose 回调在 0.2 **不接线**，仍走控制器方法。`PlayPauseButton`、`SettingsRow`、`VolumeLevelIndicator` 不能作为独立函数调用（会报 unknown component），由 `PlayerScreen` 内部展开。
 
 | Compose | 注册模板 | 接线 |
 |---|---|---|

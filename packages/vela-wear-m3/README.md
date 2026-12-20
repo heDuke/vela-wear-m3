@@ -27,14 +27,18 @@ console.log(result.device, result.images)
 
 ### 从 npm 安装
 
-在已执行 `npm init -y` 的空项目中安装 [vela-wear-m3@0.2.0](https://www.npmjs.com/package/vela-wear-m3/v/0.2.0) 与构建工具。需要 Node.js 18 及以上，详细步骤见[快速上手](docs/GETTING-STARTED.md)。
+在已执行 `npm init -y` 的空项目中安装 [vela-wear-m3@0.2.1](https://www.npmjs.com/package/vela-wear-m3/v/0.2.1) 与构建工具。需要 Node.js 18 及以上，详细步骤见[快速上手](docs/GETTING-STARTED.md)。
 
 ```sh
-npm install -D vela-wear-m3@0.2.0 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
+npm install -D vela-wear-m3@0.2.1 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
 npx vela-wear-m3 init
 npx vela-wear-m3 gen --device round
 npx aiot build
 ```
+
+## 0.2.1 修复
+
+修复圆屏 ScrollIndicator 的过大间隙、圆头与亮段的位置偏差及边缘亮线。间隙保持 Wear M3 的 3dp；已在 AIoT IDE 的 Xiaomi S4／API 1 release 中核对顶部、中段与底部。四设备双 API 生成及独立包消费通过；其他镜像与真机仍需验证。
 
 ## 使用前了解
 
