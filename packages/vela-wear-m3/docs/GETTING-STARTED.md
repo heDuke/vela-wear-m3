@@ -1,6 +1,6 @@
 # 从空目录到第一个 Vela 包
 
-本教程使用组件库内的 **GPL 最小示例**，不复制非商业的九页 Demo。Node.js 最低 18，推荐 20；以下命令在 PowerShell、bash 中均可逐行执行。
+本教程使用组件库内的 **Apache-2.0 最小示例**，不复制非商业的九页 Demo。Node.js 最低 18，推荐 20；以下命令在 PowerShell、bash 中均可逐行执行。
 
 ## 1. 创建消费项目
 
@@ -10,11 +10,11 @@
 mkdir my-vela-app
 cd my-vela-app
 npm init -y
-npm pkg set license=GPL-3.0-or-later
+npm pkg set license=Apache-2.0
 npm install --save-dev vela-wear-m3@0.2.1 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
 ```
 
-运行 `npx vela-wear-m3 --version`，应显示 `0.2.1`。可在 [npm 版本页](https://www.npmjs.com/package/vela-wear-m3/v/0.2.1) 查看包信息。
+该安装命令使用 Apache-2.0 授权的 [0.2.1 版本](https://www.npmjs.com/package/vela-wear-m3/v/0.2.1)。若从本地源码安装，先在本仓库根目录执行 `npm pack ./packages/vela-wear-m3`，再将安装命令中的 `vela-wear-m3@0.2.1` 替换为所得 tarball 的绝对路径。运行 `npx vela-wear-m3 --version`，应显示 `0.2.1`。
 
 ## 2. 初始化并生成最小示例
 
@@ -88,13 +88,13 @@ export default {
 
 修改 `label` 和 `toggle()` 即可观察业务状态如何连接组件。UI 写在 `<template>` 的 `fun …Screen()` 里，业务状态与回调写在 `<script> export default`。生成器注入所需样式和控制器，并把同名生命周期钩子合并进同一 ViewModel。组件一览见[组件指南](COMPONENTS.md)，生成器及模板语法见 [API 参考](API.md)。
 
-GitHub 的 `v0.1.0` 附件是历史版本，不含本教程使用的 `init` 命令。请使用 npm 的 0.2.1 版本。
+GitHub 的 `v0.1.0` 附件是历史版本，不含本教程使用的 `init` 命令。请使用 0.2.1 或更高版本的 Apache-2.0 发行包。
 
 注意：
 
 - 不在 `src/` 中保存手写内容；生成器会整体替换已标记的输出目录。
 - 只处理可信模板，表达式在构建机器上执行。
-- 生成文件包含库代码，分发时保留适用的 GPL、版权及第三方材料。
+- 生成文件包含库代码，分发时保留Apache-2.0 许可文本、版权、NOTICE、修改说明及适用的第三方材料。
 
 ## 离线准备
 

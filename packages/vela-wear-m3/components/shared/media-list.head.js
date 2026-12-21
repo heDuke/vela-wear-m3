@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 // P4 media pages (media-actions / media-queue / media-output-picker): build-time constants + module state (ml* names).
 // Heights are the px rows of the scroll column, for setLayout (ScrollIndicator). Icons are literal paths (gen.js copies

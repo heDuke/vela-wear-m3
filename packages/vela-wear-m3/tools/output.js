@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 const fs = require('node:fs');
 const path = require('node:path');
 const marker = '.vela-wear-m3-output.json';

@@ -1,6 +1,8 @@
+> 组件库自 0.2.1 起调整为 Apache-2.0，Demo 保留 PolyForm Noncommercial 1.0.0。已发布 0.2.0 继续按原 GPL 授权。详细范围见[授权文件](../LICENSE.md)。
+>
 > 2026-12-20：圆屏 ScrollIndicator 的过大间隙、旋转与端帽错位及额外亮边已修正；保留 Wear M3 的 3dp 间隙，在 AIoT IDE 的 Xiaomi S4 模拟器中核对顶部／中段／底部。实现、参考图参数纠正与验证范围见[验收记录](screenshots/scroll-indicator-2026-12-20/README.md)。
 >
-> 项目图标更新：Demo 已接入确认的小帆船标识（背景 `#67508F`），构建版本号为 4；素材和接入说明见 [品牌目录](design/brand/README.md)。独立 GPL 库保留通用图标，已发布的 v0.1.0 附件未改动。
+> 项目图标更新：Demo 已接入确认的小帆船标识（背景 `#67508F`），构建版本号为 4；素材和接入说明见 [品牌目录](design/brand/README.md)。独立库保留通用图标，已发布的 v0.1.0 附件未改动。
 >
 > 发布结构更新：已抽出生成式组件库，见 [发布记录](OPEN-SOURCE-RELEASE.md)；下列组件库路线图为原始交接规划。
 

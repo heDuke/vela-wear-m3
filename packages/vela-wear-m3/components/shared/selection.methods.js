@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 toggleSwitch(i){const it=this.switches[i];if(!it||it.disabled)return;it.checked=!it.checked;this.vib();const dir=it.checked?1:0
  if(it.frame<SW_LAST){const p=(it.dir?SW.p.on:SW.p.off)[it.frame],q=dir?SW.p.on:SW.p.off;let best=0;for(let j=1;j<q.length;j++)if(Math.abs(q[j]-p)<Math.abs(q[best]-p))best=j;it.frame=best}else it.frame=0

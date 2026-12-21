@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Optional development input. The font binary is not part of the npm package.
 const fs=require('fs'),path=require('path'),https=require('https'),crypto=require('crypto'),source=require('./font-source.json');
 const dest=path.join(__dirname,'../.cache/fonts/NotoSansSC.ttf');

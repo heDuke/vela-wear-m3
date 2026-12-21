@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
     exiting: false,
     pressId: '',

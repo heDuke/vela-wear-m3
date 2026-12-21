@@ -21,8 +21,11 @@ for row in rows:
         assert manifest['minAPILevel']==row['api']
         assert manifest['config']['designWidth']==devices[row['device']]['W']
         assert not any('private.pem' in n for n in z.namelist())
-        for legal in ['common/legal/vela-wear-m3/LICENSE.txt','common/legal/vela-wear-m3/NOTICE.txt','common/legal/vela-wear-m3/DEMO-EXCEPTION.md.txt','common/legal/vela-wear-m3/licenses/Apache-2.0.txt','common/legal/demo/PolyForm-Noncommercial-1.0.0.txt']:
+        for legal in ['common/legal/vela-wear-m3/LICENSE.txt','common/legal/vela-wear-m3/NOTICE.txt','common/legal/vela-wear-m3/THIRD_PARTY_NOTICES.md.txt','common/legal/vela-wear-m3/licenses/Apache-2.0.txt','common/legal/demo/PolyForm-Noncommercial-1.0.0.txt']:
             assert legal in z.namelist(), ('missing license material',key,legal)
+        assert z.read('common/legal/vela-wear-m3/LICENSE.txt') == (root/'packages/vela-wear-m3/LICENSE').read_bytes()
+        assert z.read('common/legal/demo/PolyForm-Noncommercial-1.0.0.txt') == (root/'licenses/PolyForm-Noncommercial-1.0.0.md').read_bytes()
+        assert 'common/legal/vela-wear-m3/DEMO-EXCEPTION.md.txt' not in z.namelist()
         images=[n for n in z.namelist() if n.startswith('common/img/') and n.endswith('.png')]
         assert len(images)==row['assetFiles'], ('asset count mismatch',key,len(images))
         # StepperLevelIndicator: rotated fill/track arcs + static masks, no per-value frames; the fill arc sits below the

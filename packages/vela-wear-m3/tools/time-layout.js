@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 module.exports=(c,font)=>{
  // Demo Arc rows: short in-flow height (glyph line + edge pad), not W/2.

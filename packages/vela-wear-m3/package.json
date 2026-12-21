@@ -18,7 +18,7 @@
   "bin": {
     "vela-wear-m3": "bin/vela-wear-m3.js"
   },
-  "license": "GPL-3.0-or-later",
+  "license": "Apache-2.0",
   "author": "heDuke",
   "repository": {
     "type": "git",
@@ -41,7 +41,6 @@
     "NOTICE",
     "licenses",
     "THIRD_PARTY_NOTICES.md",
-    "DEMO-EXCEPTION.md",
     "examples",
     "README.md",
     "docs"

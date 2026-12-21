@@ -2,7 +2,7 @@
 
 [从零接入](GETTING-STARTED.md) · [生成器 API 与模板语法](API.md)
 
-消费页默认写 `pages/<name>/<name>.m3.tpl`：`<template>` 里用 Compose 形状的函数描述 UI，`<script>` 里写业务 ViewModel。生成器按本页用到的函数注入 CSS、head、data 与 methods，并把同名生命周期钩子合并进同一 ViewModel。单独粘贴一行不等于完整页面；基础页从库内 GPL 最小示例复制。
+消费页默认写 `pages/<name>/<name>.m3.tpl`：`<template>` 里用 Compose 形状的函数描述 UI，`<script>` 里写业务 ViewModel。生成器按本页用到的函数注入 CSS、head、data 与 methods，并把同名生命周期钩子合并进同一 ViewModel。单独粘贴一行不等于完整页面；基础页从库内 Apache-2.0 最小示例复制。
 
 所有组件是编译期模板，不是 Vela 自定义组件实例。一个页面只展开一份共享状态和调度器。`components/registry.json` 给出模板及必需样式；`componentSource()` 只展开标记绑定，完整条件编译、dp、资源和布局处理由 `generate()` 完成。公开包导出不含 `compileM3`，它只作为 `generate()` 处理 `.m3.tpl` 的内部步骤。
 

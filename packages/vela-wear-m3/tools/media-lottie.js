@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 // Horologist Lottie icons pre-rendered as PNG frames in onPrimary at 32dp (tools/lottie/, Apache-2.0, cdf245c). Vela has
 // no Lottie player: media.methods.js shows the frames pre-mounted over the static icon. Enhanced (API 2) only.

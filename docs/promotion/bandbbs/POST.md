@@ -1,3 +1,5 @@
+> 授权更新：以下原稿针对 v0.1.0 历史预发布。组件库自 0.2.1 起采用 Apache-2.0，允许依协议商用及闭源集成；Demo 仍采用 PolyForm Noncommercial 1.0.0。已发布的 0.2.0 和历史版本保留原 GPL 授权。
+
 # 【开源组件库 / 测试招募】vela-wear-m3：把 Wear Material 3 Expressive 带到 Vela
 
 最近在做一个面向小米 Vela JS 快应用的组件库：**vela-wear-m3**。希望让手表、手环上的按钮、卡片、开关和反馈动效更接近 Wear Material 3 Expressive，也让其他开发者能把这些组件用进自己的应用。

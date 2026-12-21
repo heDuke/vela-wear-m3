@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 mdTr:'md-tin',mdRtSrc:MDC.ct||'',mdPct:0,mdRingSt:{opacity:1},mdLoading:false,
 mdScSrc:MDC.sc||'',mdScSt:{opacity:0},mdScCls:'',mdPillCls:MDC.ic?'md-pon':'md-poff',mdPillSt:{width:$[mdGeo.pill64]+'px'},mdIcon:MDC.ic?MDC.ic.play:'',

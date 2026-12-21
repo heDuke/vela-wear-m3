@@ -1,5 +1,5 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
-// Copyright (C) 2026 heDuke. See NOTICE and DEMO-EXCEPTION.md.
+// SPDX-License-Identifier: Apache-2.0
+// Copyright (C) 2026 heDuke. See NOTICE and LICENSE.
 const fs=require('fs'),path=require('path');
 const ROOT=__dirname,DEV=require('./tools/devices.json');
 const META=require('./assets/meta.json'),{C,T}=require('./tools/tokens'),G=require('./tools/geom');
@@ -189,7 +189,7 @@ for (const n of used) { const s = path.join(ROOT, 'assets', id, n + '.png'); if 
 fs.copyFileSync(path.join(ROOT, 'assets', id, 'logo.png'), path.join(SRC, 'common', 'logo.png'));
 // Keep readable license material beside the emitted library code/resources.
 const legal=path.join(SRC,'common','legal','vela-wear-m3');fs.mkdirSync(legal,{recursive:true});
-for(const name of ['LICENSE','NOTICE','THIRD_PARTY_NOTICES.md','DEMO-EXCEPTION.md'])fs.copyFileSync(path.join(ROOT,name),path.join(legal,name+'.txt'));
+for(const name of ['LICENSE','NOTICE','THIRD_PARTY_NOTICES.md'])fs.copyFileSync(path.join(ROOT,name),path.join(legal,name+'.txt'));
 fs.cpSync(path.join(ROOT,'licenses'),path.join(legal,'licenses'),{recursive:true});
 return {device:id,animation,output:target,images:used.size};
 });

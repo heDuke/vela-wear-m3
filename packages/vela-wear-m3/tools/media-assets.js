@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 // Media (Horologist media-ui-material3) PNGs per device: scallop button + press-morph frames, ring tracks + 2 x 6 indicator
 // segments + discs, icons, edge fades.

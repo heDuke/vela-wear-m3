@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 switchVariant:0,switchNote:'无行首图标 · 滑块内对勾（官方默认）',switches:variants(0),
 // #include @wear/range.data.js

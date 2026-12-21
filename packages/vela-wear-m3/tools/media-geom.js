@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 // Frozen Wear OS Material 3 media spec (google/horologist@cdf245ceee02549a16d2da519a55e1e4d96777c3,
 // media/ui-material3 + androidx 2f557dc1 ButtonGroup/MotionScheme). Shared by asset generation, templates and checks.

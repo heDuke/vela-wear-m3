@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 const fs=require('fs'),path=require('path');
 const A=JSON.parse(fs.readFileSync(path.join(__dirname,'../assets/animations.json'),'utf8'));

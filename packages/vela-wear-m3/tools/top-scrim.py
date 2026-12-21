@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: Apache-2.0
 # Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 """Top-edge fade under page-top TimeText (Wear M3: content fades as it scrolls under the time).
 Vela documents no CSS gradient, so bake a per-device PNG: #000 opaque over the time glyph band,

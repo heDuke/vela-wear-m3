@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 // Public: mdSetPlaying(b) mdSetProgress(f 0..1) mdSetLoading(b) mdSetEnabled({play,prev,next}) mdSetMeta(title,artist)
 // mdSetInfo('ready'|'loading'|'none'[,text]) mdShow() mdHide(); settings row: mdSetOutput('headphones'|'watch'|'none')

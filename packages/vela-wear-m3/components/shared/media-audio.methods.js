@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 // Provides mdOnPlay / mdOnPause / mdOnSeek for the media controls; the page keeps mdOnPrev / mdOnNext.
 // mdaOpen(src, {title, artist, album}) binds audio events; mdaStop() stops playback (call it in pageDestroy).

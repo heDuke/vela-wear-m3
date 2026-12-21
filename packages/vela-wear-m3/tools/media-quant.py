@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: Apache-2.0
 # Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 # PNG8-quantise only the media (md_*) assets and refresh their entries in assets/sizes.json (other files untouched).
 # Palette = most frequent colours, greedily kept when far enough apart, then Lloyd-refined; the 4 most frequent flat

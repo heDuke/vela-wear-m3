@@ -1,4 +1,4 @@
-# SPDX-License-Identifier: GPL-3.0-or-later
+# SPDX-License-Identifier: Apache-2.0
 # Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 # Quantise every asset to PNG8 (palette + tRNS alpha); write per-device size report (assets/sizes.json).
 import os, json

@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 heDuke. See NOTICE.
 // Compile-time Wear M3-shaped DSL -> Vela UX (template/style/script with @wear includes).
 'use strict';

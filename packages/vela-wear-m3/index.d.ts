@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 export type Device = 'round' | 'pro' | 'band10' | 'band9';
 export type Animation = 'basic' | 'enhanced';
 export interface GenerateOptions {

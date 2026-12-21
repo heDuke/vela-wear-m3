@@ -1,4 +1,4 @@
-// SPDX-License-Identifier: GPL-3.0-or-later
+// SPDX-License-Identifier: Apache-2.0
 // Copyright (C) 2026 heDuke. Upstream material retains its own terms; see NOTICE.
 morphPress(){this.press('morph')},morphRelease(){this.release('morph')},buttonMorphPress(){this.press('buttonMorph')},buttonMorphRelease(){this.release('buttonMorph')},
 onMotionFrame(id,p){const frame=$[enhanced]?Math.round(p*18):p>.5?18:0;if(id==='morph')this.morphStatic=MORPH[frame];if(id==='buttonMorph')this.buttonMorphStatic=BUTTON_MORPH[frame];if(id==='compact')this.compactSrc=COMPACT[frame]},

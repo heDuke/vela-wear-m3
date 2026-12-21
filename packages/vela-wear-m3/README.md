@@ -10,7 +10,7 @@
 
 - 30 个注册模板：按钮、卡片、选择控件、数值与分页指示器、时间、列表变换、进度、覆盖层，以及媒体播放页与音量页。
 - `round`、`pro`、`band10`、`band9` 四种布局配置，`basic`／`enhanced` 分别要求最低 API 1／API 2。
-- 随包图片和 GPL 最小示例；日常生成不依赖 Python、Chrome、字体下载或父仓库 Demo。
+- 随包图片和 Apache-2.0 最小示例；日常生成不依赖 Python、Chrome、字体下载或父仓库 Demo。
 - CLI 与 CommonJS 接口，分别用于项目构建脚本和工具集成。
 
 ```js
@@ -27,7 +27,7 @@ console.log(result.device, result.images)
 
 ### 从 npm 安装
 
-在已执行 `npm init -y` 的空项目中安装 [vela-wear-m3@0.2.1](https://www.npmjs.com/package/vela-wear-m3/v/0.2.1) 与构建工具。需要 Node.js 18 及以上，详细步骤见[快速上手](docs/GETTING-STARTED.md)。
+在已执行 `npm init -y` 的空项目中安装 [vela-wear-m3@0.2.1](https://www.npmjs.com/package/vela-wear-m3/v/0.2.1) 与构建工具。0.2.1 采用 Apache-2.0，适合商业项目与闭源应用集成。需要 Node.js 18 及以上，详细步骤见[快速上手](docs/GETTING-STARTED.md)。从本地源码安装时可先打包，再使用 tarball 路径替换安装命令中的库名和版本。
 
 ```sh
 npm install -D vela-wear-m3@0.2.1 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
@@ -58,8 +58,8 @@ API 1 存在形变、对勾和弧段动画降级；API 2 使用 `image-animator`
 
 重新生成资源时才需要 Pillow、Chrome 等开发工具。Arc 字形使用 Noto Sans SC；输入来源及校验值见 `tools/font-source.json`，字体二进制不随包分发。普通运行时文字使用设备系统字体。
 
-原创部分 © 2026 heDuke，采用 **GPL-3.0-or-later**，包括库内最小示例。生成代码包含库实现，分发时仍须履行适用许可义务。遵守 GPL 可免费或收费商用；闭源商业授权需另行协商。
+原创部分 © 2026 heDuke，自 0.2.1 起采用 **Apache-2.0**，包括库内示例。可免费商用、收费分发及用于闭源应用。分发包含库代码的生成物时，须遵守 Apache-2.0 的许可、版权、NOTICE 和修改说明要求，并保留适用的第三方声明。0.2.0 及历史版本仍保留原发布许可。
 
-九页 Demo 采用单独的非商业许可，不属于这个独立包。指定组合的额外权限见[本项目 Demo 集成许可](DEMO-EXCEPTION.md)；第三方权利和许可不变，详见 [LICENSE](LICENSE) 与[第三方声明](THIRD_PARTY_NOTICES.md)。
+九页 Demo 采用单独的非商业许可，不属于这个独立包。Demo 原创部分及品牌展示素材仍按 PolyForm Noncommercial 1.0.0 授权。第三方权利和许可不变，详见 [LICENSE](LICENSE) 与[第三方声明](THIRD_PARTY_NOTICES.md)。
 
 Material、Material 3、Wear OS、Android 与 Google 是 Google LLC 的商标，小米与 Vela 为其权利人的商标；本库与 Google、小米无隶属、赞助或认证关系。

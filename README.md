@@ -73,6 +73,8 @@ npm install -D vela-wear-m3
 
 ### 作为独立库接入
 
+组件库 0.2.1 源码已调整为 Apache-2.0，尚待发布至 npm。可先执行 `npm pack ./packages/vela-wear-m3`，用生成的 tarball 路径替换下方安装命令中的库版本，并按自己的项目选择许可证（例如 `npm pkg set license=Apache-2.0`）。
+
 需要 Node.js 18 及以上。以下命令从 npm 安装 [vela-wear-m3@0.2.0](https://www.npmjs.com/package/vela-wear-m3/v/0.2.0) 和构建工具，在新目录中生成圆屏示例并构建 debug 包。
 
 ```sh
@@ -86,7 +88,7 @@ npx vela-wear-m3 gen --input template --out src --device round --animation basic
 npx aiot build
 ```
 
-`init` 命令把库内的 GPL 最小示例复制为你自己的 `template/`，生成结果写入 `src/`（生成目录，勿手改）；构建成功后得到 `dist/com.example.wearm3.debug.0.1.0.rpk`。逐步说明、编写页面与离线准备见[从空目录到首个 debug 包](packages/vela-wear-m3/docs/GETTING-STARTED.md)；生成器与 CLI 见 [API 文档](packages/vela-wear-m3/docs/API.md)。
+`init` 命令把库内的最小示例复制为你自己的 `template/`，生成结果写入 `src/`（生成目录，勿手改）；构建成功后得到 `dist/com.example.wearm3.debug.0.1.0.rpk`。逐步说明、编写页面与离线准备见[从空目录到首个 debug 包](packages/vela-wear-m3/docs/GETTING-STARTED.md)；生成器与 CLI 见 [API 文档](packages/vela-wear-m3/docs/API.md)。
 
 要切换到手环布局，在同一项目中重新生成并构建。以下示例使用 API 2 动效。
 
@@ -164,12 +166,13 @@ npm run build
 
 | 内容 | 许可 |
 |---|---|
-| 独立组件库、生成器、库内最小示例、仓库脚本（`tools/`）与原创技术文档 | GPL-3.0-or-later |
+| 独立组件库、生成器、库内示例（0.2.1 起） | Apache-2.0 |
+| 仓库维护脚本（`tools/`）、工作流与库外原创技术文档 | GPL-3.0-or-later |
 | 九页 Demo 及其原创展示素材（含小帆船项目图标） | PolyForm Noncommercial 1.0.0 |
 | 第三方代码、图标、字体与参考资料 | 各自原许可（AndroidX、Material Symbols：Apache-2.0；Noto Sans SC、Google Sans Flex 字体：OFL-1.1；部分官方文档参考图：CC-BY-4.0） |
 
-- **组件库允许遵守 GPL 的免费或收费商用；Demo 公开渠道限于其许可允许的非商业用途**。闭源分发可洽谈单独授权，GPL 用户无需向作者付费。**另行签订书面商业授权后，Demo / template 原创部分亦可在该协议约定范围内商用**（见 [COMMERCIAL.md](COMMERCIAL.md)）。详见[授权范围](LICENSE.md)、[商业授权说明](COMMERCIAL.md)与[第三方声明](THIRD_PARTY_NOTICES.md)。
-- 小帆船为项目原创标识，沿用 Demo 展示素材的非商业许可，**不属于独立 GPL 库包**。SVG、头像与图标见[品牌资源](docs/design/brand/README.md)。
+- **组件库从 0.2.1 起允许依 Apache-2.0 免费商用、收费分发和闭源集成。** npm 已发布的 0.2.0 及早期版本仍适用其原许可。Demo 公开渠道限于许可允许的非商业用途。**另行签订书面商业授权后，Demo / template 原创部分亦可在该协议约定范围内商用**（见 [COMMERCIAL.md](COMMERCIAL.md)）。详见[授权范围](LICENSE.md)、[商业授权说明](COMMERCIAL.md)与[第三方声明](THIRD_PARTY_NOTICES.md)。
+- 小帆船为项目原创标识，沿用 Demo 展示素材的非商业许可，**不属于独立 Apache-2.0 库包**。SVG、头像与图标见[品牌资源](docs/design/brand/README.md)。
 - Material、Material 3、Wear OS、Android 与 Google 是 Google LLC 的商标，小米与 Vela 为其权利人的商标；本项目与 Google、小米无隶属、赞助或认证关系。
 - 原创部分 © 2026 heDuke。欢迎通过 [Issues](https://github.com/heDuke/vela-wear-m3/issues) 交流，贡献前请阅读 [CONTRIBUTING.md](CONTRIBUTING.md)。
 
