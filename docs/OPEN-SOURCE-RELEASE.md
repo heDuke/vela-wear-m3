@@ -1,6 +1,8 @@
-> 2026-12-20：`0.2.1` 修复源码已推送，npm 发布待完成，当前公开版本仍为 `0.2.0`；包含圆屏 ScrollIndicator 修复，同步纳入 npm 0.2.0 已有的 CLI、类型声明和输出目录保护。该条目更新下文早期“未发布 npm”的历史状态。本轮验证见 [ScrollIndicator 记录](screenshots/scroll-indicator-2026-12-20/README.md)。
+> 组件库 [v0.2.1 社区测试预发布](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.2.1) 已公开，含独立 tarball、四设备 ZIP、16 个 RPK 的全集及校验文件。9 个公开附件重新下载并核对 SHA-256 通过，源码标签指向 `d725db5`。npm 发布待完成，registry 公开版本仍为 0.2.0。
+>
+> 2026-12-20：`0.2.1` 修复包含圆屏 ScrollIndicator，同步纳入 npm 0.2.0 已有的 CLI、类型声明和输出目录保护。本轮验证见 [ScrollIndicator 记录](screenshots/scroll-indicator-2026-12-20/README.md)。
 
-> 授权更新：待发布的 0.2.1 组件库采用 Apache-2.0，Demo 继续使用 PolyForm Noncommercial 1.0.0。下文保留 0.1.0 首次发布时的授权和验证历史。当前授权见 [LICENSE.md](../LICENSE.md)。
+> 授权更新：0.2.1 组件库采用 Apache-2.0，Demo 继续使用 PolyForm Noncommercial 1.0.0。下文保留 0.1.0 首次发布时的授权和验证历史。当前授权见 [LICENSE.md](../LICENSE.md)。
 >
 > 授权变更验证：独立 tarball 四设备 × 两种 API 共 8 组生成通过，包含 Apache-2.0、NOTICE 和第三方许可。项目 15,352 项断言通过，16 个 Demo RPK 全部构建并验证了对应许可文件。相较 0.2.1 圆屏滚动条修复后的构建记录，每包减少 8,706–8,734 字节，告警数仍为 0，历史包体预算仍未达标。本轮修改授权声明与文档封面，应用 UI 未调整。
 

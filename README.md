@@ -6,10 +6,10 @@
 
 为圆屏、矩形屏（Pro）和胶囊屏手环（band10／band9）提供组件、布局与交互动效，并随附一个使用该库的九页 Demo。
 
-[npm 0.2.0](https://www.npmjs.com/package/vela-wear-m3/v/0.2.0) · [快速开始](#快速开始) · [API 文档](packages/vela-wear-m3/docs/API.md) · [组件指南](packages/vela-wear-m3/docs/COMPONENTS.md) · [Demo 下载](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.1.0) · [AI 开发工具使用声明](#ai-开发工具使用声明)
+[0.2.1 社区测试更新](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.2.1) · [npm 0.2.0（历史 GPL 版）](https://www.npmjs.com/package/vela-wear-m3/v/0.2.0) · [快速开始](#快速开始) · [API 文档](packages/vela-wear-m3/docs/API.md) · [组件指南](packages/vela-wear-m3/docs/COMPONENTS.md) · [AI 开发工具使用声明](#ai-开发工具使用声明)
 
 ```sh
-npm install -D vela-wear-m3
+npm install -D https://github.com/heDuke/vela-wear-m3/releases/download/v0.2.1/vela-wear-m3-0.2.1.tgz
 ```
 
 <picture>
@@ -73,16 +73,16 @@ npm install -D vela-wear-m3
 
 ### 作为独立库接入
 
-组件库 0.2.1 源码已调整为 Apache-2.0，尚待发布至 npm。可先执行 `npm pack ./packages/vela-wear-m3`，用生成的 tarball 路径替换下方安装命令中的库版本，并按自己的项目选择许可证（例如 `npm pkg set license=Apache-2.0`）。
+组件库 0.2.1 采用 Apache-2.0，已在 [GitHub Release](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.2.1) 提供独立安装包。npm registry 仍为历史 GPL 版本 0.2.0，0.2.1 的 npm 发布待完成。
 
-需要 Node.js 18 及以上。以下命令从 npm 安装 [vela-wear-m3@0.2.0](https://www.npmjs.com/package/vela-wear-m3/v/0.2.0) 和构建工具，在新目录中生成圆屏示例并构建 debug 包。
+需要 Node.js 18 及以上。以下命令安装 GitHub Release 的 0.2.1 组件库及构建工具，在新目录中生成圆屏示例并构建 debug 包。
 
 ```sh
 mkdir my-vela-app
 cd my-vela-app
 npm init -y
-npm pkg set license=GPL-3.0-or-later
-npm install --save-dev vela-wear-m3@0.2.0 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
+npm pkg set license=Apache-2.0
+npm install --save-dev https://github.com/heDuke/vela-wear-m3/releases/download/v0.2.1/vela-wear-m3-0.2.1.tgz aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
 npx vela-wear-m3 init
 npx vela-wear-m3 gen --input template --out src --device round --animation basic
 npx aiot build
@@ -99,13 +99,13 @@ npx aiot build
 
 已有项目请先备份手写源码。`init` 默认只创建新的 `template/` 目录，`gen` 会替换已标记的生成目录。可用 `--out` 另选输出路径。
 
-圆屏 ScrollIndicator 修复已纳入源码中的 **0.2.1 发布候选**，npm 发布待完成，当前 registry 的 `latest` 仍为 0.2.0。源码及组件库文档中的 0.2.1 安装命令适用于发布后；现在要使用修复，可在仓库根目录执行 `npm pack ./packages/vela-wear-m3`，再将得到的 `vela-wear-m3-0.2.1.tgz` 安装到消费项目并重新生成代码。
+圆屏 ScrollIndicator 修复已纳入 **0.2.1 社区测试更新**，可从 GitHub Release 安装新库并重新生成代码。npm 发布待完成，当前 registry 的 `latest` 为 0.2.0。
 
 ### 运行九页 Demo
 
-到 [v0.1.0 实验性预发布](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.1.0) 下载对应布局的 ZIP（含 API 1／API 2 的 debug／release 包；`release` 只表示构建模式，不代表稳定性认证）。
+到 [v0.2.1 社区测试预发布](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.2.1) 选择对应布局的 ZIP。各设备 ZIP 包含 API 1／API 2 的 debug／release 包，全设备合集包含 16 个 RPK。实际安装取决于固件和安装工具，真机兼容性仍需验证。
 
-> **注意**：预发布包构建于源码提交 `a8c3af9`，早于 2026-10-24 的 TimeText、Confirmation、SwitchButton 与 Stepper 修正，界面与本页预览不一致。要体验当前界面，请从源码构建。
+Demo 内部版本为 1.2.0（versionCode 4），包含组件库 0.2.1 的圆屏滚动条修复及授权更新。较早的 [v0.1.0 预发布](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.1.0) 继续保留。
 
 从源码构建 Demo 需要 Node.js 20 及以上（预览工具依赖的 `playwright-core` 要求 Node 20；独立库本身最低 18）：
 
