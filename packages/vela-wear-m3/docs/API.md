@@ -1,4 +1,4 @@
-# API 参考 · 0.2.1
+# API 参考 · 0.2.2
 
 [快速上手](GETTING-STARTED.md) · [组件与控制器](COMPONENTS.md)
 

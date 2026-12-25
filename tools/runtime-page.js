@@ -14,6 +14,10 @@ function load(page){
  const state=def.private||def.data||{};
  Object.keys(def).forEach(k=>{if(typeof def[k]==='function')state[k]=def[k].bind(state)});
  state.$element=()=>null;
+ state.$watch=(name, handler)=>{
+  let value=state[name];
+  Object.defineProperty(state,name,{enumerable:true,configurable:true,get(){return value},set(next){const old=value;value=next;if(next!==old)state[handler](next,old)}});
+ };
  const advance=ms=>{const target=now+ms;let guard=0;
  while(++guard<10000){let entry=null,id=null;for(const [key,t]of timers)if(t.due<=target&&(!entry||t.due<entry.due)){id=key;entry=t}
  if(!entry)break;now=entry.due;if(entry.repeat)entry.due+=entry.repeat;else timers.delete(id);entry.fn();}

@@ -28,6 +28,10 @@ for row in rows:
         assert 'common/legal/vela-wear-m3/DEMO-EXCEPTION.md.txt' not in z.namelist()
         images=[n for n in z.namelist() if n.startswith('common/img/') and n.endswith('.png')]
         assert len(images)==row['assetFiles'], ('asset count mismatch',key,len(images))
+        checkbox=anim[row['device']]['checkbox']
+        for frame in checkbox['on']+checkbox['off']:
+            asset=pathlib.PurePosixPath(frame['src']).name
+            assert 'common/img/'+asset in images, ('missing CheckboxButton frame',key,asset)
         # StepperLevelIndicator: rotated fill/track arcs + static masks, no per-value frames; the fill arc sits below the
         # screen centre (fills from the bottom, ScrollIndicator.kt start = 180 - sweep/2).
         assert not any(n.startswith('common/img/level_') for n in images), ('stale level frames',key)

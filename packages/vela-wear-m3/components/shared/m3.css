@@ -59,6 +59,7 @@
 .labc { lines: 1; text-overflow: ellipsis; text-align: center; }
 /* coloured circular icon container (v3: 32dp on round, 24dp on rect/pill) */
 .icc { width: $[ICS]px; height: $[ICS]px; border-width: 1px; border-radius: $[ICS / 2]px; justify-content: center; align-items: center; }
+.ic-slot { width: $[ICS]px; height: $[ICS]px; justify-content: center; align-items: center; }
 .bg-pd { background-color: #D0BCFF; border-color: #D0BCFF; }
 .bg-sd { background-color: #BAC3FF; border-color: #BAC3FF; }
 .bg-td { background-color: #FFB77A; border-color: #FFB77A; }

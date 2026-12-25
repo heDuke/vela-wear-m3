@@ -9,6 +9,7 @@ module.exports=function(c,enhanced){
  c.iconsH=dp(round?64:pill?192:128);c.compactH=dp(pill?96:48);
  c.frames=n=>JSON.stringify(a[n].map(src=>({src})));c.images=n=>JSON.stringify(!enhanced&&['morph','buttonMorph','compactMorph'].includes(n)?a[n].map((src,i)=>a[n][i===18?18:0]):a[n]);
  c.switchJs=()=>JSON.stringify({on:a.switchOn,off:a.switchOff,dis:a.switchDisabled,p:a.switchThumb,ms:a.switchFrameMs});
+ c.checkboxJs=()=>JSON.stringify(a.checkbox);
  c.progressAssets=()=>JSON.stringify(Object.fromEntries(["ring","ringThin","ringLarge","seg","segBinary","arc","linear","linearThick","overflow"].map(n=>[n,a[n]])));
  c.siJs=()=>JSON.stringify(round?{round:true,...a.scrollBox,images:a.scroll}:{round:false,L:dp(50),y0:Math.round(H/2-dp(25))});
  c.siCss=()=>{

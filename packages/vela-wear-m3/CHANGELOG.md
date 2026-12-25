@@ -1,5 +1,12 @@
 # 更新记录
 
+## 0.2.2
+
+- 按固定 AndroidX 源码（`CheckboxButton.kt`、`CheckboxButtonTokens.kt`、`AnimateTick.kt`）重做 `CheckboxButton`：24dp 槽内居中 18dp 方框、2dp 圆角与描边、选中 `primary` 填充与 `primaryContainer` 对勾、未选中 `outline` 描边、52dp 按钮高度。
+- 实现基于 `fastEffectsSpec`（k=1400）/`slowEffectsSpec`（k=260）临界阻尼弹簧采样与 Oklab 插值的双向 14 帧动画，支持快速反向点击与页面隐藏时定时器清理。
+- 修复 `AlertDialog` 与 `Confirmation` 覆盖层在 Xiaomi S4（`vela-pre-4.0`）模拟器上的静止态残留问题：`AlertDialog` 进入 200ms 后显式切换 `ovl-rest`（纯黑背景、scale 1），避免放大残留与底层透出；`Confirmation` 在对勾动画结束后（API 2 为 267ms、API 1 为 250ms）显式切换静态末态并随生命周期清理计时器。
+- 清理静态 `Button` 图标槽中对不存在的 `$item.bg` 的引用。
+
 ## 0.2.1
 
 - 组件库、库内示例及生成的库代码调整为 Apache-2.0，保留上游许可与版权声明。Demo 仍按 PolyForm Noncommercial 1.0.0 授权，0.2.0 及早期版本保留发布时的许可。

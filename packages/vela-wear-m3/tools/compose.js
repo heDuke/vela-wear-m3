@@ -50,9 +50,9 @@ const PACKS = {
   range: { css: ['range.css'], head: ['range.head.js'], data: ['range.data.js'], methods: ['range.js'] },
   pager: { css: ['pager.css'], head: ['pager.head.js'], data: ['pager.data.js'], methods: ['pager.methods.js'] },
   progress: { css: ['motion.css'], head: ['progress.head.js'], data: ['progress.data.js'], methods: ['progress.methods.js'] },
-  dialog: { css: ['overlay.css'] },
-  confirm: { css: ['overlay.css', 'confirm.css'], extraHead: 'let cfTimer=null\nlet confirmEpoch=0\n', methods: ['confirm.js'] },
-  edge: { css: ['edge.css', 'overlay.css', 'confirm.css'], extraHead: 'let cfTimer=null\nlet confirmEpoch=0\n', methods: ['confirm.js'] },
+  dialog: { css: ['overlay.css'], extraHead: 'let dialogEpoch=0\n', data: ['dialog.data.js'], methods: ['dialog.js'] },
+  confirm: { css: ['overlay.css', 'confirm.css'], extraHead: 'let cfTimer=null\nlet confirmEpoch=0\n', data: ['confirm.data.js'], methods: ['confirm.js'] },
+  edge: { css: ['edge.css', 'overlay.css', 'confirm.css'], extraHead: 'let cfTimer=null\nlet confirmEpoch=0\n', data: ['confirm.data.js'], methods: ['confirm.js'] },
   time: { css: ['time.css'] },
   media: { css: ['media.css'], head: ['media.head.js'], data: ['media.data.js'], methods: ['media.methods.js'] },
   mediaList: { css: ['media-list.css'], head: ['media-list.head.js'], data: ['media-list.data.js'], methods: ['media-list.methods.js'] },
@@ -551,7 +551,8 @@ function emitButton(node, ctx, preset) {
     const ink = useIcc ? 'c-onS' : (preset.cls === 'bf' ? 'c-onPri' : preset.cls === 'bpc' || sec ? 'c-onPC' : preset.ink);
     let lead = '';
     if (iconNode && useIcc) {
-      lead = '<div class="icc {{$item.bg}}"><image class="ic-sec" src="' + iconSrc(iconNode, preset.iconRole, 24, itemParam) + '"></image></div>';
+      const iconClass = ctx.listName ? 'icc {{$item.bg}}' : 'ic-slot';
+      lead = '<div class="' + iconClass + '"><image class="ic-sec" src="' + iconSrc(iconNode, preset.iconRole, 24, itemParam) + '"></image></div>';
     } else if (iconNode) {
       lead = '<image class="ic24" src="' + iconSrc(iconNode, preset.iconRole, preset.iconDp, itemParam) + '"></image>';
     }
@@ -846,6 +847,7 @@ function inject(script, packs, setters, title, extraOnInit, extraImports, extraP
 
 function extraInit(fns) {
   let s = '';
+  if (fns.has('AlertDialog')) s += "this.$watch('dlgOn','onDialogVisibilityChanged');if(this.dlgOn)this.onDialogVisibilityChanged(true);";
   if ([...fns].some(n => n === 'Slider' || n === 'SwitchButton')) s += 'if(this.updateSlider)this.updateSlider();';
   if ([...fns].some(n => n === 'Stepper' || n === 'StepperLevelIndicator')) s += 'if(this.updateRange)this.updateRange();';
   return s;

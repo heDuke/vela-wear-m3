@@ -1,6 +1,6 @@
 # 模拟器截图基线
 
-最新局部复测：[2026-12-20 圆屏 ScrollIndicator](scroll-indicator-2026-12-20/README.md)，包含通过 AIoT IDE 采集的 Xiaomi S4 顶部、中间、底部原图，以及四设备设计预览。下文仍为 2026-10-23 的整套历史基线。
+最新局部复测：[2026-12-22 CheckboxButton](checkbox-2026-12-22/README.md)、[2026-12-22 Dialog 覆盖层](dialog-overlay-2026-12-22/README.md)、[2026-12-20 圆屏 ScrollIndicator](scroll-indicator-2026-12-20/README.md)。下文仍为 2026-10-23 的整套历史基线。
 
 > 这组截图反映 **2026-10-23 的 Demo（2026-10-24 UI 重做之前）**，不代表当前界面。当前界面见 [ui-2026-10-24 设计预览](ui-2026-10-24/README.md)（Chrome 渲染，非模拟器）；Stepper 重做后的 `vela-watch-5.0` 模拟器实测（round／band10）记录在 [Wear M3 → Vela 映射](../wear-m3-vela-mapping.md) 的 Stepper 行。
 

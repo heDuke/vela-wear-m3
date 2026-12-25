@@ -1,3 +1,7 @@
+> 2026-12-22：CheckboxButton 的 18dp 方框、选中填充和取消勾选动效按固定 AndroidX 版本重新实现，参考图、四设备预览及实测见 [Checkbox 验收](screenshots/checkbox-2026-12-22/README.md)。
+>
+> 2026-12-22：修复 AlertDialog / Confirmation 覆盖层进入后停留在放大或透明状态的问题。当前源码明确切换静止态，相关截图与复测记录见 [Dialog 验收](screenshots/dialog-overlay-2026-12-22/README.md)。
+>
 > 组件库自 0.2.1 起调整为 Apache-2.0，Demo 保留 PolyForm Noncommercial 1.0.0。已发布 0.2.0 继续按原 GPL 授权。详细范围见[授权文件](../LICENSE.md)。
 >
 > 2026-12-20：圆屏 ScrollIndicator 的过大间隙、旋转与端帽错位及额外亮边已修正；保留 Wear M3 的 3dp 间隙，在 AIoT IDE 的 Xiaomi S4 模拟器中核对顶部／中段／底部。实现、参考图参数纠正与验证范围见[验收记录](screenshots/scroll-indicator-2026-12-20/README.md)。

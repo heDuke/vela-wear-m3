@@ -82,12 +82,56 @@ def pal8(im):
   q=pm(c);index[c]=pos[c] if c in pos else min(range(len(keep)),key=lambda j:sum((x-y)**2 for x,y in zip(q,kp[j])))
  out=Image.new('P',im.size);pal=[v for c in keep for v in c[:3]];out.putpalette(pal+[0]*(768-len(pal)))
  out.putdata([index[c] for c in px]);out.info['transparency']=bytes(c[3] for c in keep);return out
-def save_sw(im,name):
- im=im.resize((round(im.width/S),round(im.height/S)),Image.Resampling.LANCZOS)
+def save_sw(im,name,resample=Image.Resampling.LANCZOS):
+ im=im.resize((round(im.width/S),round(im.height/S)),resample)
  key=hashlib.sha256(str(im.size).encode()+im.tobytes()).hexdigest();uri='/common/img/'+name+'.png'
  if key in dedup:return dedup[key]
- p=pal8(im);p.save(folder+'/'+name+'.png',optimize=True,transparency=p.info['transparency'])
+ p=pal8(im);p.save(folder+'/'+name+'.png',optimize=True,bits=8,transparency=p.info['transparency'])
  return dedup.setdefault(key,uri)
+def checkbox_frame(k,p,c,checked):
+ # CheckboxButton.kt: 24dp control, centred 18dp box, 2dp outline, 2dp corner.
+ # Draw the outline with 1-p alpha, then composite the fill with p alpha.
+ w=round(24*k);out=canvas(w,w)[0]
+ box_color=oklab_mix(OUT,P,c)
+ box=(round(3*k*S),round(3*k*S),round(21*k*S)-1,round(21*k*S)-1)
+ for alpha,fill in ((1-p,False),(p,True)):
+  if alpha<=0:continue
+  layer,dr=canvas(w,w);color=box_color[:3]+(round(alpha*255),)
+  if fill:dr.rounded_rectangle(box,radius=round(2*k*S),fill=color)
+  else:dr.rounded_rectangle(box,radius=round(2*k*S),outline=color,width=round(2*k*S))
+  out=Image.alpha_composite(out,layer)
+ if p<=0 or c<=0:return out
+ # AnimateTick.kt: 2dp rounded stroke; draw base then stick with 15° rotation
+ # decaying cubically. On deselect, erase from the upper tip along the stick.
+ # The pinned eraseTick never enters its base branch (min(progress, stickLength)
+ # cannot exceed stickLength). Preserve the full checked rest frame at p=1.
+ layer,dr=canvas(w,w);ink=oklab_mix((0,0,0,0),PC,c);remaining=p*8.5
+ if checked or p>=1:
+  a=math.radians(15*(1-p**3))
+  def rot(x,y):
+   dx,dy=x-12,y-12
+   return ((12+dx*math.cos(a)-dy*math.sin(a))*k,(12+dx*math.sin(a)+dy*math.cos(a))*k)
+  base=min(remaining,2.5)
+  line(dr,[rot(7.4,13),rot(7.4+base,13+base)],ink,2*k)
+  if remaining>2.5:
+   stick=min(remaining-2.5,6)
+   line(dr,[rot(10.5,15.1),rot(10.5+stick,15.1-stick)],ink,2*k)
+ else:
+  stick=min(remaining,6)
+  line(dr,[(16.5*k,9*k),((16.5-stick)*k,(9+stick)*k)],ink,2*k)
+ return Image.alpha_composite(out,layer)
+def checkbox_assets(d):
+ # CheckboxButton.kt: fast progress spring k=1400; slow Oklab color spring k=260.
+ # 33ms samples and exact endpoints; reuse identical endpoints across directions.
+ k=d['k'];meta={'ms':SW_MS,'on':[],'off':[]}
+ for checked,name in ((True,'on'),(False,'off')):
+  for i in range(SW_N):
+   last=i==SW_N-1;fast=1. if last else crit(1400,i*SW_MS);slow=1. if last else crit(260,i*SW_MS)
+   p=fast if checked else 1-fast;c=slow if checked else 1-slow
+   src=save_sw(checkbox_frame(k,p,c,checked),'cb_'+name+'_'+str(i),Image.Resampling.BOX)
+   rgb=oklab_mix(SUR,PC,c)[:3]
+   meta[name].append({'src':src,'p':round(p,4),'c':round(c,4),'bg':'#%02X%02X%02X'%rgb})
+ return meta
 def scroll_assets(d):
  k=d['k'];px=lambda n:round(n*k);W,H=d['W'],d['H']
  # ScrollIndicator.kt: convert the 50dp height and (stroke + 3dp) cap-centre gap with asin at the usable radius.
@@ -120,6 +164,13 @@ if '--scroll-only' in sys.argv:
   folder=ROOT+'/assets/'+ident;dedup={};allmeta[ident].update(scroll_assets(d))
  json.dump(allmeta,open(ROOT+'/assets/animations.json','w',encoding='utf8'),indent=1)
  print('ScrollIndicator assets generated');sys.exit(0)
+if '--checkbox-only' in sys.argv:
+ allmeta=json.load(open(ROOT+'/assets/animations.json',encoding='utf8'))
+ for ident,d in DEV.items():
+  folder=ROOT+'/assets/'+ident;dedup={}
+  allmeta[ident]['checkbox']=checkbox_assets(d)
+ json.dump(allmeta,open(ROOT+'/assets/animations.json','w',encoding='utf8'),indent=1)
+ print('CheckboxButton assets generated');sys.exit(0)
 allmeta={}
 for ident,d in DEV.items():
  k=d['k'];px=lambda n:round(n*k);W,H=d['W'],d['H'];pill=d['shape']=='pill';folder=ROOT+'/assets/'+ident;os.makedirs(folder,exist_ok=True);dedup={};m={}
@@ -150,6 +201,7 @@ for ident,d in DEV.items():
   m['switch'+name]=frames;m['switchThumb'][name.lower()]=thumbs
  OS12=(246,237,255,31)
  m['switchDisabled']=[save_sw(switch_frame(k,0,((0,0,0,0),OS12,OS12,(0,0,0,0))),'sw_dis_0'),save_sw(switch_frame(k,1,(OS12,OS12,(0,0,0,97),OS12)),'sw_dis_1')]
+ m['checkbox']=checkbox_assets(d)
  for kind in ('ring','seg','segBinary','arc','linear','linearThick','overflow'):
   frames=[]
   for pct in [0,1,2,3,4]+list(range(5,101,5)):

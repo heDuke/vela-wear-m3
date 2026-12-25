@@ -183,3 +183,8 @@ box 上的环境（Linux x86_64；不随包提供，SDK ≈ 3.4 GB + AVD ≈ 1 G
 - 本机 AIoT IDE 的 `xiaomi_s4`／`vela-pre-4.0`／API 1 release 上，小数角图片旋转的结果接近整数角，曾与按小数角定位的轨道端帽错开约 2px；当前用整数旋转加物理像素位置补偿，并统一到 PNG 的 1% 比例档。此观察不能推断为所有 Vela 镜像或真机的限制。
 - 圆弧与圆头统一像素中心；圆弧 PNG 使用面积平均，避免 LANCZOS 的亮边溢出。默认间隙仍为官方 3dp；不要通过改成 2dp 掩盖圆头或定位错误。
 - androidx 的 `position_indicator_round_size_medium_position_mid_emulator.png` 是 4dp 描边／250dp 屏宽的测试图，不能直接作为默认 6dp／233dp 的同参数验收图。来源、原生三位置截图和四设备预览见 `docs/screenshots/scroll-indicator-2026-12-20/README.md`。
+
+## 18. 2026-12-22 Dialog 覆盖层实测
+
+- Xiaomi S4／vela-pre-4.0／API 2 release 的 AlertDialog 曾在进入后持续显示放大状态并透出底层列表和 TimeText。进入 200ms 后须明确切换 `ovl-rest`（opacity 1、scale 1、黑色背景），保留官方弹簧采样的进出场。Confirm 对勾结束后同样明确切换静态末态，定时器随生命周期清理。这是当前镜像的实测适配，不能外推为所有原生运行时行为。
+- pre-4.0 模拟器的 Toolkit 实际使用 `/data/quickapp/app/<package>.rpk`、解压到同名目录，再重启镜像并使用 `vapp app/<package>`。仅在 `/data/app` push / pm install 不会替换该运行实例。验证前比对实际安装文件的 SHA-256。

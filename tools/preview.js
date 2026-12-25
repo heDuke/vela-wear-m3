@@ -3,7 +3,9 @@
 const fs=require('fs'),path=require('path'),http=require('http'),{spawnSync}=require('child_process');
 const {chromium}=require('playwright-core'),{load}=require('./runtime-page');
 const scrollOnly=process.argv.includes('--scroll-indicator');
-const OUT=path.resolve(__dirname,scrollOnly?'../docs/screenshots/scroll-indicator-2026-12-20/previews':'../docs/screenshots/ui-2026-10-24/previews');
+const dialogOnly=process.argv.includes('--dialog-overlay');
+const checkboxOnly=process.argv.includes('--checkbox');
+const OUT=path.resolve(__dirname,checkboxOnly?'../docs/screenshots/checkbox-2026-12-22/previews':scrollOnly?'../docs/screenshots/scroll-indicator-2026-12-20/previews':dialogOnly?'../docs/screenshots/dialog-overlay-2026-12-22/previews':'../docs/screenshots/ui-2026-10-24/previews');
 const devices=require('vela-wear-m3/tools/devices.json');
 const cases=[
  ['index','home',null,0],['buttons','buttons',null,0],['cards','cards',null,0],
@@ -24,6 +26,7 @@ for(let i=0;i<2;i++)cases.push(['toggles','switch-kind-'+i,'switch:'+i,0,'.switc
 for(let i=0;i<3;i++)cases.push(['toggles','slider-'+i,'slider:'+i,0,'.slider-row']);
 for(const elapsed of [0,50,100,167,300,500,900,3900,4100,4250])cases.push(['dialogs','confirmation-'+elapsed,'showConfirm',elapsed]);
 for(let k=0;k<2;k++)for(let state=0;state<4;state++)cases.push(['toggles','switch-k'+k+'-s'+state,'switch:'+k,0,'switch-state:'+state]);
+const checkboxCases=[['toggles','checked',null,500,'.checkbox-press'],['toggles','unchecked','tBt',500,'.checkbox-press'],['toggles','checking-66','checkbox-on',66,'.checkbox-press'],['toggles','unchecking-66','tBt',66,'.checkbox-press']];
 async function main(){
  fs.mkdirSync(OUT,{recursive:true});
  const server=http.createServer((req,res)=>{
@@ -40,8 +43,8 @@ async function main(){
  try{for(const[id,d]of Object.entries(devices)){
  const r=spawnSync(process.execPath,['tools/gen.js',id,'--animation','enhanced'],{encoding:'utf8'});if(r.status)throw new Error(r.stderr);
  const page=await browser.newPage({viewport:{width:d.W,height:d.H},deviceScaleFactor:1});
- for(const[name,label,action,elapsed,targetSelector]of (scrollOnly?[["index","scroll-top","scroll:0",1500],["index","scroll-middle","scroll:0.5",1500],["index","scroll-bottom","scroll:1",1500]]:cases)){
- const model=load(name);let scrollY=0;model.state.onShow();if(action){if(action.startsWith('scroll:')){const rows=JSON.parse(model.source.match(/const PAGE_LAYOUT = (\[[^\n]*\])/)[1]);const height=rows.reduce((sum,row)=>sum+row.height*(row.repeat?(model.state[row.repeat]||[]).length:1),0);scrollY=Math.max(0,height-d.H)*+action.split(':')[1];model.state.onScroll({scrollY});}else if(action.startsWith('kind:')){for(let i=0;i<+action.split(':')[1];i++)model.state.nextKind()}else if(action.startsWith('switch:')){for(let i=0;i<+action.split(':')[1];i++)model.state.nextSwitchVariant()}else if(action.startsWith('slider:')){model.state.sliderMode=+action.split(':')[1];model.state.updateSlider()}else model.state[action]();}model.advance(elapsed||1);
+ for(const[name,label,action,elapsed,targetSelector]of (checkboxOnly?checkboxCases:scrollOnly?[["index","scroll-top","scroll:0",1500],["index","scroll-middle","scroll:0.5",1500],["index","scroll-bottom","scroll:1",1500]]:dialogOnly?[['dialogs','alert','openDlg',500],['dialogs','alert-enter','openDlg',100],['dialogs','confirmation','showConfirm',900]]:cases)){
+ const model=load(name);let scrollY=0;model.state.onShow();if(action){if(action.startsWith('scroll:')){const rows=JSON.parse(model.source.match(/const PAGE_LAYOUT = (\[[^\n]*\])/)[1]);const height=rows.reduce((sum,row)=>sum+row.height*(row.repeat?(model.state[row.repeat]||[]).length:1),0);scrollY=Math.max(0,height-d.H)*+action.split(':')[1];model.state.onScroll({scrollY});}else if(action.startsWith('kind:')){for(let i=0;i<+action.split(':')[1];i++)model.state.nextKind()}else if(action.startsWith('switch:')){for(let i=0;i<+action.split(':')[1];i++)model.state.nextSwitchVariant()}else if(action.startsWith('slider:')){model.state.sliderMode=+action.split(':')[1];model.state.updateSlider()}else if(action==='checkbox-on'){model.state.tBt();model.advance(500);model.state.tBt()}else model.state[action]();}model.advance(elapsed||1);
  const state=JSON.parse(JSON.stringify(model.state));model.state.onHide();
  const template=model.source.match(/<template>([\s\S]*?)<\/template>/)[1];
  const css=model.source.match(/<style>([\s\S]*?)<\/style>/)[1];

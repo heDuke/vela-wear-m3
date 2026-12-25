@@ -20,6 +20,26 @@ for(const device of Object.keys(devices))for(const mode of ['basic','enhanced'])
  }
  const b=load('buttons');b.state.onShow();b.state.morphPress();b.advance(80);const pressed=b.state.morphStatic;b.state.cancelPress();b.state.morphRelease();b.advance(1000);ok(!b.state.pressId,'cancel then release stays idle');ok(b.state.morphStatic!==pressed,'shape recovers');b.state.togglePlaying();b.state.togglePlaying();b.advance(500);ok(b.state.playSrc,'same-frame reversal');b.state.onHide();ok(b.timers.size===0,'button cleanup');
  const c=load('toggles');c.state.onShow();
+ {const q=load('toggles'),v=q.state;
+  const a=require('../packages/vela-wear-m3/assets/animations.json')[device].checkbox;
+  q.state.onShow();
+  const on=a.on.at(-1),off=a.off.at(-1),last=a.on.length-1,k=devices[device].k;
+  ok(a.on.length===14&&a.off.length===14&&a.ms===33,'checkbox samples both directions');
+  ok(a.on[0].src===off.src&&a.off[0].src===on.src,'checkbox checked and unchecked endpoints shared');
+  ok(on.bg==='#4D3D76'&&off.bg==='#332E3C','checkbox container tokens');
+  const png=f=>readPng8('packages/vela-wear-m3/assets/'+device+'/'+f.src.split('/').pop());
+  const selected=png(on),unselected=png(off),pixel=(img,x,y)=>img.px(Math.floor(x*k),Math.floor(y*k));
+  ok(selected.w===Math.round(24*k)&&selected.h===Math.round(24*k),'checkbox 24dp canvas');
+  ok(pixel(selected,6,6).join(',')==='233,221,255,255','checked box solid primary');
+  ok(pixel(unselected,12,12)[3]===0&&pixel(unselected,4,12).join(',')==='148,143,154,255','unchecked box outline and transparent centre');
+  ok(pixel(selected,1,12)[3]===0&&pixel(selected,12,1)[3]===0,'18dp box centred in control');
+  ok(v.bt&&v.checkSrc===on.src&&v.checkSt.backgroundColor===on.bg,'checkbox checked initial state');
+  v.tBt();q.advance(99);ok(!v.bt&&v.checkSrc===a.off[3].src&&v.checkSt.backgroundColor===a.off[3].bg,'unchecked animation frame and colour');
+  q.advance(a.ms*(last-3));ok(v.checkSrc===off.src&&v.checkSt.backgroundColor===off.bg,'checkbox unchecked rest');
+  v.tBt();q.advance(99);ok(v.bt&&v.checkSrc===a.on[3].src&&v.checkSt.backgroundColor===a.on[3].bg,'checked animation frame and colour');
+  v.tBt();q.advance(600);ok(!v.bt&&v.checkSrc===off.src,'checkbox reversal settles to latest target');
+  v.tBt();q.advance(33);v.onHide();q.advance(600);ok(v.bt&&v.checkSrc===on.src&&q.timers.size===0,'checkbox lifecycle cleanup');
+ }
  {// SwitchButton = androidx SwitchButton.kt: thumb fastEffects (1400) both ways, colours slowEffects (260), tick always in the thumb.
   const A=JSON.parse(fs.readFileSync('packages/vela-wear-m3/assets/animations.json','utf8'))[device],dv=devices[device],k=dv.k,src=c.source,S=c.state;
   ok(!['switchPlain','switchIcon','switchDisabledPlain','switchDisabledIcon'].some(n=>n in A)&&!/switchPlain|switchIcon|it\.tick\b|\btick:/.test(src),'no no-check switch variant left');
@@ -102,13 +122,27 @@ c.state.pick(0);c.advance(70);ok(c.state.radios[1].st.opacity>0&&c.state.radios[
   ok(sc(out[0].v)===1&&sc(out.at(-1).v)===1.25&&op(out[0].v)===1&&op(out.at(-1).v)===0,'overlay exit 1->1.25, alpha 1->0');
   ok(inn.length>=10&&out.length>=10&&inn.every((f,i)=>!i||sc(f.v)<=sc(inn[i-1].v))&&out.every((f,i)=>!i||sc(f.v)>=sc(out[i-1].v)),'overlay spring sampled, monotonic');
   ok(/\.ovl \{[^}]*transform: scale\(1\)/.test(css),'overlay static transform for transform-origin');
+  ok(/\.ovl-rest\s*\{[^}]*opacity:\s*1;[^}]*transform:\s*scale\(1\);[^}]*background-color:\s*#000000/.test(css),'overlay rest explicitly restores opacity, scale and background');
+  const dialog=load('dialogs');dialog.state.onShow();dialog.state.openDlg();
+  ok(dialog.state.dlgOn&&dialog.state.dlgEntering,'dialog enters from visible change');
+  dialog.advance(199);ok(dialog.state.dlgEntering,'dialog enters for 200ms');
+  dialog.advance(1);ok(dialog.state.dlgOn&&!dialog.state.dlgEntering,'dialog settles with static style');
+  dialog.state.closeDlg();dialog.advance(200);ok(!dialog.state.dlgOn,'dialog dismiss');
+  dialog.state.openDlg();dialog.advance(100);dialog.state.dlgOn=false;dialog.state.dlgOn=true;
+  dialog.advance(100);ok(dialog.state.dlgEntering,'older dialog entry cannot settle reopened dialog');
+  dialog.advance(100);ok(!dialog.state.dlgEntering,'reopened dialog settles');
+  dialog.state.onHide();ok(!dialog.state.dlgOn&&!dialog.state.dlgEntering&&dialog.timers.size===0,'dialog cleanup');
   const st=frames('cfStretch'),hs=st.map(f=>+f.v.match(/height:(\d+)px/)[1]),h0=hs[0],h1=hs.at(-1),peak=Math.max(...hs);
   ok(st.length>=20&&/cfStretch;animation-duration:400ms/.test(css.replace(/\s/g,'')),'stretch sampled every 20ms over 400ms');
   ok(h1>h0&&(peak-h0)/(h1-h0)>1.08&&(peak-h0)/(h1-h0)<1.16,'stretch keeps spring overshoot');
   const txt=css.match(/\.cf-txt\s*\{([^}]*)\}/)[1];ok(/animation-delay:0ms/.test(txt)&&/animation-name:cfText/.test(txt),'text fade has no CSS delay (no fill-mode reliance)');
   const tpl=src.match(/<template>([\s\S]*?)<\/template>/)[1];ok([...tpl.matchAll(/class="cf-txt"[^>]*>/g)].every(x=>/if="\{\{cfTextOn\}\}"/.test(x[0])),'text mounted only by cfTextOn');
-  const q=load('dialogs');q.state.onShow();q.state.showConfirm();q.advance(99);ok(!q.state.cfTextOn&&!q.state.cfIconOn,'nothing before 100ms');q.advance(2);ok(q.state.cfTextOn&&q.state.cfIconOn&&q.state.cfBlobOn,'blob, icon, text at 100ms');
-  q.advance(3900);ok(q.state.cfOut&&q.state.cfIconOn&&q.state.cfTextOn,'icon and text persist during exit');q.advance(200);ok(!q.state.cfOn,'overlay removed after exit');q.state.onHide();ok(q.timers.size===0,'confirmation cleanup');}
+  const q=load('dialogs');q.state.onShow();q.state.showConfirm();ok(q.state.cfEntering,'confirmation enters');q.advance(99);ok(!q.state.cfTextOn&&!q.state.cfIconOn,'nothing before 100ms');q.advance(2);ok(q.state.cfTextOn&&q.state.cfIconOn&&q.state.cfBlobOn,'blob, icon, text at 100ms');
+  q.advance(99);ok(q.state.cfOn&&!q.state.cfEntering,'confirmation settles with static style');
+  const checkMs=mode==='enhanced'?267:250;
+  q.advance(checkMs-101);ok(!q.state.cfCheckRest,'check animation retains its allotted interval');
+  q.advance(1);ok(q.state.cfCheckRest,'check explicitly settles to the final icon');
+  q.advance(3901-checkMs);ok(q.state.cfOut&&q.state.cfIconOn&&q.state.cfTextOn,'icon and text persist during exit');q.advance(200);ok(!q.state.cfOn,'overlay removed after exit');q.state.onHide();ok(q.timers.size===0,'confirmation cleanup');}
  const p=load('list');p.state.onShow();p.state.openHorizontalPager();const width=devices[device].W-2*Math.round(Math.ceil(devices[device].W/devices[device].k*.052)*devices[device].k)-Math.round(20*devices[device].k);
  function drag(f){p.state.pagerStart({touches:[{clientX:width,clientY:100}]});p.state.pagerMove({touches:[{clientX:width-width*f,clientY:100}]});p.state.pagerEnd();p.advance(500)}
  drag(.2);ok(p.state.pageIndex===0,'under 25% rebound');drag(.3);ok(p.state.pageIndex===1,'over 25% commit');drag(-.3);ok(p.state.pageIndex===0,'backward page owns swipe');drag(-.8);ok(p.state.pageIndex===0,'first-page clamp');p.state.pageIndex=7;p.state.updatePages();drag(.8);ok(p.state.pageIndex===7,'last-page clamp');p.state.togglePageCount();ok(p.state.pageIndex===2,'page count clamp');ok(p.state.dots.filter(x=>parseFloat(x.st.width)>0&&x.st.opacity>0).length<=6,'six visible dots');p.state.openHorizontalPager();p.state.pagerStart({touches:[{clientX:width,clientY:100}]});p.state.pagerMove({touches:[{clientX:width*.5,clientY:100}]});p.state.pagerEnd();p.state.doBack();const page=p.state.pageIndex;p.advance(500);ok(p.state.pageIndex===page,'closing demo cancels page settlement');p.state.onHide();ok(p.timers.size===0,'pager cleanup');

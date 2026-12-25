@@ -1,1 +1,1 @@
-<div class="btn {{bt ? 'bpc' : 'bt'}}" onclick="tBt"><text class="t-labelM c-onS grow">蓝牙</text><stack class="selection-box"><image class="selection-image" src="{{checkSrc}}"></image></stack></div>
+<div class="checkbox-press" style="{{feedback['cb'] || {opacity:1}}}" ontouchstart="press('cb')" ontouchend="release('cb')" ontouchmove="cancelPress" onclick="tBt"><div class="btn" style="{{checkSt}}"><text class="t-labelM c-onS grow">蓝牙</text><image class="checkbox-art" src="{{checkSrc}}"></image></div></div>

@@ -11,10 +11,10 @@ mkdir my-vela-app
 cd my-vela-app
 npm init -y
 npm pkg set license=Apache-2.0
-npm install --save-dev vela-wear-m3@0.2.1 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
+npm install --save-dev vela-wear-m3@0.2.2 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
 ```
 
-该安装命令使用 Apache-2.0 授权的 [0.2.1 版本](https://www.npmjs.com/package/vela-wear-m3/v/0.2.1)。若从本地源码安装，先在本仓库根目录执行 `npm pack ./packages/vela-wear-m3`，再将安装命令中的 `vela-wear-m3@0.2.1` 替换为所得 tarball 的绝对路径。运行 `npx vela-wear-m3 --version`，应显示 `0.2.1`。
+该安装命令使用 Apache-2.0 授权的 [0.2.2 版本](https://www.npmjs.com/package/vela-wear-m3/v/0.2.2)。若从本地源码安装，先在本仓库根目录执行 `npm pack ./packages/vela-wear-m3`，再将安装命令中的 `vela-wear-m3@0.2.2` 替换为所得 tarball 的绝对路径。运行 `npx vela-wear-m3 --version`，应显示 `0.2.2`。
 
 ## 2. 初始化并生成最小示例
 

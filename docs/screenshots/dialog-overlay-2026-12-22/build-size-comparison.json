@@ -1,0 +1,162 @@
+[
+  {
+    "device": "round",
+    "api": 1,
+    "mode": "debug",
+    "before": 531652,
+    "after": 532057,
+    "delta": 405,
+    "warnings": 0,
+    "beforeWarnings": 0
+  },
+  {
+    "device": "round",
+    "api": 1,
+    "mode": "release",
+    "before": 483056,
+    "after": 483348,
+    "delta": 292,
+    "warnings": 0,
+    "beforeWarnings": 0
+  },
+  {
+    "device": "round",
+    "api": 2,
+    "mode": "debug",
+    "before": 660750,
+    "after": 661925,
+    "delta": 1175,
+    "warnings": 0,
+    "beforeWarnings": 0
+  },
+  {
+    "device": "round",
+    "api": 2,
+    "mode": "release",
+    "before": 611783,
+    "after": 612874,
+    "delta": 1091,
+    "warnings": 0,
+    "beforeWarnings": 0
+  },
+  {
+    "device": "band10",
+    "api": 1,
+    "mode": "debug",
+    "before": 453805,
+    "after": 454198,
+    "delta": 393,
+    "warnings": 0,
+    "beforeWarnings": 0
+  },
+  {
+    "device": "band10",
+    "api": 1,
+    "mode": "release",
+    "before": 406576,
+    "after": 406847,
+    "delta": 271,
+    "warnings": 0,
+    "beforeWarnings": 0
+  },
+  {
+    "device": "band10",
+    "api": 2,
+    "mode": "debug",
+    "before": 559751,
+    "after": 560862,
+    "delta": 1111,
+    "warnings": 0,
+    "beforeWarnings": 0
+  },
+  {
+    "device": "band10",
+    "api": 2,
+    "mode": "release",
+    "before": 512160,
+    "after": 513175,
+    "delta": 1015,
+    "warnings": 0,
+    "beforeWarnings": 0
+  },
+  {
+    "device": "pro",
+    "api": 1,
+    "mode": "debug",
+    "before": 498918,
+    "after": 499285,
+    "delta": 367,
+    "warnings": 0,
+    "beforeWarnings": 0
+  },
+  {
+    "device": "pro",
+    "api": 1,
+    "mode": "release",
+    "before": 452366,
+    "after": 452652,
+    "delta": 286,
+    "warnings": 0,
+    "beforeWarnings": 0
+  },
+  {
+    "device": "pro",
+    "api": 2,
+    "mode": "debug",
+    "before": 628488,
+    "after": 629680,
+    "delta": 1192,
+    "warnings": 0,
+    "beforeWarnings": 0
+  },
+  {
+    "device": "pro",
+    "api": 2,
+    "mode": "release",
+    "before": 581586,
+    "after": 582689,
+    "delta": 1103,
+    "warnings": 0,
+    "beforeWarnings": 0
+  },
+  {
+    "device": "band9",
+    "api": 1,
+    "mode": "debug",
+    "before": 453450,
+    "after": 453817,
+    "delta": 367,
+    "warnings": 0,
+    "beforeWarnings": 0
+  },
+  {
+    "device": "band9",
+    "api": 1,
+    "mode": "release",
+    "before": 406203,
+    "after": 406483,
+    "delta": 280,
+    "warnings": 0,
+    "beforeWarnings": 0
+  },
+  {
+    "device": "band9",
+    "api": 2,
+    "mode": "debug",
+    "before": 557875,
+    "after": 558989,
+    "delta": 1114,
+    "warnings": 0,
+    "beforeWarnings": 0
+  },
+  {
+    "device": "band9",
+    "api": 2,
+    "mode": "release",
+    "before": 510289,
+    "after": 511302,
+    "delta": 1013,
+    "warnings": 0,
+    "beforeWarnings": 0
+  }
+]

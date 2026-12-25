@@ -1,6 +1,6 @@
 {
   "name": "vela-wear-m3",
-  "version": "0.2.1",
+  "version": "0.2.2",
   "description": "Wear Material 3 Expressive component library for Xiaomi Vela",
   "main": "index.js",
   "types": "index.d.ts",

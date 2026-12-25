@@ -1,5 +1,5 @@
     <!-- AlertDialog: icon, title, text, dismiss (60dp tonal r18) + confirm (63x54 pill rotated -45°) -->
-    <div class="ovl {{dlgOut ? 'ovl-out' : 'ovl-in'}}" if="{{dlgOn}}" onswipe="onPageSwipe">
+    <div class="ovl {{dlgOut ? 'ovl-out' : dlgEntering ? 'ovl-in' : 'ovl-rest'}}" if="{{dlgOn}}" onswipe="onPageSwipe">
       <div class="dlg-col">
         <image class="ic24" src="/common/img/delete_onBackground_24.png"></image>
         <text class="t-titleM c-onS dlg-title">删除记录？</text>

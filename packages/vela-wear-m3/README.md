@@ -27,14 +27,18 @@ console.log(result.device, result.images)
 
 ### 从 npm 安装
 
-在已执行 `npm init -y` 的空项目中安装 [vela-wear-m3@0.2.1](https://www.npmjs.com/package/vela-wear-m3/v/0.2.1) 与构建工具。0.2.1 采用 Apache-2.0，适合商业项目与闭源应用集成。需要 Node.js 18 及以上，详细步骤见[快速上手](docs/GETTING-STARTED.md)。从本地源码安装时可先打包，再使用 tarball 路径替换安装命令中的库名和版本。
+在已执行 `npm init -y` 的空项目中安装 [vela-wear-m3@0.2.2](https://www.npmjs.com/package/vela-wear-m3/v/0.2.2) 与构建工具。0.2.1 起采用 Apache-2.0，适合商业项目与闭源应用集成。需要 Node.js 18 及以上，详细步骤见[快速上手](docs/GETTING-STARTED.md)。从本地源码安装时可先打包，再使用 tarball 路径替换安装命令中的库名和版本。
 
 ```sh
-npm install -D vela-wear-m3@0.2.1 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
+npm install -D vela-wear-m3@0.2.2 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
 npx vela-wear-m3 init
 npx vela-wear-m3 gen --device round
 npx aiot build
 ```
+
+## 0.2.2 修复
+
+按固定 AndroidX 源码重做 `CheckboxButton`（18dp 方框、双向 14 帧弹簧采样与 Oklab 插值动画、快速反向点击与生命周期清理）；修复 `AlertDialog` 与 `Confirmation` 覆盖层在 Xiaomi S4（`vela-pre-4.0`／API 2 release）模拟器上的放大残留、底层透出与对勾首帧残留问题，并清理静态 `Button` 图标槽中不存在的 `$item.bg` 引用。圆屏／Pro／band10 CheckboxButton 已在模拟器实测静止态与中间态，圆屏 Dialog／Confirmation 已在模拟器复测；band9、API 1 原生复测及真机表现仍待进一步验收。
 
 ## 0.2.1 修复
 

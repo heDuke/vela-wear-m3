@@ -1,4 +1,6 @@
 /* full-screen overlays (dialog / confirmation) */
-.ovl { position: absolute; left: 0px; top: 0px; width: $[W]px; height: $[H]px; background-color: #000000; transform: scale(1); transform-origin: $[W / 2]px $[H / 2]px; }
+.ovl { position: absolute; left: 0px; top: 0px; width: $[W]px; height: $[H]px; background-color: #000000; transform: scale(1); transform-origin: $[W / 2]px $[H / 2]px; opacity: 1; }
+/* 显式恢复静止态，避免 Vela 保留进入动画的旧 transform / opacity。 */
+.ovl-rest { opacity: 1; transform: scale(1); background-color: #000000; }
 /* Wear M3 Dialog.kt enter 1.25->1 / exit 1->1.25 with alpha; androidx springs sampled (tools/ui-context.js ovCss) */
 $[ovCss()]

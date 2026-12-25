@@ -143,6 +143,10 @@ npm run build
 
 ## 当前状态
 
+- 当前开发源码已修正 CheckboxButton 的填充方框、灰色未选中轮廓及双向动画，参考图和复测范围见 [Checkbox 验收记录](docs/screenshots/checkbox-2026-12-22/README.md)。已合入 0.2.2 源码（Demo versionCode 5），待发布到 GitHub Release 与 npm。
+
+- 当前开发源码已针对 Xiaomi S4 模拟器的对话框覆盖层穿透与放大残留增加静止态处理，复测截图及范围见 [Dialog 验收记录](docs/screenshots/dialog-overlay-2026-12-22/README.md)。已合入 0.2.2 源码（Demo versionCode 5），待发布到 GitHub Release 与 npm。
+
 - npm 0.2.0 已通过空缓存安装、CLI 初始化和 band10 增强版生成验证。安装包 SHA-512 与发布候选包一致，独立项目的 round 基础版 debug RPK 构建通过。
 - 2026-12-20：修正圆屏 ScrollIndicator 的过大间隔、旋转与端帽错位及额外亮边，保留 Wear M3 的 3dp 间隙；已在 AIoT IDE 的 Xiaomi S4 模拟器核对列表顶部、中段和底部，见[实测截图与验证记录](docs/screenshots/scroll-indicator-2026-12-20/README.md)。
 

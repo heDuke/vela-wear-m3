@@ -960,6 +960,181 @@
     "radius": 217.0,
     "src": "/common/img/pager_v6.png"
    }
+  },
+  "checkbox": {
+   "ms": 33,
+   "on": [
+    {
+     "src": "/common/img/cb_on_0.png",
+     "p": 0.0,
+     "c": 0.0,
+     "bg": "#332E3C"
+    },
+    {
+     "src": "/common/img/cb_on_1.png",
+     "p": 0.3499,
+     "c": 0.1001,
+     "bg": "#353042"
+    },
+    {
+     "src": "/common/img/cb_on_2.png",
+     "p": 0.7064,
+     "c": 0.2878,
+     "bg": "#3A334C"
+    },
+    {
+     "src": "/common/img/cb_on_3.png",
+     "p": 0.8842,
+     "c": 0.4739,
+     "bg": "#3F3557"
+    },
+    {
+     "src": "/common/img/cb_on_4.png",
+     "p": 0.9575,
+     "c": 0.6276,
+     "bg": "#433860"
+    },
+    {
+     "src": "/common/img/cb_on_5.png",
+     "p": 0.9851,
+     "c": 0.7441,
+     "bg": "#463967"
+    },
+    {
+     "src": "/common/img/cb_on_6.png",
+     "p": 0.9949,
+     "c": 0.8278,
+     "bg": "#483B6C"
+    },
+    {
+     "src": "/common/img/cb_on_7.png",
+     "p": 0.9983,
+     "c": 0.886,
+     "bg": "#4A3B6F"
+    },
+    {
+     "src": "/common/img/cb_on_8.png",
+     "p": 0.9994,
+     "c": 0.9255,
+     "bg": "#4B3C72"
+    },
+    {
+     "src": "/common/img/cb_on_9.png",
+     "p": 0.9998,
+     "c": 0.9518,
+     "bg": "#4C3C73"
+    },
+    {
+     "src": "/common/img/cb_on_10.png",
+     "p": 0.9999,
+     "c": 0.9691,
+     "bg": "#4C3D74"
+    },
+    {
+     "src": "/common/img/cb_on_11.png",
+     "p": 1.0,
+     "c": 0.9803,
+     "bg": "#4C3D75"
+    },
+    {
+     "src": "/common/img/cb_on_12.png",
+     "p": 1.0,
+     "c": 0.9875,
+     "bg": "#4D3D75"
+    },
+    {
+     "src": "/common/img/cb_on_13.png",
+     "p": 1.0,
+     "c": 1.0,
+     "bg": "#4D3D76"
+    }
+   ],
+   "off": [
+    {
+     "src": "/common/img/cb_on_13.png",
+     "p": 1.0,
+     "c": 1.0,
+     "bg": "#4D3D76"
+    },
+    {
+     "src": "/common/img/cb_off_1.png",
+     "p": 0.6501,
+     "c": 0.8999,
+     "bg": "#4A3C70"
+    },
+    {
+     "src": "/common/img/cb_off_2.png",
+     "p": 0.2936,
+     "c": 0.7122,
+     "bg": "#453965"
+    },
+    {
+     "src": "/common/img/cb_off_3.png",
+     "p": 0.1158,
+     "c": 0.5261,
+     "bg": "#40365A"
+    },
+    {
+     "src": "/common/img/cb_off_4.png",
+     "p": 0.0425,
+     "c": 0.3724,
+     "bg": "#3C3451"
+    },
+    {
+     "src": "/common/img/cb_off_5.png",
+     "p": 0.0149,
+     "c": 0.2559,
+     "bg": "#39324A"
+    },
+    {
+     "src": "/common/img/cb_off_6.png",
+     "p": 0.0051,
+     "c": 0.1722,
+     "bg": "#373146"
+    },
+    {
+     "src": "/common/img/cb_off_7.png",
+     "p": 0.0017,
+     "c": 0.114,
+     "bg": "#363042"
+    },
+    {
+     "src": "/common/img/cb_off_8.png",
+     "p": 0.0006,
+     "c": 0.0745,
+     "bg": "#352F40"
+    },
+    {
+     "src": "/common/img/cb_off_9.png",
+     "p": 0.0002,
+     "c": 0.0482,
+     "bg": "#342F3F"
+    },
+    {
+     "src": "/common/img/cb_off_10.png",
+     "p": 0.0001,
+     "c": 0.0309,
+     "bg": "#342F3E"
+    },
+    {
+     "src": "/common/img/cb_off_11.png",
+     "p": 0.0,
+     "c": 0.0197,
+     "bg": "#332E3D"
+    },
+    {
+     "src": "/common/img/cb_off_12.png",
+     "p": 0.0,
+     "c": 0.0125,
+     "bg": "#332E3D"
+    },
+    {
+     "src": "/common/img/cb_on_0.png",
+     "p": 0.0,
+     "c": 0.0,
+     "bg": "#332E3C"
+    }
+   ]
   }
  },
  "pro": {
@@ -1867,6 +2042,181 @@
     "radius": 152.0,
     "src": "/common/img/pager_v6.png"
    }
+  },
+  "checkbox": {
+   "ms": 33,
+   "on": [
+    {
+     "src": "/common/img/cb_on_0.png",
+     "p": 0.0,
+     "c": 0.0,
+     "bg": "#332E3C"
+    },
+    {
+     "src": "/common/img/cb_on_1.png",
+     "p": 0.3499,
+     "c": 0.1001,
+     "bg": "#353042"
+    },
+    {
+     "src": "/common/img/cb_on_2.png",
+     "p": 0.7064,
+     "c": 0.2878,
+     "bg": "#3A334C"
+    },
+    {
+     "src": "/common/img/cb_on_3.png",
+     "p": 0.8842,
+     "c": 0.4739,
+     "bg": "#3F3557"
+    },
+    {
+     "src": "/common/img/cb_on_4.png",
+     "p": 0.9575,
+     "c": 0.6276,
+     "bg": "#433860"
+    },
+    {
+     "src": "/common/img/cb_on_5.png",
+     "p": 0.9851,
+     "c": 0.7441,
+     "bg": "#463967"
+    },
+    {
+     "src": "/common/img/cb_on_6.png",
+     "p": 0.9949,
+     "c": 0.8278,
+     "bg": "#483B6C"
+    },
+    {
+     "src": "/common/img/cb_on_7.png",
+     "p": 0.9983,
+     "c": 0.886,
+     "bg": "#4A3B6F"
+    },
+    {
+     "src": "/common/img/cb_on_8.png",
+     "p": 0.9994,
+     "c": 0.9255,
+     "bg": "#4B3C72"
+    },
+    {
+     "src": "/common/img/cb_on_9.png",
+     "p": 0.9998,
+     "c": 0.9518,
+     "bg": "#4C3C73"
+    },
+    {
+     "src": "/common/img/cb_on_10.png",
+     "p": 0.9999,
+     "c": 0.9691,
+     "bg": "#4C3D74"
+    },
+    {
+     "src": "/common/img/cb_on_11.png",
+     "p": 1.0,
+     "c": 0.9803,
+     "bg": "#4C3D75"
+    },
+    {
+     "src": "/common/img/cb_on_12.png",
+     "p": 1.0,
+     "c": 0.9875,
+     "bg": "#4D3D75"
+    },
+    {
+     "src": "/common/img/cb_on_13.png",
+     "p": 1.0,
+     "c": 1.0,
+     "bg": "#4D3D76"
+    }
+   ],
+   "off": [
+    {
+     "src": "/common/img/cb_on_13.png",
+     "p": 1.0,
+     "c": 1.0,
+     "bg": "#4D3D76"
+    },
+    {
+     "src": "/common/img/cb_off_1.png",
+     "p": 0.6501,
+     "c": 0.8999,
+     "bg": "#4A3C70"
+    },
+    {
+     "src": "/common/img/cb_off_2.png",
+     "p": 0.2936,
+     "c": 0.7122,
+     "bg": "#453965"
+    },
+    {
+     "src": "/common/img/cb_off_3.png",
+     "p": 0.1158,
+     "c": 0.5261,
+     "bg": "#40365A"
+    },
+    {
+     "src": "/common/img/cb_off_4.png",
+     "p": 0.0425,
+     "c": 0.3724,
+     "bg": "#3C3451"
+    },
+    {
+     "src": "/common/img/cb_off_5.png",
+     "p": 0.0149,
+     "c": 0.2559,
+     "bg": "#39324A"
+    },
+    {
+     "src": "/common/img/cb_off_6.png",
+     "p": 0.0051,
+     "c": 0.1722,
+     "bg": "#373146"
+    },
+    {
+     "src": "/common/img/cb_off_7.png",
+     "p": 0.0017,
+     "c": 0.114,
+     "bg": "#363042"
+    },
+    {
+     "src": "/common/img/cb_off_8.png",
+     "p": 0.0006,
+     "c": 0.0745,
+     "bg": "#352F40"
+    },
+    {
+     "src": "/common/img/cb_off_9.png",
+     "p": 0.0002,
+     "c": 0.0482,
+     "bg": "#342F3F"
+    },
+    {
+     "src": "/common/img/cb_off_10.png",
+     "p": 0.0001,
+     "c": 0.0309,
+     "bg": "#342F3E"
+    },
+    {
+     "src": "/common/img/cb_off_11.png",
+     "p": 0.0,
+     "c": 0.0197,
+     "bg": "#332E3D"
+    },
+    {
+     "src": "/common/img/cb_off_12.png",
+     "p": 0.0,
+     "c": 0.0125,
+     "bg": "#332E3D"
+    },
+    {
+     "src": "/common/img/cb_on_0.png",
+     "p": 0.0,
+     "c": 0.0,
+     "bg": "#332E3C"
+    }
+   ]
   }
  },
  "band10": {
@@ -2774,6 +3124,181 @@
     "radius": 93.0,
     "src": "/common/img/pager_v6.png"
    }
+  },
+  "checkbox": {
+   "ms": 33,
+   "on": [
+    {
+     "src": "/common/img/cb_on_0.png",
+     "p": 0.0,
+     "c": 0.0,
+     "bg": "#332E3C"
+    },
+    {
+     "src": "/common/img/cb_on_1.png",
+     "p": 0.3499,
+     "c": 0.1001,
+     "bg": "#353042"
+    },
+    {
+     "src": "/common/img/cb_on_2.png",
+     "p": 0.7064,
+     "c": 0.2878,
+     "bg": "#3A334C"
+    },
+    {
+     "src": "/common/img/cb_on_3.png",
+     "p": 0.8842,
+     "c": 0.4739,
+     "bg": "#3F3557"
+    },
+    {
+     "src": "/common/img/cb_on_4.png",
+     "p": 0.9575,
+     "c": 0.6276,
+     "bg": "#433860"
+    },
+    {
+     "src": "/common/img/cb_on_5.png",
+     "p": 0.9851,
+     "c": 0.7441,
+     "bg": "#463967"
+    },
+    {
+     "src": "/common/img/cb_on_6.png",
+     "p": 0.9949,
+     "c": 0.8278,
+     "bg": "#483B6C"
+    },
+    {
+     "src": "/common/img/cb_on_7.png",
+     "p": 0.9983,
+     "c": 0.886,
+     "bg": "#4A3B6F"
+    },
+    {
+     "src": "/common/img/cb_on_8.png",
+     "p": 0.9994,
+     "c": 0.9255,
+     "bg": "#4B3C72"
+    },
+    {
+     "src": "/common/img/cb_on_9.png",
+     "p": 0.9998,
+     "c": 0.9518,
+     "bg": "#4C3C73"
+    },
+    {
+     "src": "/common/img/cb_on_10.png",
+     "p": 0.9999,
+     "c": 0.9691,
+     "bg": "#4C3D74"
+    },
+    {
+     "src": "/common/img/cb_on_11.png",
+     "p": 1.0,
+     "c": 0.9803,
+     "bg": "#4C3D75"
+    },
+    {
+     "src": "/common/img/cb_on_12.png",
+     "p": 1.0,
+     "c": 0.9875,
+     "bg": "#4D3D75"
+    },
+    {
+     "src": "/common/img/cb_on_13.png",
+     "p": 1.0,
+     "c": 1.0,
+     "bg": "#4D3D76"
+    }
+   ],
+   "off": [
+    {
+     "src": "/common/img/cb_on_13.png",
+     "p": 1.0,
+     "c": 1.0,
+     "bg": "#4D3D76"
+    },
+    {
+     "src": "/common/img/cb_off_1.png",
+     "p": 0.6501,
+     "c": 0.8999,
+     "bg": "#4A3C70"
+    },
+    {
+     "src": "/common/img/cb_off_2.png",
+     "p": 0.2936,
+     "c": 0.7122,
+     "bg": "#453965"
+    },
+    {
+     "src": "/common/img/cb_off_3.png",
+     "p": 0.1158,
+     "c": 0.5261,
+     "bg": "#40365A"
+    },
+    {
+     "src": "/common/img/cb_off_4.png",
+     "p": 0.0425,
+     "c": 0.3724,
+     "bg": "#3C3451"
+    },
+    {
+     "src": "/common/img/cb_off_5.png",
+     "p": 0.0149,
+     "c": 0.2559,
+     "bg": "#39324A"
+    },
+    {
+     "src": "/common/img/cb_off_6.png",
+     "p": 0.0051,
+     "c": 0.1722,
+     "bg": "#373146"
+    },
+    {
+     "src": "/common/img/cb_off_7.png",
+     "p": 0.0017,
+     "c": 0.114,
+     "bg": "#363042"
+    },
+    {
+     "src": "/common/img/cb_off_8.png",
+     "p": 0.0006,
+     "c": 0.0745,
+     "bg": "#352F40"
+    },
+    {
+     "src": "/common/img/cb_off_9.png",
+     "p": 0.0002,
+     "c": 0.0482,
+     "bg": "#342F3F"
+    },
+    {
+     "src": "/common/img/cb_off_10.png",
+     "p": 0.0001,
+     "c": 0.0309,
+     "bg": "#342F3E"
+    },
+    {
+     "src": "/common/img/cb_off_11.png",
+     "p": 0.0,
+     "c": 0.0197,
+     "bg": "#332E3D"
+    },
+    {
+     "src": "/common/img/cb_off_12.png",
+     "p": 0.0,
+     "c": 0.0125,
+     "bg": "#332E3D"
+    },
+    {
+     "src": "/common/img/cb_on_0.png",
+     "p": 0.0,
+     "c": 0.0,
+     "bg": "#332E3C"
+    }
+   ]
   }
  },
  "band9": {
@@ -3681,6 +4206,181 @@
     "radius": 83.0,
     "src": "/common/img/pager_v6.png"
    }
+  },
+  "checkbox": {
+   "ms": 33,
+   "on": [
+    {
+     "src": "/common/img/cb_on_0.png",
+     "p": 0.0,
+     "c": 0.0,
+     "bg": "#332E3C"
+    },
+    {
+     "src": "/common/img/cb_on_1.png",
+     "p": 0.3499,
+     "c": 0.1001,
+     "bg": "#353042"
+    },
+    {
+     "src": "/common/img/cb_on_2.png",
+     "p": 0.7064,
+     "c": 0.2878,
+     "bg": "#3A334C"
+    },
+    {
+     "src": "/common/img/cb_on_3.png",
+     "p": 0.8842,
+     "c": 0.4739,
+     "bg": "#3F3557"
+    },
+    {
+     "src": "/common/img/cb_on_4.png",
+     "p": 0.9575,
+     "c": 0.6276,
+     "bg": "#433860"
+    },
+    {
+     "src": "/common/img/cb_on_5.png",
+     "p": 0.9851,
+     "c": 0.7441,
+     "bg": "#463967"
+    },
+    {
+     "src": "/common/img/cb_on_6.png",
+     "p": 0.9949,
+     "c": 0.8278,
+     "bg": "#483B6C"
+    },
+    {
+     "src": "/common/img/cb_on_7.png",
+     "p": 0.9983,
+     "c": 0.886,
+     "bg": "#4A3B6F"
+    },
+    {
+     "src": "/common/img/cb_on_8.png",
+     "p": 0.9994,
+     "c": 0.9255,
+     "bg": "#4B3C72"
+    },
+    {
+     "src": "/common/img/cb_on_9.png",
+     "p": 0.9998,
+     "c": 0.9518,
+     "bg": "#4C3C73"
+    },
+    {
+     "src": "/common/img/cb_on_10.png",
+     "p": 0.9999,
+     "c": 0.9691,
+     "bg": "#4C3D74"
+    },
+    {
+     "src": "/common/img/cb_on_11.png",
+     "p": 1.0,
+     "c": 0.9803,
+     "bg": "#4C3D75"
+    },
+    {
+     "src": "/common/img/cb_on_12.png",
+     "p": 1.0,
+     "c": 0.9875,
+     "bg": "#4D3D75"
+    },
+    {
+     "src": "/common/img/cb_on_13.png",
+     "p": 1.0,
+     "c": 1.0,
+     "bg": "#4D3D76"
+    }
+   ],
+   "off": [
+    {
+     "src": "/common/img/cb_on_13.png",
+     "p": 1.0,
+     "c": 1.0,
+     "bg": "#4D3D76"
+    },
+    {
+     "src": "/common/img/cb_off_1.png",
+     "p": 0.6501,
+     "c": 0.8999,
+     "bg": "#4A3C70"
+    },
+    {
+     "src": "/common/img/cb_off_2.png",
+     "p": 0.2936,
+     "c": 0.7122,
+     "bg": "#453965"
+    },
+    {
+     "src": "/common/img/cb_off_3.png",
+     "p": 0.1158,
+     "c": 0.5261,
+     "bg": "#40365A"
+    },
+    {
+     "src": "/common/img/cb_off_4.png",
+     "p": 0.0425,
+     "c": 0.3724,
+     "bg": "#3C3451"
+    },
+    {
+     "src": "/common/img/cb_off_5.png",
+     "p": 0.0149,
+     "c": 0.2559,
+     "bg": "#39324A"
+    },
+    {
+     "src": "/common/img/cb_off_6.png",
+     "p": 0.0051,
+     "c": 0.1722,
+     "bg": "#373146"
+    },
+    {
+     "src": "/common/img/cb_off_7.png",
+     "p": 0.0017,
+     "c": 0.114,
+     "bg": "#363042"
+    },
+    {
+     "src": "/common/img/cb_off_8.png",
+     "p": 0.0006,
+     "c": 0.0745,
+     "bg": "#352F40"
+    },
+    {
+     "src": "/common/img/cb_off_9.png",
+     "p": 0.0002,
+     "c": 0.0482,
+     "bg": "#342F3F"
+    },
+    {
+     "src": "/common/img/cb_off_10.png",
+     "p": 0.0001,
+     "c": 0.0309,
+     "bg": "#342F3E"
+    },
+    {
+     "src": "/common/img/cb_off_11.png",
+     "p": 0.0,
+     "c": 0.0197,
+     "bg": "#332E3D"
+    },
+    {
+     "src": "/common/img/cb_off_12.png",
+     "p": 0.0,
+     "c": 0.0125,
+     "bg": "#332E3D"
+    },
+    {
+     "src": "/common/img/cb_on_0.png",
+     "p": 0.0,
+     "c": 0.0,
+     "bg": "#332E3C"
+    }
+   ]
   }
  }
 }

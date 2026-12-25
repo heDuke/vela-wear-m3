@@ -49,7 +49,7 @@ function main(){
   run('tools/gen.js',[id,'--animation',animation]);
   const sourceDigest=prepareInput();
   const assetFiles=fs.readdirSync('src/common/img'),assetBytes=assetFiles.reduce((s,f)=>s+fs.statSync(path.join('src/common/img',f)).size,0);
-  const animationBytes=assetFiles.filter(f=>/^(ind_|arcLoad_|morph_|buttonMorph_|compactMorph_|playPause_|check_draw_|sw_[in]_)/.test(f)).reduce((s,f)=>s+fs.statSync(path.join('src/common/img',f)).size,0);
+  const animationBytes=assetFiles.filter(f=>/^(ind_|arcLoad_|morph_|buttonMorph_|compactMorph_|playPause_|check_draw_|cb_|sw_[in]_)/.test(f)).reduce((s,f)=>s+fs.statSync(path.join('src/common/img',f)).size,0);
   for(const mode of ['debug','release']){
    const name='velam3demo-'+id+'-api'+(animation==='enhanced'?2:1)+'-'+mode;
    const started=Date.now();
