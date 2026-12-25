@@ -1,3 +1,5 @@
+> 组件库 [v0.2.2 社区测试预发布](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.2.2) 已公开，含独立 tarball、四设备 ZIP、16 个 RPK 全集及校验文件（9 个附件），源码标签指向 `aabc50e`，GitHub Actions CI（`main` 与 `v0.2.2`）均已通过，Demo 内部版本 `1.2.0`（`versionCode 5`）。npm `vela-wear-m3@0.2.2`（Apache-2.0）已发布并设为 `latest`，registry `dist.integrity` 与本地 tarball（`sha512-aAYa5udElB7EK3YawRoF2HGGID1CcXY1fPVCeyj+hdSeGaFR3XYiJjLLt3QUZDB496xckI1d7nyxMBCsuhwOWg==`）一致。
+>
 > 组件库 [v0.2.1 社区测试预发布](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.2.1) 已公开，含独立 tarball、四设备 ZIP、16 个 RPK 的全集及校验文件。9 个公开附件重新下载并核对 SHA-256 通过，源码标签指向 `d725db5`。npm 发布待完成，registry 公开版本仍为 0.2.0。
 >
 > 2026-12-20：`0.2.1` 修复包含圆屏 ScrollIndicator，同步纳入 npm 0.2.0 已有的 CLI、类型声明和输出目录保护。本轮验证见 [ScrollIndicator 记录](screenshots/scroll-indicator-2026-12-20/README.md)。

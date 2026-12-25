@@ -6,10 +6,10 @@
 
 为圆屏、矩形屏（Pro）和胶囊屏手环（band10／band9）提供组件、布局与交互动效，并随附一个使用该库的九页 Demo。
 
-[0.2.1 社区测试更新](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.2.1) · [npm 0.2.0（历史 GPL 版）](https://www.npmjs.com/package/vela-wear-m3/v/0.2.0) · [快速开始](#快速开始) · [API 文档](packages/vela-wear-m3/docs/API.md) · [组件指南](packages/vela-wear-m3/docs/COMPONENTS.md) · [AI 开发工具使用声明](#ai-开发工具使用声明)
+[0.2.2 社区测试更新](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.2.2) · [npm 0.2.2](https://www.npmjs.com/package/vela-wear-m3/v/0.2.2) · [快速开始](#快速开始) · [API 文档](packages/vela-wear-m3/docs/API.md) · [组件指南](packages/vela-wear-m3/docs/COMPONENTS.md) · [AI 开发工具使用声明](#ai-开发工具使用声明)
 
 ```sh
-npm install -D https://github.com/heDuke/vela-wear-m3/releases/download/v0.2.1/vela-wear-m3-0.2.1.tgz
+npm install -D vela-wear-m3@0.2.2
 ```
 
 <picture>
@@ -73,16 +73,16 @@ npm install -D https://github.com/heDuke/vela-wear-m3/releases/download/v0.2.1/v
 
 ### 作为独立库接入
 
-组件库 0.2.1 采用 Apache-2.0，已在 [GitHub Release](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.2.1) 提供独立安装包。npm registry 仍为历史 GPL 版本 0.2.0，0.2.1 的 npm 发布待完成。
+组件库 0.2.2 采用 Apache-2.0（自 0.2.1 起切换），已同步发布到 [npm](https://www.npmjs.com/package/vela-wear-m3/v/0.2.2) 与 [GitHub Release v0.2.2](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.2.2)（提供离线 tarball）。
 
-需要 Node.js 18 及以上。以下命令安装 GitHub Release 的 0.2.1 组件库及构建工具，在新目录中生成圆屏示例并构建 debug 包。
+需要 Node.js 18 及以上。以下命令从 npm 安装 0.2.2 组件库及构建工具，在新目录中生成圆屏示例并构建 debug 包。
 
 ```sh
 mkdir my-vela-app
 cd my-vela-app
 npm init -y
 npm pkg set license=Apache-2.0
-npm install --save-dev https://github.com/heDuke/vela-wear-m3/releases/download/v0.2.1/vela-wear-m3-0.2.1.tgz aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
+npm install --save-dev vela-wear-m3@0.2.2 aiot-toolkit@2.0.5 @aiot-toolkit/jsc@1.0.10
 npx vela-wear-m3 init
 npx vela-wear-m3 gen --input template --out src --device round --animation basic
 npx aiot build
@@ -99,13 +99,13 @@ npx aiot build
 
 已有项目请先备份手写源码。`init` 默认只创建新的 `template/` 目录，`gen` 会替换已标记的生成目录。可用 `--out` 另选输出路径。
 
-圆屏 ScrollIndicator 修复已纳入 **0.2.1 社区测试更新**，可从 GitHub Release 安装新库并重新生成代码。npm 发布待完成，当前 registry 的 `latest` 为 0.2.0。
+CheckboxButton 重做与 Dialog／Confirmation 覆盖层静止态修复已纳入 **0.2.2**（GitHub Release 与 npm 同步更新），同时包含 0.2.1 的圆屏 ScrollIndicator 修复。
 
 ### 运行九页 Demo
 
-到 [v0.2.1 社区测试预发布](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.2.1) 选择对应布局的 ZIP。各设备 ZIP 包含 API 1／API 2 的 debug／release 包，全设备合集包含 16 个 RPK。实际安装取决于固件和安装工具，真机兼容性仍需验证。
+到 [v0.2.2 社区测试预发布](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.2.2) 选择对应布局的 ZIP。各设备 ZIP 包含 API 1／API 2 的 debug／release 包，全设备合集包含 16 个 RPK。实际安装取决于固件和安装工具，真机兼容性仍需验证。
 
-Demo 内部版本为 1.2.0（versionCode 4），包含组件库 0.2.1 的圆屏滚动条修复及授权更新。较早的 [v0.1.0 预发布](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.1.0) 继续保留。
+Demo 内部版本为 1.2.0（versionCode 5），包含组件库 0.2.2 的 CheckboxButton 与 Dialog／Confirmation 修复。较早的 [v0.2.1 预发布](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.2.1) 与 [v0.1.0 预发布](https://github.com/heDuke/vela-wear-m3/releases/tag/v0.1.0) 继续保留。
 
 从源码构建 Demo 需要 Node.js 20 及以上（预览工具依赖的 `playwright-core` 要求 Node 20；独立库本身最低 18）：
 
@@ -143,9 +143,9 @@ npm run build
 
 ## 当前状态
 
-- 当前开发源码已修正 CheckboxButton 的填充方框、灰色未选中轮廓及双向动画，参考图和复测范围见 [Checkbox 验收记录](docs/screenshots/checkbox-2026-12-22/README.md)。已合入 0.2.2 源码（Demo versionCode 5），待发布到 GitHub Release 与 npm。
+- 已修正 CheckboxButton 的填充方框、灰色未选中轮廓及双向动画，参考图和复测范围见 [Checkbox 验收记录](docs/screenshots/checkbox-2026-12-22/README.md)。已纳入 v0.2.2 与 npm 0.2.2 发布。
 
-- 当前开发源码已针对 Xiaomi S4 模拟器的对话框覆盖层穿透与放大残留增加静止态处理，复测截图及范围见 [Dialog 验收记录](docs/screenshots/dialog-overlay-2026-12-22/README.md)。已合入 0.2.2 源码（Demo versionCode 5），待发布到 GitHub Release 与 npm。
+- 已针对 Xiaomi S4 模拟器的对话框覆盖层穿透与放大残留增加静止态处理，复测截图及范围见 [Dialog 验收记录](docs/screenshots/dialog-overlay-2026-12-22/README.md)。已纳入 v0.2.2 与 npm 0.2.2 发布。
 
 - npm 0.2.0 已通过空缓存安装、CLI 初始化和 band10 增强版生成验证。安装包 SHA-512 与发布候选包一致，独立项目的 round 基础版 debug RPK 构建通过。
 - 2026-12-20：修正圆屏 ScrollIndicator 的过大间隔、旋转与端帽错位及额外亮边，保留 Wear M3 的 3dp 间隙；已在 AIoT IDE 的 Xiaomi S4 模拟器核对列表顶部、中段和底部，见[实测截图与验证记录](docs/screenshots/scroll-indicator-2026-12-20/README.md)。
