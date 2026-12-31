@@ -11,3 +11,8 @@ const ML={rOff:$[dp(pill?22:26)],rOn:$[dp(18)],rP:$[dp(8)],hd:$[dp(56)],row:$[dp
   headphones:['/common/img/md_op_hp_24.png','/common/img/md_op_hpt_24.png'],speaker:['/common/img/md_op_spk_24.png','/common/img/md_op_spkt_24.png'],
   bluetooth:['/common/img/md_op_bt_24.png','/common/img/md_op_btt_24.png']}}
 const mlS={liked:false,shuffle:false,repeat:'off',items:[],cur:null,devices:[]}
+// Player column ScrollIndicator wrapper box [left, top, width, height] in px: right edge strip that holds every indicator
+// piece but stays clear of the settings buttons (round / pro) or, on bands where the strip overlaps the More touch cell
+// horizontally, ends above the settings row.
+const MLSI={b:$[round?'[436,150,30,162]':pill?(W<200?'[172,197,20,96]':'[192,212,20,96]'):'[316,184,20,112]']}
+MLSI.dx=MLSI.b[0];MLSI.dy=MLSI.b[1]

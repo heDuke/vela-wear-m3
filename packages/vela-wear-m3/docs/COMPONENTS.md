@@ -66,6 +66,8 @@ edge-button 使用 ebSt、通用按压方法与 showConfirm 回调。应用不�
 
 可选音量适配器：再引入 `media-volume.head.js`（导入 `@system.volume`）与 `media-volume.methods.js`；`mdShow`/`mdHide` 会联动 `mdvShow`/`mdvHide`。`mdvSet(v)` 写 `setMediaValue` 并显示电平；首次 `getMediaValue` 只更新徽章（对齐官方 drop(1)）。manifest 声明 `system.volume`。
 
+播放页：包含 PlayerScreen 的 MediaColumn 会自动注入媒体音量适配器：媒体音量变化时，播放页淡入与音量页相同的音量电平（round 为左侧弧，pro / 手环为左侧直条），不显示增减按钮，约 2.5 s 后淡出。首次读取只更新徽章；页面隐藏期间（例如进入音量页）音量发生变化，返回时也会显示。使用时须在 manifest 的 features 中声明 {"name": "system.volume"}（生成器不会自动添加）；不支持 system.volume 的固件（如 vela-pre-4.0）上，调用异常会被捕获，不影响播放页。band10 / band9 的播放页音量条从下端缩短，避免碰到上一首按钮：band10 为 left 3、top 198、宽 10、高 95 px，band9 为 left 3、top 188、宽 10、高 92 px；音量页保持原长度。
+
 音量页 `volume-screen`（P3，Horologist VolumeScreen）：除媒体控件的 head / data / methods 外，还要引入 Stepper 的 range.head.js / range.data.js / range.js 与 volume-screen.head.js / volume-screen.data.js / volume-screen.methods.js（方法顺序：volume-screen.methods.js → range.js → media.methods.js → base.js），样式 media.css + range.css。onInit 调 `volSetup({max,value,output,name,binding})`，pageShow / pageHide 调 `volShow()` / `volHide()`（不要再调 mdShow / mdHide）。默认绑定 `@system.volume`（manifest 声明 `system.volume`）：进入时 `getMediaValue` 定位，每步 `setMediaValue(v/max)`，系统音量变化回写；`binding:false` 只发事件。其他入口：`volSet(v)`、`volUp()`、`volDown()`、`volSetOutput('headphones'|'watch'[,name])`；回调 `volOnChange(v)`、`volOnDevice()`（点设备键；Vela 无音频路由接口，官方的输出选择需页面自己处理）。
 
 ## Compose 函数名
@@ -686,6 +688,8 @@ Horologist VolumeScreen：androidx Stepper（上 VolumeUp、下 VolumeDown，pri
 ### media-actions / media-queue / media-output-picker（P4）
 
 Compose：`MediaColumn { PlayerScreen(..) DemoTap() MediaActions() MediaQueue() }`，单独的输出选择页写 `MediaColumn { MediaOutputPicker() }`。`MediaColumn` 编成**一条纵向 `<scroll>`**：第一屏是完整播放页（电平、ScrollIndicator、TimeText 留在 scroll 外，播放页自身不再画 TimeText / 电平），下面接 Horologist `EntityScreen` 的头部、按钮行与队列（Wear OS 媒体应用的「播放页下滑」）。注入 media-list 组合（media-list.css / head / data / methods）。
+
+包含 PlayerScreen 的 MediaColumn 在播放页隐藏 ScrollIndicator；向下滚动至少半屏进入操作区 / 队列时淡入（178 ms），返回播放页时淡出（412 ms）。ScrollIndicator 位于右侧的小型容器内，不遮挡播放页控件。单独的输出选择页仍使用原有的 ScrollIndicator。
 
 ```
 fun Player() {

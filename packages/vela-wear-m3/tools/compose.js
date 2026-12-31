@@ -634,7 +634,7 @@ function emitMediaColumn(node, ctx) {
   h += '<scroll id="mlScroll" class="ml-scroll" scroll-y="true" onscroll="onScroll">\n<div class="ml-col">\n';
   if (hasPlayer) h += '<div class="ml-screen">' + kids.filter(isScreen).map(k => emitControl(k, ctx)).join('') + '</div>\n';
   h += kids.filter(k => !isScreen(k)).map(k => emitControl(k, ctx)).join('');
-  h += '<div class="ml-padb"></div>\n</div>\n</scroll>\n<!-- #include @wear/scrollind.tpl -->\n<!-- #include @wear/timetext.tpl -->\n';
+  h += '<div class="ml-padb"></div>\n</div>\n</scroll>\n' + (hasPlayer ? '<!-- #set mlSiGate = true -->\n<div class="ml-si {{mlSiCls}}">\n' : '') + '<!-- #include @wear/scrollind.tpl -->\n' + (hasPlayer ? '</div>\n' : '') + '<!-- #include @wear/timetext.tpl -->\n';
   ctx.inColumn = false;
   return h;
 }
@@ -852,6 +852,7 @@ function inject(script, packs, setters, title, extraOnInit, extraImports, extraP
 
 function extraInit(fns) {
   let s = '';
+  if (fns.has('MediaColumn') && fns.has('PlayerScreen')) s += 'this.mlSiBox=true;this.mlSiShift();';
   if (fns.has('AlertDialog')) s += "this.$watch('dlgOn','onDialogVisibilityChanged');if(this.dlgOn)this.onDialogVisibilityChanged(true);";
   if ([...fns].some(n => n === 'Slider' || n === 'SwitchButton')) s += 'if(this.updateSlider)this.updateSlider();';
   if ([...fns].some(n => n === 'Stepper' || n === 'StepperLevelIndicator')) s += 'if(this.updateRange)this.updateRange();';
@@ -866,10 +867,12 @@ function extraImportsFor(script, fns) {
   return out;
 }
 
-function extraPacksFrom(script) {
+function extraPacksFrom(script, fns) {
   const extra = {};
+  // MediaColumn with a PlayerScreen shows the volume level on system media volume changes: bind @system.volume.
+  const playerColumn = !!fns && fns.has('MediaColumn') && fns.has('PlayerScreen');
   if (/mdaOpen|media-audio/.test(script || '')) extra.mediaAudio = { head: ['media-audio.head.js'], methods: ['media-audio.methods.js'] };
-  if (/mdvSet|media-volume/.test(script || '')) extra.mediaVolume = { head: ['media-volume.head.js'], methods: ['media-volume.methods.js'] };
+  if (/mdvSet|media-volume/.test(script || '') || playerColumn) extra.mediaVolume = { head: ['media-volume.head.js'], methods: ['media-volume.methods.js'] };
   return extra;
 }
 
@@ -877,7 +880,7 @@ function compileM3(source) {
   const ast = parseWithPos(source);
   const page = emitPage(ast);
   const packs = collectPacks(page.fns);
-  const extras = extraPacksFrom(ast.script);
+  const extras = extraPacksFrom(ast.script, page.fns);
   const localPacks = [];
   packs.forEach(p => {
     if (p === 'media') {

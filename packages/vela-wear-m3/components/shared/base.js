@@ -156,6 +156,7 @@
     // #if round
     this.siEnds=siEndStyles(SI,0,scrollFraction(DEV.H,maxY+DEV.H))
     // #endif
+    if(this.mlSiShift)this.mlSiShift()
   },
   rowBounds(type){return rowRanges[type]||{top:0,bottom:0}},
   onScroll(e){if(!active)return;sy=Math.max(0,Math.min(maxY,e.scrollY));this.cancelPress();scrollDirty=true;this.scheduleScroll()},
@@ -165,7 +166,7 @@
   },
   flushScroll(){
     lastScrollFlush=Date.now()
-    if(scrollDirty){scrollDirty=false;this.applyScroll();if(this.onScrolled)this.onScrolled(sy,maxY)}
+    if(scrollDirty){scrollDirty=false;this.applyScroll();if(this.onScrolled)this.onScrolled(sy,maxY);if(this.mlSiScroll)this.mlSiScroll(sy)}
     shownPos+=(scrollGoal-shownPos)*.24
     if(Math.abs(shownPos-scrollGoal)<.001)shownPos=scrollGoal
     const st=siStyle(SI,shownPos,scrollFraction(DEV.H,maxY+DEV.H))
@@ -174,6 +175,7 @@
       // #if round
       this.siEnds=siEndStyles(SI,shownPos,scrollFraction(DEV.H,maxY+DEV.H))
       // #endif
+      if(this.mlSiShift)this.mlSiShift()
     }
     if(scrollDirty||shownPos!==scrollGoal)this.scheduleScroll()
   },

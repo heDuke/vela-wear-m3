@@ -275,4 +275,85 @@ fun X() {
 </template>
 <script>export default { private: {} }</script>`), /it is not provided by onClick/);
 
+// Player volume indicator and player-column scroll indicator on every layout.
+{
+ const fs=require('node:fs'),os=require('node:os'),path=require('node:path'),vm=require('node:vm');
+ const {generate,devices}=require('..');
+ const tmp=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'vela-media-vol-')));
+ try {
+  const input=path.join(tmp,'input');
+  fs.cpSync(path.join(__dirname,'../examples/media/template'),input,{recursive:true});
+  for(const device of Object.keys(devices)){
+   const output=path.join(tmp,device);
+   generate({input,output,device,animation:'enhanced'});
+   const src=fs.readFileSync(path.join(output,'pages/player/player.ux'),'utf8');
+   const tpl=src.match(/<template>([\s\S]*?)<\/template>/)[1];
+   const label=device+': ';
+   assert.match(src,/import volume from ['"]@system\.volume['"]/,label+'player listens to system media volume');
+   assert.match(tpl,/<div class="ml-si \{\{mlSiCls\}\}">/,label+'gated scroll indicator');
+   assert.match(src,/mlSiCls:'ml-si-off'/,label+'scroll indicator initially hidden');
+   assert.match(src,/this\.mlSiBox=true;this\.mlSiShift\(\)/,label+'scroll indicator wrapper initialized');
+   assert.match(src,/\.ml-si-off \{opacity:0;[^}]*transition-duration:412ms/,label+'fade out');
+   assert.match(src,/\.ml-si-on \{opacity:1;[^}]*transition-duration:178ms/,label+'fade in');
+   const wrap=src.match(/\.ml-si \{position:absolute;left:(\d+)px;top:(\d+)px;width:(\d+)px;height:(\d+)px;/);
+   assert(wrap,label+'scroll indicator wrapper style');
+   assert(Number(wrap[3])<devices[device].W/4 && Number(wrap[4])<devices[device].H/2,label+'scroll indicator wrapper is small');
+   assert.doesNotMatch(tpl,/step-zone|vs-dev/,label+'player has no volume adjust buttons');
+   const manifest=JSON.parse(fs.readFileSync(path.join(output,'manifest.json'),'utf8'));
+   assert(manifest.features.some(f=>f.name==='system.volume'),label+'media example manifest declares system.volume');
+   if(device==='round')assert.match(src,/"lv":\{"arc":true/,label+'left arc');
+   else{
+    const bar=s=>{const m=s.match(/\.md-bar \{position:absolute;left:(\d+)px;top:(\d+)px;width:(\d+)px;height:(\d+)px;/);assert(m,label+'bar');return m.slice(1).map(Number)};
+    const [x,y,w,h]=bar(src);
+    const lv=JSON.parse(src.match(/"lv":(\{.*?\})/)[1]);
+    assert.equal(lv.ht,h,label+'fill uses the bar height');assert.equal(lv.lc,h-w);
+    if(device==='band10'||device==='band9'){
+     const ctl=Number(src.match(/\.md-at-ctl \{position:absolute;left:0px;top:(\d+)px;/)[1]);
+     const pp=Number(src.match(/\.md-pp \{width:\d+px;height:(\d+)px;/)[1]);
+     const gap=Number(src.match(/\.md-row \{[^}]*margin-top:(\d+)px;/)[1]);
+     assert(y+h<ctl+pp+gap,label+'player volume bar ends above the previous-track key');
+     const vol=fs.readFileSync(path.join(output,'pages/volume/volume.ux'),'utf8');
+     assert.deepEqual(bar(vol),device==='band10'?[3,198,10,125]:[3,188,10,113],label+'volume page keeps its bar');
+    }
+   }
+  }
+ } finally { fs.rmSync(tmp,{recursive:true,force:true}); }
+
+ assert(media3.includes('media-volume.head.js') && media3.includes('this.mlSiBox=true'),'MediaColumn player injects volume adapter without page-level mdvSet');
+ assert(!picker.includes('ml-si {{mlSiCls}}') && !picker.includes('media-volume.head.js'),'output picker column is unchanged');
+
+ const shared=path.join(__dirname,'../components/shared');
+ let value=.5,fail=false;
+ const volume={
+  getMediaValue(o){if(fail)throw Error('unsupported');o.success({value});},
+  setMediaValue(o){if(fail)throw Error('unsupported');value=o.value;},
+  onMediaValueChanged:null
+ };
+ const head=fs.readFileSync(path.join(shared,'media-volume.head.js'),'utf8').replace(/^import .*$/gm,'');
+ const methods=fs.readFileSync(path.join(shared,'media-volume.methods.js'),'utf8');
+ const ml=fs.readFileSync(path.join(shared,'media-list.methods.js'),'utf8');
+ const scroll=ml.split('\n').find(l=>l.startsWith('mlSiScroll('));
+ const c=vm.runInNewContext(head+';\n({'+methods+'\n'+scroll+'\n})',{volume,DEV:{H:466}});
+ const calls=[];
+ c.mdSetVolume=(v,show)=>calls.push([v,show]);
+ c.mdvShow();
+ assert.deepEqual(calls,[[.5,false]],'initial volume read does not show the indicator');
+ c.mdvHide();value=.3;c.mdvShow();
+ assert.deepEqual(calls.at(-1),[.3,true],'returning after a volume change shows the indicator');
+ c.mdvHide();c.mdvShow();
+ assert.deepEqual(calls.at(-1),[.3,false],'returning without a change keeps it hidden');
+ c.mdvHide();const n=calls.length;assert.equal(volume.onMediaValueChanged,null);
+ c.mdvShow();volume.onMediaValueChanged({value:.7});
+ assert.deepEqual(calls.at(-1),[.7,true],'system volume change shows the indicator');
+ assert.equal(calls.length,n+2);
+ c.mdvHide();fail=true;
+ assert.doesNotThrow(()=>{c.mdvShow();c.mdvSet(.4);c.mdvHide();},'unsupported system.volume does not break the page');
+ c.mlSiScroll(0);assert.equal(c.mlSiCls,'ml-si-off');
+ c.mlSiScroll(232);assert.equal(c.mlSiCls,'ml-si-off');
+ c.mlSiScroll(233);assert.equal(c.mlSiCls,'ml-si-on');
+ c.mlSiScroll(466);assert.equal(c.mlSiCls,'ml-si-on');
+ c.mlSiScroll(0);assert.equal(c.mlSiCls,'ml-si-off');
+}
+
+
 console.log('compose-test ok', ux.length, media.length, media2.length, home.length);

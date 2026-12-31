@@ -33,3 +33,10 @@
 .op-n{width:$[CW-2*dp(14)-(pill?0:dp(30))]px;font-size:$[pill?dp(13):dp(15)]px;line-height:$(18);font-weight:bold;lines:$[pill?1:2];text-overflow:ellipsis;}
 .op-s{width:$[CW-2*dp(14)-(pill?0:dp(30))]px;height:$(16);font-size:$[pill?dp(11):dp(13)]px;line-height:$(16);}
 .op-ft{width:$[CW-dp(32)]px;margin-top:$(4);font-size:$(12);line-height:$(14);color:$[C.onSurfaceVariant];}
+/* Wrapper: small right-edge box so it does not block taps; opacity on the wrapper (class opacity on <image> did not hide it on the emulator). */
+$[(()=>{const b=round?[436,150,30,162]:pill?(W<200?[172,197,20,96]:[192,212,20,96]):[316,184,20,112];return '.ml-si{position:absolute;left:'+b[0]+'px;top:'+b[1]+'px;width:'+b[2]+'px;height:'+b[3]+'px;}'})()]
+.si-track.ml-si-p,.si-thumb.ml-si-p{left:$[(round?442:pill?(W<200?176:196):322)-(round?436:pill?(W<200?172:192):316)]px;}
+.si-track.ml-si-p{top:$[(round?176:pill?(W<200?204:219):190)-(round?150:pill?(W<200?197:212):184)]px;}
+/* Player column ScrollIndicator: hidden on the player screen, fades in (fastEffects 178 ms) below it, out (slowEffects 412 ms) back at it */
+.ml-si-off{opacity:0;transition-property:opacity;transition-duration:412ms;transition-timing-function:cubic-bezier(0.18,0,0.14,1);}
+.ml-si-on{opacity:1;transition-property:opacity;transition-duration:178ms;transition-timing-function:cubic-bezier(0.18,0,0.14,1);}

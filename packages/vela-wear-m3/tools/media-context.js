@@ -9,6 +9,10 @@ const KINDS=Object.keys(G.SIDE);
 module.exports=function(c){
  const {id,W,H,C,dp,pill,round}=c,DV=require('./devices.json')[id],L=G.layout(DV),SL=G.settingsLayout(DV),S=G.SPEC;
  c.mdPP=null;c.mdCtl=null;c.mdInf=null;c.mdSet=null;c.mdLv=null;c.mdVs=null;
+ // Player-page straight volume bar on the bands: the shared bar's lower end overlaps the previous-track key
+ // (band10 bar bottom 323 vs prev top 299; band9 301 vs 286). Shorten the player bar from the bottom only.
+ // VolumeScreen keeps the original bar (mdVs is set on that page).
+ c.mdPlayerBar=()=>{if(!pill||c.mdVs)return null;return id==='band9'?{top:188,h:92}:{top:198,h:95}};
  const segName=i=>i===0?'qs':i===39?'qe':'q'+i%4,img=n=>'/common/img/'+n+'.png',B=dp(S.button),ringEh=()=>Math.ceil(S.stroke*DV.k)+3;
  // ---- compile-time options -------------------------------------------------------------------------------------------
  c.mdOpts=(shape,ring,steps,rotate)=>{
@@ -144,7 +148,7 @@ module.exports=function(c){
    if(lv.arc){const g=c.levelGeo,b=(n,q)=>'.'+n+'{position:absolute;left:'+q.x+'px;top:'+q.y+'px;width:'+q.w+'px;height:'+q.h+'px;'+(n.startsWith('md-lvm')?'':'transform:rotate(0deg);transform-origin:'+(g.cx-q.x)+'px '+(g.cy-q.y)+'px;')+'}\n';
     o+=b('md-lvi',g.ind)+b('md-lvt',g.trk)+b('md-lvml',g.maskLow)+b('md-lvmh',g.maskHigh);
     o+='.md-lvd{position:absolute;left:0px;top:0px;width:2px;height:2px;border-width:1px;border-radius:1px;}\n';
-   }else{const bw=dp(S.level.stroke);o+='.md-bar{position:absolute;left:'+dp(SL.bar.x)+'px;top:'+Math.round(dp(SL.bar.top))+'px;width:'+bw+'px;height:'+Math.round(dp(SL.bar.h))+'px;}\n.md-barp{position:absolute;left:0px;top:0px;width:'+bw+'px;height:'+bw+'px;border-width:1px;border-radius:'+bw/2+'px;}\n';}
+   }else{const bw=dp(S.level.stroke),pb=c.mdPlayerBar(),bt=pb?pb.top:Math.round(dp(SL.bar.top)),bh=pb?pb.h:Math.round(dp(SL.bar.h));o+='.md-bar{position:absolute;left:'+dp(SL.bar.x)+'px;top:'+bt+'px;width:'+bw+'px;height:'+bh+'px;}\n.md-barp{position:absolute;left:0px;top:0px;width:'+bw+'px;height:'+bw+'px;border-width:1px;border-radius:'+bw/2+'px;}\n';}
    o+='.md-lvc{background-color:'+C[S.level.ind]+';border-color:'+C[S.level.ind]+';}\n.md-lvk{background-color:'+C[S.level.trk]+';border-color:'+C[S.level.trk]+';}\n';
   }
   const vs=c.mdVs;
@@ -186,7 +190,7 @@ module.exports=function(c){
    if(set.left==='output'){o.set.out={headphones:ic('md_set_hp'),watch:ic('md_set_watch'),none:ic('md_set_off')};o.set.badge={up:[img('md_badge_up'),img('md_badge_upd')],down:[img('md_badge_down'),img('md_badge_downd')],mute:[img('md_badge_mute'),img('md_badge_muted')]}}
    if(set.left==='volume')o.set.vol={up:ic('md_vol_up'),down:ic('md_vol_down'),mute:ic('md_vol_mute')};}
   if(lv){o.lvMs=S.level.showMs;if(lv.arc){const g=c.levelGeo;o.lv={arc:true,cx:g.cx,cy:g.cy,r:g.r,o:g.o,sweep:g.sweep,gap:g.gap,start:g.start,ind:g.ind.src,trk:g.trk.src}}
-   else{const bw=dp(S.level.stroke),ht=Math.round(dp(SL.bar.h));o.lv={arc:false,w:bw,ht,lc:ht-bw,gap:dp(S.level.gap)}}}
+   else{const bw=dp(S.level.stroke),pb=c.mdPlayerBar(),ht=pb?pb.h:Math.round(dp(SL.bar.h));o.lv={arc:false,w:bw,ht,lc:ht-bw,gap:dp(S.level.gap)}}}
   if(c.mdVs){const vs=c.mdVs;o.vs={content:vs.content,lines:vs.lines,fs:dp(pill?13:15),lh:dp(pill?16:18),max:W-2*dp(vs.margin),pad:2*dp(14),ic:vs.icon?dp(30):0,
    icons:vs.icon?{headphones:img('md_dev_hp_24'),watch:img('md_dev_watch_24')}:null}}
   if(inf)o.info={fs:fs_,afs,tw,aw,marquee:inf.marquee,amt:dp(S.marquee.speed),gap:dp(S.marquee.gap),pause:S.marquee.pause};

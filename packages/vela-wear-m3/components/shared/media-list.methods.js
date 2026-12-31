@@ -35,3 +35,14 @@ opTap(i){i=+i;const d=mlS.devices[i];if(!d)return;mlS.devices.forEach((x,j)=>{x.
 mlLayout(extra,n,parts){const p=parts||{actions:true};const h=(extra||[]).slice();if(p.header!==false)h.push(ML.hd);if(p.actions){h.push(ML.row);h.push(ML.card)}
  if(p.back)h.push(ML.back)
  for(let i=0;i<n;i++)h.push(ML.item);h.push(ML.padb);return h},
+// ScrollIndicator gate for MediaColumn with a player: hidden at the player screen (scrollY < half a screen), faded in
+// once the actions / queue section takes over (scrollY >= H/2), faded out again back at the player. Called from
+// base.js flushScroll; pages without the gated indicator simply ignore the class.
+mlSiScroll(y){const cls=y>=DEV.H/2?'ml-si-on':'ml-si-off';if(this.mlSiCls!==cls)this.mlSiCls=cls},
+// The gated wrapper is only the box around the indicator (right edge, above the settings row) so it never swallows taps
+// meant for the player controls; the pieces are moved into it by MLSI.dx / MLSI.dy (class ml-si-p for static lefts,
+// this shift for the inline thumb / end-cap styles).
+mlSiShift(){if(!this.mlSiBox)return;const dx=MLSI.dx,dy=MLSI.dy,mv=o=>{if(!o)return o;const r=Object.assign({},o)
+  if(r.left!==undefined)r.left=(parseFloat(r.left)-dx)+'px';if(r.top!==undefined)r.top=(parseFloat(r.top)-dy)+'px';return r}
+ const st=mv(this.siSt);if(st&&(st.left!==(this.siSt||{}).left||st.top!==(this.siSt||{}).top))this.siSt=st
+ if(this.siEnds){const e=this.siEnds,n={};for(const k in e)n[k]=mv(e[k]);this.siEnds=n}},
