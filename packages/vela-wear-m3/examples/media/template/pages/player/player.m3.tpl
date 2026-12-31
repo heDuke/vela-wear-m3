@@ -3,7 +3,7 @@ fun Player() {
   MediaColumn {
     PlayerScreen(marquee = true, left = "prev", right = "next")
     DemoTap()
-    MediaActions(back = true)
+    MediaActions()
     MediaQueue()
   }
 }
@@ -23,7 +23,7 @@ let built=false,simTimer=null,pos=0,track=0,playing=false,demo=0,outLock=false,o
 const liked={}
 export default {
   private: { isHome: false },
-  onInit(){this.setLayout(this.mlLayout([$[H]],TRACKS.length,{actions:true,back:true}));this.mdSetVolume(.5,false);this.load(0,false)},
+  onInit(){this.setLayout(this.mlLayout([$[H]],TRACKS.length,{actions:true}));this.mdSetVolume(.5,false);this.load(0,false)},
   pageShow(){outLock=false;this.syncOutput();this.mdShow();if(playing)this.sim()},
   syncOutput(){const id=this.$app&&this.$app.$def&&this.$app.$def.mediaOutput;if(!id)return;this.mdSetOutput(id==='watch'?'watch':'headphones')},
   pageHide(){this.stopSim();this.mdHide()},
@@ -38,7 +38,7 @@ export default {
   // would stall the next/previous Lottie frames that start on the same click)
   paintList(items){const n=this.nextOf(true),t=TRACKS[track]
     this.maSet({title:t.t,artist:t.a,liked:!!liked[track],shuffle,repeat,next:n<0?'没有了':TRACKS[n].t})
-    if(items)this.mqSetItems(order.map(i=>({id:i,title:TRACKS[i].t,artist:TRACKS[i].a})),track);else this.mqSetCurrent(track)},
+    if(items)this.mqSetItems(order.map(i=>({id:i,title:TRACKS[i].t,artist:TRACKS[i].a})),track,true);else this.mqSetCurrent(track)},
   load(i,keep){const first=!built;built=true;track=i;pos=0;const t=TRACKS[track];this.mdSetMeta(t.t,t.a);this.mdSetProgress(0);this.keys();this.paintList(first);if(keep&&playing)this.sim()},
   keys(){this.mdSetEnabled({play:true,prev:pos>3||this.prevOf()>=0,next:this.nextOf(true)>=0})},
   sim(){this.stopSim();simTimer=setInterval(()=>{pos++;const d=TRACKS[track].d;if(pos>=d){const n=this.nextOf(false);if(n<0){playing=false;this.mdSetState('paused');this.load(track,false)}else this.load(n,true);return}this.mdSetProgress(pos/d);if(pos===4)this.keys()},1000)},
@@ -54,7 +54,6 @@ export default {
   mdOnNext(){const n=this.nextOf(true);if(n>=0)this.load(n,true)},
   mdOnOutput(){if(outLock)return;outLock=true;router.push({uri:'pages/volume'})},
   mdOnMore(){try{const el=this.$element('mlScroll');if(el)el.scrollTo({left:0,top:$[H],behavior:'smooth'})}catch(e){}},
-  maOnBack(){try{const el=this.$element('mlScroll');if(el)el.scrollTo({left:0,top:0,behavior:'smooth'})}catch(e){}},
   demoNext(){demo=(demo+1)%5
     if(demo===1)this.load(4,true)
     else if(demo===2){this.stopSim();this.mdSetState('none')}

@@ -13,6 +13,3 @@
 <!-- #endif -->
 <div class="ma-cc"><text class="ma-ct">接下来播放</text><text class="ma-cn">{{maNext}}</text></div>
 </div>
-<!-- #if @{back} -->
-<div class="ma-back" style="{{feedback.maBack}}" ontouchstart="sqPress('maBack',$[dp(18)],$[dp(8)])" ontouchend="release('maBack')" ontouchmove="cancelPress" onclick="maTap('back')"><text class="ma-bt">返回播放器</text></div>
-<!-- #endif -->

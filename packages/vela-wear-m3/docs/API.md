@@ -231,7 +231,7 @@ export default {
 | 方法 | 说明 |
 |---|---|
 | `maSet({title,artist,liked,shuffle,repeat,next})` | 操作区头部、三个切换键（`repeat` `'off'\|'all'\|'one'`）与「接下来播放」 |
-| `mqSetItems(items,currentId,highlight)` / `mqSetCurrent(id)` | 队列 `[{id,title,artist,art?}]`；highlight 为 true 时当前曲 filled primary |
+| `mqSetItems(items,currentId,highlight)` / `mqSetCurrent(id)` | 队列 `[{id,title,artist,art?}]`；highlight 为 true 时当前曲 filled primary，并在左侧显示波形图标 |
 | `opSetup({title,devices,footnote})` | 输出选择：`devices:[{id,name,type:'phone'\|'watch'\|'headphones'\|'speaker'\|'bluetooth',current}]` |
 | `mlLayout(extraTop,nQueue,parts)` | scroll 内行高（px），传给 `setLayout` |
 

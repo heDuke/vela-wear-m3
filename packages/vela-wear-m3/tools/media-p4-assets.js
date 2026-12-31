@@ -12,7 +12,8 @@ function icon(name,px,color){const t=fs.readFileSync(path.join(__dirname,'icons'
 // [file stem, symbol, colour]: on primary = onPrimary; tonal (off / unselected) = onSurface; card icon = onSurfaceVariant
 const LIST=[['md_ma_liket','thumb_up',C.onSurface],['md_ma_liked','thumb_up_fill',C.onPrimary],
  ['md_ma_shuf','shuffle',C.onPrimary],['md_ma_shuft','shuffle',C.onSurface],['md_ma_rep','repeat',C.onPrimary],['md_ma_rept','repeat',C.onSurface],
- ['md_ma_rep1','repeat_one',C.onPrimary],['md_ma_queue','queue_music',C.onSurfaceVariant]];
+ ['md_ma_rep1','repeat_one',C.onPrimary],['md_ma_queue','queue_music',C.onSurfaceVariant],
+ ['md_mq_eq','graphic_eq',C.onPrimary]];
 for(const [k,sym] of [['phone','smartphone'],['watch','watch'],['hp','headphones'],['spk','speaker'],['bt','bluetooth']]){
  LIST.push(['md_op_'+k,sym,C.onPrimary],['md_op_'+k+'t',sym,C.onSurface])}
 (async()=>{

@@ -489,10 +489,7 @@ function emitControl(node, ctx) {
   if (n === 'PresetRow') return '<list-item type="presets" class="preset-row"><div class="preset" for="{{presets}}" onclick="setProgress($item)"><text class="preset-text">{{$item}}%</text></div></list-item>';
   if (n === 'DemoTap') return '<div class="demo-tap" onclick="demoNext"></div>';
   if (n === 'MediaColumn') return emitMediaColumn(node, ctx);
-  if (n === 'MediaActions') {
-    const bk = node.args.back && (node.args.back.type === 'bool' ? node.args.back.value : textOf(node.args.back) === 'true');
-    return '\n<!-- #component media-actions {"back":"' + (bk ? 'true' : 'false') + '"} -->\n';
-  }
+  if (n === 'MediaActions') return '\n<!-- #component media-actions {} -->\n';
   if (n === 'MediaQueue') {
     const hd = node.args.header && node.args.header.type === 'bool' && node.args.header.value;
     return '\n<!-- #component media-queue {"header":"' + (hd ? 'true' : 'false') + '"} -->\n';
