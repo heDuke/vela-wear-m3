@@ -13,6 +13,8 @@ function mdRingPos(R,s){if(R.tab){const a=R.tab,u=Math.min(Math.max(s/R.d,0),a.l
   return [a[2*j]+(a[2*j+2]-a[2*j])*t,a[2*j+1]+(a[2*j+3]-a[2*j+1])*t]}const an=-Math.PI/2+2*Math.PI*s/R.T;return [R.c0+R.r*Math.cos(an),R.c0+R.r*Math.sin(an)]}
 // press morph (enhanced): shapeMorphProgress m (1 = scallop, 0 = pill), critically damped spring state; seq = frame base
 const mdMf={m:1,v:0,m0:1,v0:0,tgt:1,k:0,t0:0,t:null,seq:0,q:4}
+// wavy ring + scallop rotation (enhanced, playing): -36deg per 3000 ms (24 steps x 125 ms = -1.5deg/step, 8 fps)
+const mdRot={t:null,t0:0,u:0,a:0,w:[]}
 // Volume level indicator (VolumeLevelIndicator): visible 2500 ms after each event, value tween 500 ms
 // CubicBezier(0,0,0,1) (closed form: m=cbrt(x), y=3m^2-2m^3), painted only while visible.
 let mdLvTimer=null,mdLvTween=null

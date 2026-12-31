@@ -356,4 +356,50 @@ fun X() {
 }
 
 
+
+// Wavy ring + scallop rotation (enhanced): rotates -36deg per 3000ms (24 steps x 125ms), fixed 12 o'clock start, stops on pause/hide
+{
+ const fs=require('fs'),path=require('path'),os=require('os'),vm=require('vm'),{generate}=require('..');
+ const tmp=fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(),'vela-media-rot-')));
+ try{
+  const input=path.join(tmp,'tpl');fs.cpSync(path.join(__dirname,'../examples/media/template'),input,{recursive:true});
+  for(const [dev,anim] of [['round','enhanced'],['band10','enhanced'],['round','basic']]){
+   const out=path.join(tmp,'out-'+dev+'-'+anim);
+   generate({input,output:out,device:dev,animation:anim});
+   const ux=fs.readFileSync(path.join(out,'pages/player/player.ux'),'utf8');
+   const common=fs.readFileSync(path.join(out,'common/m3.js'),'utf8').replace(/export /g,'');
+   const script=ux.match(/<script>([\s\S]*?)<\/script>/)[1].replace(/^import .*$/gm,'').replace('export default','const def=');
+   let now=0,nid=0,timers=new Map();
+   const sched=(fn,d,rep)=>{const id=++nid;timers.set(id,{fn,due:now+d,rep});return id};
+   class CDate extends Date{static now(){return now}}
+   const vol={getMediaValue(o){o&&o.success&&o.success({value:.5})},setMediaValue(){},onMediaValueChanged:null};
+   const def=vm.runInNewContext(common+'\n'+script+'\ndef',{console,Date:CDate,JSON,Math,router:{back(){},push(){}},prompt:{showToast(){}},vibrator:{vibrate(){}},volume:vol,setTimeout:(fn,ms)=>sched(fn,ms||0,0),clearTimeout:id=>timers.delete(id),setInterval:(fn,ms)=>sched(fn,ms,ms),clearInterval:id=>timers.delete(id)});
+   const st=def.private;Object.keys(def).forEach(k=>{if(typeof def[k]==='function')st[k]=def[k].bind(st)});st.$element=()=>null;st.$watch=()=>{};
+   const adv=ms=>{const tgt=now+ms;let g=0;while(++g<5000){let e=null,id=null;for(const [k,t]of timers)if(t.due<=tgt&&(!e||t.due<e.due)){id=k;e=t}if(!e)break;now=e.due;if(e.rep)e.due+=e.rep;else timers.delete(id);e.fn()}now=tgt};
+   st.onInit();st.onShow();st.mdSetPlaying(true);st.mdSetProgress(.35);
+   if(anim==='enhanced'){
+    assert(ux.includes('class="md-rot"')&&ux.includes('md_ring_tc.png'),dev+' enhanced has rotation wrapper and closed track');
+    assert.equal(st.mdRotSt.transform,JSON.stringify({rotate:'0deg'}));
+    adv(750);
+    assert.equal(st.mdRotSt.transform,JSON.stringify({rotate:'-9deg'}),dev+' rotates -9deg at 750ms');
+    assert.equal(st.mdScSt.transform,JSON.stringify({rotate:'-9deg'}),dev+' scallop rotates in phase');
+    adv(750);
+    assert.equal(st.mdRotSt.transform,JSON.stringify({rotate:'-18deg'}),dev+' rotates -18deg at 1500ms');
+    adv(1500);
+    assert.equal(st.mdRotSt.transform,JSON.stringify({rotate:'0deg'}),dev+' wraps seamlessly at 3000ms');
+    st.mdSetPlaying(false);adv(500);
+    assert.equal(st.mdRotSt.transform,JSON.stringify({rotate:'0deg'}),dev+' stops and resets on pause');
+    st.mdSetPlaying(true);adv(250);
+    assert.equal(st.mdRotSt.transform,JSON.stringify({rotate:'-3deg'}));
+    st.onHide();
+    assert.equal(st.mdRotSt.transform,JSON.stringify({rotate:'0deg'}),dev+' stops and resets on hide');
+    const before=timers.size;adv(500);
+    assert.equal(st.mdRotSt.transform,JSON.stringify({rotate:'0deg'}),dev+' stays stopped after hide');
+    assert.equal(timers.size,before,dev+' no rotation timer leaked after hide');
+   }else{
+    assert(!ux.includes('class="md-rot"'),'basic mode has no rotation wrapper');
+   }
+  }
+ }finally{fs.rmSync(tmp,{recursive:true,force:true})}
+}
 console.log('compose-test ok', ux.length, media.length, media2.length, home.length);

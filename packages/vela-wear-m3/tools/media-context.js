@@ -21,9 +21,9 @@ module.exports=function(c){
   // steps (20 | 40): accepted for compatibility and ignored since P5 (the wavy ring is continuous, mdRingPaint)
   steps=+steps||(pill?20:40);if(![20,40].includes(steps))throw new Error('media steps must be 20 or 40');
   rotate=rotate===true||rotate==='true';
-  // the wavy ring is pre-rendered in place; spinning only the scallop would put it out of phase with the ring
-  if(rotate&&ring==='wavy')throw new Error("media rotate needs ring 'circle' or 'none' (the wavy ring cannot rotate in phase)");
-  return {shape,ring,steps,rotate};
+  // wavy ring (enhanced): rotates while playing (AnimatedPlayPauseButton rotationProgress, -36deg / 3000ms).
+  // rotate:'true' on circle / none keeps the scallop-only CSS spin.
+  return {shape,ring,steps,rotate,spin:ring==='wavy'&&!!c.enhanced};
  };
  c.mdSides=(left,right)=>{left=left||'prev';right=right||'next';
   if(!KINDS.includes(left)||!KINDS.includes(right))throw new Error('media side keys: '+KINDS.join('|'));
@@ -51,10 +51,17 @@ module.exports=function(c){
  // ---- markup helpers --------------------------------------------------------------------------------------------------
  // wavy ring (playing) / circle ring (paused), continuous (P5): track image, 40 pre-mounted indicator segments per
  // ring (class keys mdW* / mdC* = md-fo | md-fi: a newly created image costs ~60 ms on the emulator), the black gap bar, the track cap disc, the start cap disc and the tail bar; mdRingPaint.
- c.mdLobes=()=>'<image class="md-rt" src="{{mdRtSrc}}"></image>'+['W','C'].map(X=>Array.from({length:40},(_,i)=>'<image class="md-'+X.toLowerCase()+i+' {{md'+X+i+'}}" src="'+img('md_'+X.toLowerCase()+segName(i))+'"></image>').join('')).join('')
-  +'<div class="md-er" style="{{mdEr}}"></div><image class="md-dt" style="{{mdTc}}" src="'+img('md_tdot')+'"></image>'
-  +'<image class="md-dt" style="{{mdSd}}" src="'+img('md_rdot')+'"></image><div class="md-tb" style="{{mdTb}}"></div>';
- c.mdRingData=()=>{if(!c.mdPP||c.mdPP.ring!=='wavy')return '';let o='';for(const X of 'WC')for(let i=0;i<40;i++)o+='md'+X+i+":'md-fo',";return o+'mdSd:{opacity:0},mdTb:{opacity:0},mdEr:{opacity:0},mdTc:{opacity:0},'};
+ const segW=i=>c.mdPP&&c.mdPP.spin?'q'+i%4:segName(i);
+ c.mdLobes=()=>{const sp=c.mdPP.spin;
+  return (sp?'<div class="md-rot" style="{{mdRotSt}}">':'')+'<image class="md-rt" src="{{mdRtSrc}}"></image>'
+   +['W','C'].map(X=>Array.from({length:40},(_,i)=>'<image class="md-'+X.toLowerCase()+i+' {{md'+X+i+'}}" src="'+img('md_'+X.toLowerCase()+(X==='W'?segW(i):segName(i)))+'"></image>').join('')).join('')
+   +'<div class="md-er" style="{{mdEr}}"></div>'+(sp?'<div class="md-sg" style="{{mdSg}}"></div>':'')
+   +'<image class="md-dt" style="{{mdTc}}" src="'+img('md_tdot')+'"></image>'+(sp?'<image class="md-dt" style="{{mdTs}}" src="'+img('md_tdot')+'"></image>':'')
+   +'<image class="md-dt" style="{{mdSd}}" src="'+img('md_rdot')+'"></image>'+(sp?'<div class="md-rb" style="{{mdSb}}"></div>':'')
+   +'<div class="md-tb" style="{{mdTb}}"></div>'+(sp?'</div>':'')};
+ c.mdRingData=()=>{if(!c.mdPP||c.mdPP.ring!=='wavy')return '';let o='';for(const X of 'WC')for(let i=0;i<40;i++)o+='md'+X+i+":'md-fo',";
+  return o+'mdSd:{opacity:0},mdTb:{opacity:0},mdEr:{opacity:0},mdTc:{opacity:0},'
+   +(c.mdPP.spin?"mdRotSt:{transform:JSON.stringify({rotate:'0deg'})},mdSg:{opacity:0},mdTs:{opacity:0},mdSb:{opacity:0},":"")};
  // press morph frames (enhanced scallop): pre-mounted, shown one at a time by mdLotShow('M', f)
  const mfNames=()=>c.enhanced&&c.mdPP&&c.mdPP.shape==='scallop'?MEDIA[id].mf.seq.flatMap(q=>[1,2,3].map(i=>'md_mf_'+q+i)):[];
  c.mdMfImgs=()=>mfNames().map((n,i)=>'<image class="md-mf {{mdML'+(i+1)+'}}" src="'+img(n)+'"></image>').join('');
@@ -87,10 +94,14 @@ module.exports=function(c){
    if(pp.ring==='wavy'){o+='.md-rt{position:absolute;left:0px;top:0px;width:'+B+'px;height:'+B+'px;}\n';
     // ring segments: lobe k >= 1 quarters = the lobe-0 quarter images rotated 36k deg about the ring centre
     const M=MEDIA[id],c0=M.box/2,bx=b=>'position:absolute;left:'+b.x+'px;top:'+b.y+'px;width:'+b.w+'px;height:'+b.h+'px;';
-    for(const X of ['w','c'])for(let i=0;i<40;i++){const n=segName(i),b=M.seg[X][n],k=Math.floor(i/4);
+    for(const X of ['w','c'])for(let i=0;i<40;i++){const n=X==='w'?segW(i):segName(i),b=M.seg[X][n],k=Math.floor(i/4);
      o+='.md-'+X+i+'{'+bx(b)+(/^q\d$/.test(n)&&k?'transform:rotate('+36*k+'deg);transform-origin:'+(c0-b.x)+'px '+(c0-b.y)+'px;':'')+'}\n';}
     const eh=ringEh();o+='.md-er{position:absolute;left:0px;top:0px;width:0px;height:'+eh+'px;background-color:#000000;transform-origin:0px '+eh/2+'px;}\n';
     const sw=Math.round(S.stroke*DV.k);o+='.md-tb{position:absolute;left:0px;top:0px;width:'+sw+'px;height:'+sw+'px;border-radius:'+sw/2+'px;background-color:'+C[S.colors.ring]+';transform-origin:'+sw/2+'px '+sw/2+'px;}\n';
+    if(pp.spin){
+     o+='.md-rot{position:absolute;left:0px;top:0px;width:'+B+'px;height:'+B+'px;transform:rotate(0deg);transform-origin:'+B/2+'px '+B/2+'px;}\n';
+     o+='.md-sg{position:absolute;left:0px;top:0px;width:0px;height:'+eh+'px;background-color:#000000;transform-origin:0px '+eh/2+'px;}\n';
+     o+='.md-rb{position:absolute;left:0px;top:0px;width:'+sw+'px;height:'+sw+'px;border-radius:'+sw/2+'px;background-color:'+C[S.colors.ring]+';transform-origin:'+sw/2+'px '+sw/2+'px;}\n';}
     o+='.md-dt{position:absolute;left:0px;top:0px;width:'+M.dot+'px;height:'+M.dot+'px;}\n';}
    const arc='width:'+B+'px;height:'+B+'px;center-x:'+B/2+'px;center-y:'+B/2+'px;radius:'+B/2+'px;stroke-width:'+dp(S.stroke)+'px;color:'+C[S.colors.ring]+';layer-color:'+C[S.colors.track]+';start-angle:0deg;total-angle:360deg;';
    if(pp.ring==='circle')o+='.md-arc{'+arc+'}\n';
@@ -176,7 +187,7 @@ module.exports=function(c){
     const sr=+(S.stroke/2+.5/k).toFixed(3);
     o.rw={T:+R.T.toFixed(3),g:+R.gap.toFixed(3),k,sr,d:+(R.T/N).toFixed(5),tab};
     o.rc={T:+Rc.T.toFixed(3),g:+Rc.gap.toFixed(3),k,sr,c0,r:S.circleRing*k};
-    o.dot=M.dot;o.eh=ringEh();o.sw=Math.round(S.stroke*DV.k);o.rt=img('md_ring_t');o.ct=img('md_cring_t');}
+    o.dot=M.dot;o.eh=ringEh();o.sw=Math.round(S.stroke*DV.k);o.rt=img('md_ring_t');o.ct=img('md_cring_t');if(pp.spin){o.spin=true;o.rtc=img('md_ring_tc')}}
    o.mf=mfNames().length?MEDIA[id].mf.seq.length:0;
    o.sc=img('md_scallop');o.scD=img('md_scallop_d');
    o.ic={play:img('md_play_32'),pause:img('md_pause_32'),playD:img('md_play_32d'),pauseD:img('md_pause_32d')};

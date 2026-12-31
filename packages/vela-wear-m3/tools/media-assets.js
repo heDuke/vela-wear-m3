@@ -50,6 +50,9 @@ function outline(q,w){const n=q.length,L=[],Rt=[];for(let i=0;i<n;i++){const a=q
   const dot=(v,col)=>circ(at(v),sp/2,col);
   const h=R.gap/2;m.box=box;
   await shot(box,box,line(h,R.T-h,C.surfaceContainerLow,sp,'round'),path.join(dir,'md_ring_t.png'));
+  // 2a) closed track (rotation, enhanced): the same track without the start gap; the rotating layer turns it and
+  //     mdRingPaint cuts the gaps at the fixed 12 o'clock start and at the progress end with black bars.
+  await shot(box,box,line(0,R.T,C.surfaceContainerLow,sp,'butt'),path.join(dir,'md_ring_tc.png'));
   // 2b) ring segments (P5, continuous progress). Each ring (w = wavy, c = paused circle r 38dp) is cut into 40 equal
   //     arc-length quarters of its 10 lobes. Lobe-0 quarters q0..q3 (butt ends; q1..q3 start 1px early, every quarter
   //     ends 1px late, so stacked neighbours leave no seam) are rotated by 36k deg about the ring centre for lobe k

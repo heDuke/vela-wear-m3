@@ -37,6 +37,7 @@
     horizontalControl = false
     if (this.clearConfirm) this.clearConfirm()
     if(this.stopLevel)this.stopLevel()
+    if(this.mdRotStop)this.mdRotStop(true)
     if(wasActive){
       if(this.spinFrames)this.stopAnimator('spinAnim')
       if(this.morphFrames)this.stopAnimator('morphAnim')

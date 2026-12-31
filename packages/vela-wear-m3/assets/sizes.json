@@ -163,7 +163,8 @@
   "md_wqe.png": 224,
   "md_wqs.png": 233,
   "md_mq_eq_24.png": 277,
-  "_total_bytes": 78157
+  "md_ring_tc.png": 1862,
+  "_total_bytes": 80019
  },
  "pro": {
   "add_onPrimary_20.png": 242,
@@ -324,7 +325,8 @@
   "md_wqe.png": 224,
   "md_wqs.png": 233,
   "md_mq_eq_24.png": 277,
-  "_total_bytes": 74458
+  "md_ring_tc.png": 1862,
+  "_total_bytes": 76320
  },
  "band10": {
   "add_onPrimary_20.png": 229,
@@ -482,7 +484,8 @@
   "md_wqe.png": 217,
   "md_wqs.png": 220,
   "md_mq_eq_24.png": 316,
-  "_total_bytes": 63014
+  "md_ring_tc.png": 1489,
+  "_total_bytes": 64503
  },
  "band9": {
   "add_onPrimary_20.png": 229,
@@ -640,6 +643,7 @@
   "md_wqe.png": 217,
   "md_wqs.png": 220,
   "md_mq_eq_24.png": 316,
-  "_total_bytes": 62991
+  "md_ring_tc.png": 1489,
+  "_total_bytes": 64480
  }
 }

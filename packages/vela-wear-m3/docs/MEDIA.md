@@ -31,7 +31,7 @@
 | 文字 | 标题 titleMedium 16 dp / 行高 20，副标题 bodyMedium 14 dp / 18；round 宽 66.72 % / 71 % W；溢出省略号 + 右侧 8 dp 渐隐 | 【源码】`TextMediaDisplay` |
 | 跑马灯 | 64 dp/s、每轮停 4000 ms、首尾间距 96 dp、两侧 8 dp 渐隐 | 【源码】`MarqueeText` |
 | 加载占位 | 40×12 dp、80×10 dp outlineVariant 圆角条 | 【源码】`LoadingMediaDisplay` |
-| 旋转 | 播放时 scallop 与环每 3000 ms 转 −36°（12°/s），环起点反向补偿。本库默认关闭；`rotate:true` 只能配 `ring:'circle'` 或 `'none'`（波浪环为原位预渲染，不能同相旋转，组合时编译报错） | 【源码】+【降级】 |
+| 旋转 | 播放时 scallop 与波浪环同相每 3000 ms 转 −36°（12°/s，enhanced 24 步 × 125 ms），闭合轨道 `md_ring_tc` 与 40 段预渲染弧在旋转容器内按 `u·T` 反向偏移，进度起点固定在 12 点、图标保持正向，暂停 / 按压 / 隐藏时停止复位；basic 保持静止 | 【源码】 |
 
 ## 2. 布局（dp）
 
@@ -86,7 +86,7 @@ band 上按压侧键时播放键由 scallop 变为圆（没有横向挤压空间
 |---|---|
 | scallop / 环外形、相位、颜色、尺寸 | scallop 一致（按 `normalized()`，与 golden 叠图 IoU 0.96）；环【适配】为 scallop 外移曲线，波峰更圆、间隙处处 4 dp（官方 2.8–4.0 dp），外框 76×73.5 dp 与官方相同 |
 | 进度连续性 | P5 起连续（1 px）；尾段为沿弦的直条，波峰处与曲线最大偏差约 0.5 dp【近似】 |
-| scallop 播放时旋转 | 【降级】默认关闭；`rotate:true` 用 30 步 CSS 旋转，仅限 circle / none 环 |
+| scallop 与波浪环播放时旋转 | 【源码】enhanced `ring:'wavy'` 播放时同相旋转 −36° / 3000 ms（24 步 × 125 ms），12 点起点固定；`circle` / `none` 环可用 `rotate:true` |
 | 按压 scallop→pill 形变 | enhanced：3 张预渲染 Morph 中间帧，由临界阻尼弹簧驱动（§9.5）；Morph 按弧长对应插值【近似】；环在按压时仍淡出【降级】；basic：端点切换【降级】 |
 | Lottie 图标动画 | enhanced：上一首 / 下一首 9 帧（50 ms/帧），播放 / 暂停 5 帧（167 ms），见 §9.3 / §9.4；basic：【降级】静态切换 |
 | 加载 shimmer | 【降级】透明度脉冲；加载环为旋转的 25 % 圆弧 |
@@ -225,7 +225,7 @@ basic / enhanced 都能逐帧改 `border-radius`（band10 模拟器两种 API �
 | 播放 ↔ 暂停形状（scallop ↔ circle） | Morph 缓存，`morphProgress` 停在 1 → 瞬间切换 | 瞬间切换 | 一致 |
 | ButtonGroup 按压扩展 | `animateWidth`：+12 dp / 邻键 −12 dp，fastSpatial×2（5600）/ slowSpatial（260） | `transition: width` + 拟合贝塞尔（误差 ≤ 2.8 %） | 一致（近似） |
 | 按压 scallop → pill 形变 | `animatedScallopShapeProgress` 连续 morph（按下 fastSpatial.faster(100) 5600、抬起 slowSpatial 260） | **enhanced**：Morph 进度 0.25 / 0.5 / 0.75 三张预渲染帧，同刚度的临界阻尼弹簧按墙钟取帧；环仍淡出；basic 端点切换 | 一致（近似，§9.5）；环【降级】 |
-| 播放中 scallop / 环旋转 | 每 3000 ms −36° | 默认关；`rotate:true`（circle / none 环）30 步 | 【降级】 |
+| 播放中 scallop / 环旋转 | 每 3000 ms −36° | enhanced `wavy` 默认开启（24 步 × 125 ms，同相旋转 + 12 点起点固定）；basic 静止 | 【源码】 |
 | 波浪进度环 | 连续 | 连续（1 px），§3 / §9.5 | 一致（近似） |
 | 播放 / 暂停图标 Lottie（M3PlayPause，100 帧，`animate(speed ±10)`） | 167 ms 帧动画，中途反向时从当前进度折返 | **enhanced**：帧 17 / 33 / 50 / 67 / 83 预挂载（两端是静态图标，与帧 0 / 100 逐像素一致），按墙钟 167 ms 走完、可折返；禁用 / 加载 / 首次绘制直接到端点；basic 静态切换 | 一致（近似，§9.4） |
 | 上一首 / 下一首 Lottie（M3Next，30 帧 60 fps = 500 ms；上一首镜像） | 点击后从 0 播放 | **enhanced**：每 3 帧取 1（帧 3…27），9 帧 × 50 ms，按墙钟取帧；帧预挂载，松手即开始，页面回调推迟 180 ms；basic 保持静态 | 一致（近似，§9.4） |

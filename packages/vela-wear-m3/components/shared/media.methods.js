@@ -17,22 +17,51 @@ mdSetProgress(f){f=+f;if(!(f>=0))f=0;if(f>1)f=1;mdS.f=f
 // target circlePolygon), switched instantly like the official cached Morph. Continuous (P5): indicator from gap/2 to
 // e = max(fT - gap/2, gap/2 + 0.1), track from t = max(fT + gap/2, 1.5 gap) to T - gap/2 (getSegment). Whole quarter
 // segments up to e, discs every <= 2px from the last one to e (+ a start cap), the gap a black bar e..t under a track disc.
-mdRingPaint(){if(!MDC.rw)return;const c=!!mdS.circ,R=c?MDC.rc:MDC.rw,X=c?'mdC':'mdW',T=R.T,h=R.g/2,f=mdS.f,r=MDC.sw/2
- mdS.q=Math.round(f*T*R.k);const at=(s,d)=>{const p=mdRingPos(R,s);return {left:Math.round(p[0]-d/2)+'px',top:Math.round(p[1]-d/2)+'px',opacity:1}}
- // ring switch: other ring's segments off, start cap disc at gap/2
- if(mdS.rc!==c){mdS.rc=c;this.mdRtSrc=c?MDC.ct:MDC.rt;const Y=c?'mdW':'mdC';for(let i=0;i<40;i++){if(this[Y+i]!=='md-fo')this[Y+i]='md-fo';if(this[X+i]!=='md-fo')this[X+i]='md-fo'}
-  mdS.sn=0;this.mdSd=at(h,MDC.dot)}
- // [perf] JerryScript is slow: touch only the segments whose state changed, compare styles field by field
- const e=Math.max(f*T-h,h+.1),t=Math.max(f*T+h,1.5*R.g),Q=T/40,n=Math.min(39,Math.floor(e/Q+1e-9))+(e>=T-h?1:0)
+mdRingPaint(){if(!MDC.rw)return;const c=!!mdS.circ,sp=!!MDC.spin&&!c,R=c?MDC.rc:MDC.rw,X=c?'mdC':'mdW',T=R.T,h=R.g/2,f=mdS.f,r=MDC.sw/2
+ mdS.q=Math.round(f*T*R.k);const mod=s=>((s%T)+T)%T,pos=s=>mdRingPos(R,mod(s))
+ const at=(s,d)=>{const p=pos(s);return {left:Math.round(p[0]-d/2)+'px',top:Math.round(p[1]-d/2)+'px',opacity:1}}
+ const rot=(p,q)=>{const dx=q[0]-p[0],dy=q[1]-p[1];return [Math.hypot(dx,dy),JSON.stringify({rotate:Math.round(Math.atan2(dy,dx)*180/Math.PI)+'deg'})]}
+ const bar=(a,b2)=>{const p=pos(a),q=pos(b2),v=rot(p,q);return {left:Math.round(p[0]-r)+'px',top:Math.round(p[1]-r)+'px',width:Math.round(v[0]+2*r)+'px',opacity:1,transform:v[1]}}
+ const era=(a,b2)=>{const p=pos(a),q=pos(b2),v=rot(p,q);return {left:Math.round(p[0])+'px',top:Math.round(p[1]-MDC.eh/2)+'px',width:Math.ceil(v[0])+'px',opacity:1,transform:v[1]}}
+ // ring switch: other ring's segments off; closed track md_ring_tc when rotating so the 12 o'clock gap stays fixed
+ if(mdS.rc!==c){mdS.rc=c;this.mdRtSrc=c?MDC.ct:(sp?MDC.rtc:MDC.rt);const Y=c?'mdW':'mdC'
+  for(let i=0;i<40;i++){if(this[Y+i]!=='md-fo')this[Y+i]='md-fo';if(this[X+i]!=='md-fo')this[X+i]='md-fo';if(MDC.spin)mdRot.w[i]=0}
+  mdS.sn=0;if(!sp){this.mdSd=at(h,MDC.dot);if(MDC.spin){this.mdSt('mdSg',{opacity:0});this.mdSt('mdTs',{opacity:0});this.mdSt('mdSb',{opacity:0})}}}
+ const Q=T/40
+ if(sp){
+  // Horologist RotatingWavyProgressIndicator: draw in unrotated path coords shifted by +u*T, then rotate wrapper -360u deg
+  const u=mdRot.u,s0=u*T+h,s1=Math.max((f+u)*T-h,s0+.1),t0=Math.max((f+u)*T+h,u*T+1.5*R.g),tEnd=(1+u)*T-h,noTr=t0>=tEnd
+  const i0=Math.ceil(s0/Q-1e-9),i1=Math.floor(s1/Q+1e-9)-1,has=i1>=i0
+  for(let i=0;i<40;i++){const on=has&&(i1<40?(i>=i0&&i<=i1):(i>=i0||i<=i1-40))?1:0
+   if(mdRot.w[i]!==on){mdRot.w[i]=on;this['mdW'+i]=on?'md-fi':'md-fo'}}
+  this.mdSt('mdSd',at(s0,MDC.dot))
+  if(has){this.mdSt('mdSb',i0*Q-s0>.05?bar(s0,i0*Q):{opacity:0});this.mdSt('mdTb',bar((i1+1)*Q,s1))}
+  else if(s1>i0*Q){this.mdSt('mdSb',bar(s0,i0*Q));this.mdSt('mdTb',bar(i0*Q,s1))}
+  else{this.mdSt('mdSb',{opacity:0});this.mdSt('mdTb',bar(s0,s1))}
+  this.mdSt('mdEr',era(s1,noTr?Math.min(tEnd+R.sr,(1+u)*T):t0))
+  this.mdSt('mdTc',noTr?{opacity:0}:at(t0,MDC.dot))
+  this.mdSt('mdSg',era(tEnd,s0))
+  this.mdSt('mdTs',noTr?{opacity:0}:at(tEnd,MDC.dot));return
+ }
+ // static wavy (basic) or paused circle ring
+ const e=Math.max(f*T-h,h+.1),t=Math.max(f*T+h,1.5*R.g),n=Math.min(39,Math.floor(e/Q+1e-9))+(e>=T-h?1:0)
  for(let i=Math.min(n,mdS.sn),m=Math.max(n,mdS.sn);i<m;i++)this[X+i]=i<n?'md-fi':'md-fo';mdS.sn=n
- const b=n===40?T-h:n?n*Q:h,rot=(p,q)=>{const dx=q[0]-p[0],dy=q[1]-p[1];return [Math.hypot(dx,dy),JSON.stringify({rotate:Math.round(Math.atan2(dy,dx)*180/Math.PI)+'deg'})]}
- // tail b..e: one rounded indicator bar along the chord (its round end is the indicator's end cap)
- const pb=mdRingPos(R,b),pe=mdRingPos(R,e),tb=rot(pb,pe)
- this.mdSt('mdTb',{left:Math.round(pb[0]-r)+'px',top:Math.round(pb[1]-r)+'px',width:Math.round(tb[0]+2*r)+'px',opacity:1,transform:tb[1]})
- // gap e..t: black bar, then the track's start cap disc at t (no track left: erase to past its end cap)
- const noTr=t>=T-h,p1=mdRingPos(R,noTr?Math.min(T-h+R.sr,T):t),er=rot(pe,p1)
- this.mdSt('mdEr',{left:Math.round(pe[0])+'px',top:Math.round(pe[1]-MDC.eh/2)+'px',width:Math.ceil(er[0])+'px',opacity:1,transform:er[1]})
+ const b=n===40?T-h:n?n*Q:h
+ this.mdSt('mdTb',bar(b,e))
+ const noTr=t>=T-h
+ this.mdSt('mdEr',era(e,noTr?Math.min(T-h+R.sr,T):t))
  this.mdSt('mdTc',noTr?{opacity:0}:at(t,MDC.dot))},
+// Wavy ring + scallop rotation (enhanced): -36deg per 3000 ms (24 steps x 125 ms = -1.5deg/step, 8 fps, wall-clock).
+mdRotPaint(){const tr=JSON.stringify({rotate:mdRot.a+'deg'});this.mdPut('mdRotSt',{transform:tr})
+ if(this.mdScSt&&this.mdScSt.opacity)this.mdPut('mdScSt',{opacity:this.mdScSt.opacity,transform:tr})
+ if(!mdS.circ)this.mdRingPaint()},
+mdRotStart(){if(!MDC.spin||mdRot.t)return;mdRot.t0=Date.now()-Math.round(mdRot.u*30000)
+ const tick=()=>{if(!mdVisible||!mdS.playing||mdS.press||mdS.rel||mdS.loading){mdRot.t=null;return}
+  const dt=(Date.now()-mdRot.t0)%3000,st=Math.floor(dt/125)%24,u=st/240,a=+(st*-1.5).toFixed(1)
+  if(a!==mdRot.a){mdRot.u=u;mdRot.a=a;this.mdRotPaint()}
+  mdRot.t=setTimeout(tick,125-(dt%125))};tick()},
+mdRotStop(reset){if(mdRot.t)clearTimeout(mdRot.t);mdRot.t=null
+ if(reset&&(mdRot.u||mdRot.a)){mdRot.u=0;mdRot.a=0;this.mdPut('mdRotSt',{transform:JSON.stringify({rotate:'0deg'})});if(!mdS.circ)this.mdRingPaint()}},
 mdSt(k,o){const v=this[k];if(v&&v.left===o.left&&v.top===o.top&&v.width===o.width&&v.opacity===o.opacity&&v.transform===o.transform)return;this[k]=o},
 // Press morph (enhanced, playing): shapeMorphProgress spring 1 (scallop) -> 0 (pill / circle) at fastSpatial.faster(100)
 // (k 5600) on press and back at slowSpatial (k 260) on release, critically damped like the width transitions;
@@ -49,13 +78,17 @@ mdPaint(){
  const p=mdS.press,pillShape=p==='play'||(!!p&&!MDC.vertical)||mdS.rel,mq=MDC.mf&&mdS.playing?mdMf.q:-1
  const solid=mq>=0?mq===0:pillShape||(p&&MDC.vertical)||MDC.shape==='round'||!mdS.playing
  const pc=solid?(mdS.playOn?'md-pon':'md-pdis'):'md-poff';if(this.mdPillCls!==pc)this.mdPillCls=pc
- const so=solid||(mq>0&&mq<4)?0:1;if(this.mdScSt.opacity!==so)this.mdScSt={opacity:so}
+ const so=solid||(mq>0&&mq<4)?0:1
+ const spinOn=!!MDC.spin&&mdS.playing&&!p&&!mdS.rel&&!mdS.loading&&mdVisible
+ if(MDC.spin){if(!spinOn)this.mdRotStop(true);const tr=JSON.stringify({rotate:mdRot.a+'deg'});this.mdPut('mdScSt',{opacity:so,transform:tr})}
+ else if(this.mdScSt.opacity!==so)this.mdScSt={opacity:so}
  if(MDC.mf)this.mdLotShow('M',mq>0&&mq<4?mdMf.seq+mq:0)
  const ss=mdS.playOn?MDC.sc:MDC.scD;if(this.mdScSrc!==ss)this.mdScSrc=ss
- if(MDC.rotate){const sc=mdS.playing&&!p&&!mdS.loading?'md-spin':'';if(this.mdScCls!==sc)this.mdScCls=sc}
+ if(MDC.rotate&&!MDC.spin){const sc=mdS.playing&&!p&&!mdS.loading?'md-spin':'';if(this.mdScCls!==sc)this.mdScCls=sc}
  // the progress ring has no enabled state: full colours even when the button is disabled (golden notconnected)
  const ro=pillShape||mdS.loading?0:1;if(this.mdRingSt.opacity!==ro)this.mdRingSt={opacity:ro}
  const circ=!mdS.playing;if(mdS.circ!==circ){mdS.circ=circ;this.mdRingPaint()}
+ if(spinOn)this.mdRotStart()
  const ic=mdS.playing?(mdS.playOn?MDC.ic.pause:MDC.ic.pauseD):(mdS.playOn?MDC.ic.play:MDC.ic.playD);if(this.mdIcon!==ic)this.mdIcon=ic
  if(MDC.pp)this.mdPpTo()
  this.mdPaintSides()
@@ -190,4 +223,4 @@ mdSetState(st){const on=st!=='disconnected'
  if(st==='loading')this.mdSetInfo('loading');else if(st==='none'||!on){this.mdSetInfo('none');this.mdSetProgress(0)}else if(this.mdInfo!=='ready')this.mdSetInfo('ready')
  if(MDC.set){mdS.setOn=on;if(!on&&(this.pressId==='mdOut'||this.pressId==='mdMore')){mdS.sbId='';this.cancelPress()}this.mdSetOutput(on?mdS.outPref:'none')}},
 mdShow(){mdVisible=true;this.mdPaint();if(this.mdMq)this.mdMqArm();if(this.mdaShow)this.mdaShow();if(this.mdvShow)this.mdvShow()},
-mdHide(){this.mdTapFlush();this.mdMqStop();mdVisible=false;['l','r'].forEach(k=>{if(mdLot.t[k])clearTimeout(mdLot.t[k]);mdLot.t[k]=null;mdLot[k]=0;this.mdLotShow(k==='l'?'L':'R',0)});if(mdPp.t){clearTimeout(mdPp.t);mdPp.t=null;this.mdLotShow('P',0)}mdS.sbId='';this.mdRelease(true);this.mdLvHide(true);if(this.mdaHide)this.mdaHide();if(this.mdvHide)this.mdvHide()},
+mdHide(){this.mdTapFlush();this.mdMqStop();mdVisible=false;if(MDC.spin)this.mdRotStop(true);['l','r'].forEach(k=>{if(mdLot.t[k])clearTimeout(mdLot.t[k]);mdLot.t[k]=null;mdLot[k]=0;this.mdLotShow(k==='l'?'L':'R',0)});if(mdPp.t){clearTimeout(mdPp.t);mdPp.t=null;this.mdLotShow('P',0)}mdS.sbId='';this.mdRelease(true);this.mdLvHide(true);if(this.mdaHide)this.mdaHide();if(this.mdvHide)this.mdvHide()},

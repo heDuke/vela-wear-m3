@@ -39,7 +39,9 @@ for(const device of Object.keys(independent.devices))for(const animation of ['ba
  // P2 PlayerScreen: settings row, volume level (arc on round, bar elsewhere), paused circle ring, 0 % start dot
  assert(player.includes('onclick="mdOutTap"')&&player.includes('onclick="mdMoreTap"')&&player.includes('class="md-lv {{mdLvCls}}"'),'media-player markup');
  assert(device==='round'?player.includes('/common/img/lv_ind.png'):player.includes('class="md-bar"')&&!player.includes('lv_ind'),'volume level: arc on round, bar elsewhere');
- for(const n of ['md_wqs','md_wq3','md_wqe','md_cq0','md_cqe','md_ring_t','md_cring_t','md_rdot','md_tdot','md_badge_down','md_set_off_24d'])assert(player.includes('/common/img/'+n+'.png')&&fs.existsSync(path.join(media,'common/img',n+'.png')),n);
+ const ringImgs=animation==='enhanced'?['md_wq0','md_wq3','md_ring_tc']:['md_wqs','md_wq3','md_wqe','md_ring_t'];
+ for(const n of [...ringImgs,'md_cq0','md_cqe','md_cring_t','md_rdot','md_tdot','md_badge_down','md_set_off_24d'])assert(player.includes('/common/img/'+n+'.png')&&fs.existsSync(path.join(media,'common/img',n+'.png')),n);
+ if(animation==='enhanced')assert(player.includes('class="md-rot"')&&player.includes('mdRotStart()'),'enhanced wavy ring rotation');
  assert(!player.includes('md_vol_up_24'),'media-settings must copy only the icons of the chosen variant');
  assert(/\.md-pdis \{background-color:#272629;border-color:#272629;\}/.test(player),'disabled container = onSurface 16 % over black');
  assert(/\.md-sbon \{background-color:#3B393D;border-color:#3B393D;\}/.test(player),'settings container = onSurface 24 % over black');
