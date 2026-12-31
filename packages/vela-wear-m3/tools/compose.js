@@ -489,7 +489,10 @@ function emitControl(node, ctx) {
   if (n === 'PresetRow') return '<list-item type="presets" class="preset-row"><div class="preset" for="{{presets}}" onclick="setProgress($item)"><text class="preset-text">{{$item}}%</text></div></list-item>';
   if (n === 'DemoTap') return '<div class="demo-tap" onclick="demoNext"></div>';
   if (n === 'MediaColumn') return emitMediaColumn(node, ctx);
-  if (n === 'MediaActions') return '\n<!-- #component media-actions {} -->\n';
+  if (n === 'MediaActions') {
+    const bk = node.args.back && (node.args.back.type === 'bool' ? node.args.back.value : textOf(node.args.back) === 'true');
+    return '\n<!-- #component media-actions {"back":"' + (bk ? 'true' : 'false') + '"} -->\n';
+  }
   if (n === 'MediaQueue') {
     const hd = node.args.header && node.args.header.type === 'bool' && node.args.header.value;
     return '\n<!-- #component media-queue {"header":"' + (hd ? 'true' : 'false') + '"} -->\n';
@@ -628,7 +631,7 @@ function emitMediaColumn(node, ctx) {
   const hasPlayer = kids.some(k => k.type === 'call' && k.name === 'PlayerScreen');
   ctx.inColumn = true;
   let h = hasPlayer ? '\n<!-- #component media-volume-level {} -->\n' : '';
-  h += '<scroll class="ml-scroll" scroll-y="true" onscroll="onScroll">\n<div class="ml-col">\n';
+  h += '<scroll id="mlScroll" class="ml-scroll" scroll-y="true" onscroll="onScroll">\n<div class="ml-col">\n';
   if (hasPlayer) h += '<div class="ml-screen">' + kids.filter(isScreen).map(k => emitControl(k, ctx)).join('') + '</div>\n';
   h += kids.filter(k => !isScreen(k)).map(k => emitControl(k, ctx)).join('');
   h += '<div class="ml-padb"></div>\n</div>\n</scroll>\n<!-- #include @wear/scrollind.tpl -->\n<!-- #include @wear/timetext.tpl -->\n';
@@ -641,6 +644,8 @@ function emitPlayer(node, inColumn) {
   const left = node.args.left ? textOf(node.args.left) : 'prev';
   const right = node.args.right ? textOf(node.args.right) : 'next';
   const bind = { marquee: marquee ? 'true' : 'false', left: "'" + left + "'", right: "'" + right + "'" };
+  if (node.args.settingsLeft) bind.settingsLeft = "'" + textOf(node.args.settingsLeft) + "'";
+  if (node.args.settingsRight) bind.settingsRight = "'" + textOf(node.args.settingsRight) + "'";
   if (inColumn) { bind.time = 'false'; bind.level = 'false'; }
   return '\n<!-- #component media-player ' + JSON.stringify(bind) + ' -->\n';
 }

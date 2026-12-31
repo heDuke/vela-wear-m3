@@ -41,7 +41,8 @@ for(const device of Object.keys(independent.devices))for(const animation of ['ba
  assert(device==='round'?player.includes('/common/img/lv_ind.png'):player.includes('class="md-bar"')&&!player.includes('lv_ind'),'volume level: arc on round, bar elsewhere');
  for(const n of ['md_wqs','md_wq3','md_wqe','md_cq0','md_cqe','md_ring_t','md_cring_t','md_rdot','md_tdot','md_badge_down','md_set_off_24d'])assert(player.includes('/common/img/'+n+'.png')&&fs.existsSync(path.join(media,'common/img',n+'.png')),n);
  assert(!player.includes('md_vol_up_24'),'media-settings must copy only the icons of the chosen variant');
- assert(/\.md-pdis \{background-color:rgba\(246,237,255,0\.16\)/.test(player),'disabled container = onSurface 16 %');
+ assert(/\.md-pdis \{background-color:#272629;border-color:#272629;\}/.test(player),'disabled container = onSurface 16 % over black');
+ assert(/\.md-sbon \{background-color:#3B393D;border-color:#3B393D;\}/.test(player),'settings container = onSurface 24 % over black');
  for(const img of fs.readFileSync(path.join(media,'pages/player/player.ux'),'utf8').match(/\/common\/img\/md_[A-Za-z0-9_]+\.png/g))assert(fs.existsSync(path.join(media,img)),img);
  // P3 VolumeScreen: Stepper keys with VolumeUp/Down (primary), rangeChanged hook, level arc on round / bar elsewhere,
  // DeviceButton (no icon on bands) or the "音量" label, @system.volume binding
@@ -62,7 +63,7 @@ for(const device of Object.keys(independent.devices))for(const animation of ['ba
  }
  // P4: one vertical scroll (player screen, then MediaActions + MediaQueue), IconToggleButton row, output picker,
  // press squish (sqPress) on Buttons / IconButtons, Lottie click frames for prev / next on enhanced only
- assert(player.includes('<scroll class="ml-scroll"')&&player.includes('class="ml-screen"')&&player.includes("onclick=\"maTap('like')\"")&&player.includes('onclick="mqTap($item.id)"'),'P4 player scroll column');
+ assert(player.includes('<scroll id="mlScroll" class="ml-scroll"')&&player.includes('class="ml-screen"')&&player.includes("onclick=\"maTap('like')\"")&&player.includes('onclick="mqTap($item.id)"'),'P4 player scroll column');
  assert(!/class="ml-screen">[\s\S]*?class="md-lv /.test(player),'volume level stays outside the scroll');
  for(const n of ['md_ma_liket_24','md_ma_liked_24','md_ma_shuf_24','md_ma_shuft_24','md_ma_rep_24','md_ma_rept_24','md_ma_rep1_24'])assert(player.includes('/common/img/'+n+'.png')&&fs.existsSync(path.join(media,'common/img',n+'.png')),n);
  assert(player.includes('/common/img/md_ma_queue_24.png')===!device.startsWith('band'),'Up next card icon only on watches');

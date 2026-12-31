@@ -232,7 +232,9 @@
   },
   "media-actions": {
     "template": "media-actions.tpl",
-    "defaults": {},
+    "defaults": {
+      "back": "false"
+    },
     "styles": [
       "media-list.css"
     ]

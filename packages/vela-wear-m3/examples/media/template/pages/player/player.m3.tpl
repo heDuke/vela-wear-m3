@@ -3,7 +3,7 @@ fun Player() {
   MediaColumn {
     PlayerScreen(marquee = true, left = "prev", right = "next")
     DemoTap()
-    MediaActions()
+    MediaActions(back = true)
     MediaQueue()
   }
 }
@@ -16,15 +16,16 @@ fun Player() {
 // header, like / shuffle / repeat (MediaActions), "接下来播放" card and the queue (MediaQueue). Shuffle reorders the
 // play order, repeat off / all / one decides what comes next, a queue tap plays that track, the card plays the next one.
 // Title tap cycles demo states: long title (marquee) / nothing playing / not connected / loading / back to normal.
-// Output button opens the VolumeScreen (pages/volume); more button switches the output icon headphones <-> watch.
+// Output button opens the VolumeScreen (pages/volume); more button scrolls down to actions & queue.
 const TRACKS=[{t:'Shooting Star',a:'STUPID GUYS',d:198},{t:'Blush（合作音乐人：Mylk）',a:'fusq',d:174},{t:'reflect me internet',a:'z²和DC Mizey',d:161},
  {t:'Simmer（feat. Riz La Vie）',a:'Riz La Vie',d:189},{t:'很长很长的歌曲标题会以跑马灯方式滚动显示',a:'示例歌手 · 一张名字也很长的示例专辑',d:200}]
-let built=false,simTimer=null,pos=0,track=0,playing=false,demo=0,watch=false,order=[0,1,2,3,4],shuffle=false,repeat='off'
+let built=false,simTimer=null,pos=0,track=0,playing=false,demo=0,outLock=false,order=[0,1,2,3,4],shuffle=false,repeat='off'
 const liked={}
 export default {
   private: { isHome: false },
-  onInit(){this.setLayout(this.mlLayout([$[H]],TRACKS.length));this.mdSetVolume(.5,false);this.load(0,false)},
-  pageShow(){this.mdShow();if(playing)this.sim()},
+  onInit(){this.setLayout(this.mlLayout([$[H]],TRACKS.length,{actions:true,back:true}));this.mdSetVolume(.5,false);this.load(0,false)},
+  pageShow(){outLock=false;this.syncOutput();this.mdShow();if(playing)this.sim()},
+  syncOutput(){const id=this.$app&&this.$app.$def&&this.$app.$def.mediaOutput;if(!id)return;this.mdSetOutput(id==='watch'?'watch':'headphones')},
   pageHide(){this.stopSim();this.mdHide()},
   // play order (shuffle keeps the current track first), next track by repeat mode (one: same, all: wrap, off: stop)
   at(){return order.indexOf(track)},
@@ -51,8 +52,9 @@ export default {
   mdOnPause(){playing=false;this.mdSetState('paused');this.stopSim()},
   mdOnPrev(){if(pos>3||this.prevOf()<0){pos=0;this.mdSetProgress(0);this.keys()}else this.load(this.prevOf(),true)},
   mdOnNext(){const n=this.nextOf(true);if(n>=0)this.load(n,true)},
-  mdOnOutput(){router.push({uri:'pages/volume'})},
-  mdOnMore(){watch=!watch;this.mdSetOutput(watch?'watch':'headphones')},
+  mdOnOutput(){if(outLock)return;outLock=true;router.push({uri:'pages/volume'})},
+  mdOnMore(){try{const el=this.$element('mlScroll');if(el)el.scrollTo({left:0,top:$[H],behavior:'smooth'})}catch(e){}},
+  maOnBack(){try{const el=this.$element('mlScroll');if(el)el.scrollTo({left:0,top:0,behavior:'smooth'})}catch(e){}},
   demoNext(){demo=(demo+1)%5
     if(demo===1)this.load(4,true)
     else if(demo===2){this.stopSim();this.mdSetState('none')}

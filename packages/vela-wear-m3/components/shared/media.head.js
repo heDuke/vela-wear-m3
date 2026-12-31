@@ -7,7 +7,7 @@ let mdRelTimer=null,mdMqTimer=null,mdVisible=false
 const mdLot={l:0,r:0,t:{},s:{}}
 // play / pause icon (enhanced, M3PlayPause): position 1 (pause) .. 7 (play), 0 = not painted yet
 const mdPp={pos:0,tgt:0,t:null}
-const mdS={press:'',playing:false,playOn:true,prevOn:true,nextOn:true,loading:false,q:0,f:0,rel:false,circ:null,rc:null,sn:0,out:'headphones',outPref:'headphones',vol:-1,setOn:true}
+const mdS={press:'',playing:false,playOn:true,prevOn:true,nextOn:true,loading:false,q:0,f:0,rel:false,circ:null,rc:null,sn:0,out:'headphones',outPref:'headphones',vol:-1,setOn:true,tx:0,ty:0,drag:false,sbId:'',sbX:0,sbY:0,sbDrag:false}
 // Point (px, ring box) at arc length s (dp) of the continuous ring R (MDC.rw wavy table / MDC.rc analytic circle)
 function mdRingPos(R,s){if(R.tab){const a=R.tab,u=Math.min(Math.max(s/R.d,0),a.length/2-1.0001),j=Math.floor(u),t=u-j
   return [a[2*j]+(a[2*j+2]-a[2*j])*t,a[2*j+1]+(a[2*j+3]-a[2*j+1])*t]}const an=-Math.PI/2+2*Math.PI*s/R.T;return [R.c0+R.r*Math.cos(an),R.c0+R.r*Math.sin(an)]}

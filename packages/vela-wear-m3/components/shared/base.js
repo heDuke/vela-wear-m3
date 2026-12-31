@@ -20,6 +20,7 @@
     return id
   },
   cleanup() {
+    const wasActive=active
     active=false
     this.stopClock()
     this.cancelPress()
@@ -35,11 +36,13 @@
     backTimer = scrollTimer = null
     horizontalControl = false
     if (this.clearConfirm) this.clearConfirm()
-    this.stopAnimator('spinAnim')
-    this.stopAnimator('morphAnim')
     if(this.stopLevel)this.stopLevel()
-    this.stopAnimator('buttonMorphAnim')
-    this.stopAnimator('checkAnim')
+    if(wasActive){
+      if(this.spinFrames)this.stopAnimator('spinAnim')
+      if(this.morphFrames)this.stopAnimator('morphAnim')
+      if(this.buttonMorphFrames)this.stopAnimator('buttonMorphAnim')
+      if(this.checkFrames&&this.cfIconOn&&!this.cfCheckRest)this.stopAnimator('checkAnim')
+    }
   },
   stopAnimator(id) {
     try { const el = this.$element(id); if (el) el.stop() } catch (e) {}

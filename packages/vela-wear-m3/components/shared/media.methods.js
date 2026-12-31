@@ -7,7 +7,7 @@
 // mdOnPrev() mdOnNext() mdOnSeek(seconds) mdOnOutput() mdOnMore(). Template handlers: mdPlayDown/mdPrevDown/
 // mdNextDown/mdUp/mdCancel, md*Tap.
 mdSetPlaying(b){mdS.playing=!!b;this.mdPaint()},
-mdSetLoading(b){mdS.loading=!!b;this.mdLoading=mdS.loading;this.mdPaint()},
+mdSetLoading(b){b=!!b;if(mdS.loading!==b){mdS.loading=b;this.mdRTr='';this.mdLoading=b}this.mdPaint()},
 mdSetEnabled(o){if(!o)return;['play','prev','next'].forEach(k=>{if(k in o)mdS[k+'On']=!!o[k]});if(mdS.press&&!mdS[mdS.press+'On'])this.mdRelease(true);this.mdPaint()},
 mdSetProgress(f){f=+f;if(!(f>=0))f=0;if(f>1)f=1;mdS.f=f
  // [perf] mdPct only feeds the circle ring's <progress>; the wavy ring repaints when its end moves by a pixel
@@ -25,7 +25,7 @@ mdRingPaint(){if(!MDC.rw)return;const c=!!mdS.circ,R=c?MDC.rc:MDC.rw,X=c?'mdC':'
  // [perf] JerryScript is slow: touch only the segments whose state changed, compare styles field by field
  const e=Math.max(f*T-h,h+.1),t=Math.max(f*T+h,1.5*R.g),Q=T/40,n=Math.min(39,Math.floor(e/Q+1e-9))+(e>=T-h?1:0)
  for(let i=Math.min(n,mdS.sn),m=Math.max(n,mdS.sn);i<m;i++)this[X+i]=i<n?'md-fi':'md-fo';mdS.sn=n
- const b=n===40?T-h:n?n*Q:h,rot=(p,q)=>{const dx=q[0]-p[0],dy=q[1]-p[1];return [Math.hypot(dx,dy),JSON.stringify({rotate:(Math.atan2(dy,dx)*180/Math.PI).toFixed(1)+'deg'})]}
+ const b=n===40?T-h:n?n*Q:h,rot=(p,q)=>{const dx=q[0]-p[0],dy=q[1]-p[1];return [Math.hypot(dx,dy),JSON.stringify({rotate:Math.round(Math.atan2(dy,dx)*180/Math.PI)+'deg'})]}
  // tail b..e: one rounded indicator bar along the chord (its round end is the indicator's end cap)
  const pb=mdRingPos(R,b),pe=mdRingPos(R,e),tb=rot(pb,pe)
  this.mdSt('mdTb',{left:Math.round(pb[0]-r)+'px',top:Math.round(pb[1]-r)+'px',width:Math.round(tb[0]+2*r)+'px',opacity:1,transform:tb[1]})
@@ -41,7 +41,7 @@ mdMfAt(now){const w=Math.sqrt(mdMf.k),t=(now-mdMf.t0)/1000,A=mdMf.m0-mdMf.tgt,B=
  mdMf.m=mdMf.tgt+(A+B*t)*e;mdMf.v=(B-w*(A+B*t))*e;if(Math.abs(mdMf.m-mdMf.tgt)<.01&&Math.abs(mdMf.v)<1){mdMf.m=mdMf.tgt;mdMf.v=0;return true}return false},
 mdMfTo(tgt,k,snap){const now=Date.now();if(mdMf.t){clearTimeout(mdMf.t);mdMf.t=null;this.mdMfAt(now)}
  if(snap){mdMf.m=tgt;mdMf.v=0}mdMf.m0=mdMf.m;mdMf.v0=mdMf.v;mdMf.tgt=tgt;mdMf.k=k;mdMf.t0=now
- const step=()=>{const done=snap||this.mdMfAt(Date.now());mdMf.t=done?null:setTimeout(step,16);const q=Math.round(mdMf.m*4);if(q!==mdMf.q){mdMf.q=q;this.mdPaint()}};step()},
+ const step=()=>{const done=snap||this.mdMfAt(Date.now());mdMf.t=done?null:setTimeout(step,16);const q=Math.round(mdMf.m*4);const relDone=tgt===1&&(done||q===4)&&mdS.rel&&!mdS.press;if(relDone){if(mdRelTimer){clearTimeout(mdRelTimer);mdRelTimer=null}mdS.rel=false;if(MDC.w)this.mdWidths('',false)}if(q!==mdMf.q||relDone){mdMf.q=q;this.mdPaint()}};step()},
 // visual state: shape (scallop while playing, circle while paused, pill while pressed), ring, icon and side colours
 mdPaint(){
  this.mdPaintSet()
@@ -83,7 +83,7 @@ mdWidths(id,grow){if(!MDC.w)return;const w=MDC.w[id||''],r=v=>Math.floor(Math.mi
  this.mdPut('mdLSt',side(0,this.mdLSt));this.mdPut('mdRSt',side(2,this.mdRSt));if(!MDC.vertical)this.mdPut('mdMSt',{width:w[1]+'px'})},
 mdPress(id){
  if(mdRelTimer){clearTimeout(mdRelTimer);mdRelTimer=null}
- mdS.press=id;mdS.rel=false;this.mdTr='md-tin';this.mdWidths(id,true)
+ mdS.press=id;mdS.rel=false;if(!mdS.loading&&this.mdRTr!=='md-rtr')this.mdRTr='md-rtr';this.mdTr='md-tin';this.mdWidths(id,true)
  if(MDC.pw)this.mdPut('mdPillSt',{width:(id==='play'?MDC.pw.play:MDC.vertical?MDC.pw['']:MDC.pw.side)+'px'})
  // the spring runs while paused too: a release that starts playback morphs pill -> scallop
  if(MDC.mf){mdMf.seq=MDC.vertical||id==='play'?0:3;this.mdMfTo(0,5600)}
@@ -93,14 +93,16 @@ mdRelease(now){
  if(MDC.pw)this.mdPut('mdPillSt',{width:MDC.pw['']+'px'})
  if(MDC.mf)this.mdMfTo(1,260,now)
  const done=()=>{mdRelTimer=null;mdS.rel=false;if(MDC.w)this.mdWidths('',false);this.mdPaint()}
- if(mdRelTimer)clearTimeout(mdRelTimer);if(now){done();return}mdRelTimer=setTimeout(done,450);this.mdPaint()},
-mdPlayDown(){if(mdS.playOn&&!mdS.loading)this.mdPress('play')},
-mdPrevDown(){if(mdS.prevOn&&MDC.l)this.mdPress('prev')},
-mdNextDown(){if(mdS.nextOn&&MDC.r)this.mdPress('next')},
+ if(mdRelTimer)clearTimeout(mdRelTimer);if(now){done();return}mdRelTimer=setTimeout(done,240);this.mdPaint()},
+mdPt(e){return e&&((e.touches&&e.touches[0])||(e.changedTouches&&e.changedTouches[0]))||null},
+mdTouch0(e){const t=this.mdPt(e);mdS.drag=false;if(t){mdS.tx=t.clientX;mdS.ty=t.clientY}},
+mdPlayDown(e){this.mdTouch0(e);if(mdS.playOn&&!mdS.loading)this.mdPress('play')},
+mdPrevDown(e){this.mdTouch0(e);if(mdS.prevOn&&MDC.l)this.mdPress('prev')},
+mdNextDown(e){this.mdTouch0(e);if(mdS.nextOn&&MDC.r)this.mdPress('next')},
 // the Lottie starts on release (Compose click = pointer up); Vela's onclick arrives ~250 ms after touchend
 mdUp(){const was=mdS.press;this.mdRelease(false);if(was==='prev'||was==='next')this.mdLotRun(was==='prev'?'l':'r')},
-mdCancel(){this.mdRelease(false)},
-mdPlayTap(){if(!mdS.playOn||mdS.loading)return;if(mdS.playing){if(this.mdOnPause)this.mdOnPause()}else if(this.mdOnPlay)this.mdOnPlay()},
+mdCancel(e){if(!mdS.press)return;const t=this.mdPt(e);if(t&&Math.hypot(t.clientX-mdS.tx,t.clientY-mdS.ty)<9)return;mdS.drag=true;this.mdRelease(false)},
+mdPlayTap(){if(mdS.drag){mdS.drag=false;return}if(!mdS.playOn||mdS.loading)return;if(mdS.playing){if(this.mdOnPause)this.mdOnPause()}else if(this.mdOnPlay)this.mdOnPlay()},
 // AnimatedMediaButton: each click restarts lottieAnimatable.animate() from frame 0 (500 ms); here 9 frames x 50 ms,
 // indexed by wall clock so a busy JS thread skips frames instead of stretching the animation
 mdLotRun(k){const s=k==='l'?MDC.l:MDC.r;if(!s||!s.lot)return;if(mdLot.t[k])clearTimeout(mdLot.t[k]);mdLot[k]=0
@@ -114,24 +116,24 @@ mdSideTap(s,on,named){if(!s||!on)return;const run=()=>{if(s.seek){if(this.mdOnSe
  if(!s.lot){run();return}this.mdTapFlush();mdS.tapFn=run;mdS.tapT=setTimeout(()=>this.mdTapFlush(),MDC.tapDefer)},
 // run a deferred key callback now (a second tap, page hide): every tap still reaches the page, in order
 mdTapFlush(){if(mdS.tapT)clearTimeout(mdS.tapT);mdS.tapT=null;const f=mdS.tapFn;mdS.tapFn=null;if(f)f()},
-mdPrevTap(){this.mdSideTap(MDC.l,mdS.prevOn,'mdOnPrev')},
-mdNextTap(){this.mdSideTap(MDC.r,mdS.nextOn,'mdOnNext')},
+mdPrevTap(){if(mdS.drag){mdS.drag=false;return}this.mdSideTap(MDC.l,mdS.prevOn,'mdOnPrev')},
+mdNextTap(){if(mdS.drag){mdS.drag=false;return}this.mdSideTap(MDC.r,mdS.nextOn,'mdOnNext')},
 // MediaInfo: title + artist, ellipsis + 8dp right fade when overflowing; optional MarqueeText (64dp/s, 4s pause, 96dp gap)
 mdSetMeta(title,artist){this.mdTitle=title||'';this.mdArtist=artist||'';this.mdInfo='ready';this.mdMeasure()},
 mdSetInfo(mode,text){this.mdInfo=mode;if(text)this.mdNoneText=text;this.mdMeasure()},
 mdMeasure(){if(!MDC.info)return;const I=MDC.info,ready=this.mdInfo==='ready'
  const over=ready&&mdTextW(this.mdTitle,I.fs,true)>I.tw,aover=ready&&mdTextW(this.mdArtist,I.afs,false)>I.aw
- this.mdAOver=aover;this.mdMqStop();this.mdMq=false;this.mdOver=over;if(over&&I.marquee){this.mdMq=true;this.mdMqArm()}},
+ this.mdAOver=aover;this.mdMqStop();const mq=!!(over&&I.marquee);this.mdMq=mq;this.mdMqCls=mq?'md-fi':'md-fo';this.mdTtCls=mq?'md-fo':'md-fi';this.mdOver=over;if(mq)this.mdMqArm()},
 mdMqArm(){if(mdMqTimer)clearTimeout(mdMqTimer);mdMqTimer=null;if(!mdVisible||!this.mdMq)return
  mdMqTimer=setTimeout(()=>{try{const el=this.$element('mdMarquee');if(el)el.stop()}catch(e){}
   mdMqTimer=setTimeout(()=>{mdMqTimer=null;try{const el=this.$element('mdMarquee');if(el)el.start()}catch(e){}},MDC.info.pause)},34)},
-mdMqStop(){if(mdMqTimer)clearTimeout(mdMqTimer);mdMqTimer=null;try{const el=this.$element('mdMarquee');if(el)el.stop()}catch(e){}},
+mdMqStop(){if(mdMqTimer)clearTimeout(mdMqTimer);mdMqTimer=null;if(!mdVisible||!this.mdMq)return;try{const el=this.$element('mdMarquee');if(el)el.stop()}catch(e){}},
 mdMqBounce(){this.mdMqStop();this.mdMqArm()},
 // ---- settings row (MediaPlayerTestCase: VolumeButtonWithBadge + SettingsButton(MoreVert)) --------------------------
 // Output icon: headphones / watch speaker when connected, media_output_off (no badge) for 'none'. Badge / volume icon:
 // VolumeMute at the minimum, VolumeDown below the maximum, VolumeUp at the maximum or when unknown.
 mdSetOutput(kind){mdS.out=kind==='watch'||kind==='none'?kind:'headphones';if(kind!=='none')mdS.outPref=mdS.out;this.mdPaintSet()},
-mdSetSettingsEnabled(b){mdS.setOn=!!b;this.mdPaintSet()},
+mdSetSettingsEnabled(b){mdS.setOn=!!b;if(!mdS.setOn&&(this.pressId==='mdOut'||this.pressId==='mdMore')){mdS.sbId='';this.cancelPress()}this.mdPaintSet()},
 mdSetVolume(v,show){v=+v;if(!(v>=0))v=0;if(v>1)v=1;mdS.vol=v;this.mdPaintSet();if(!MDC.lv)return
  if(show)this.mdLvShow();else if(this.mdLvLive())this.mdLvTo(v,false)},
 mdPaintSet(){const T=MDC.set;if(!T)return;const on=mdS.setOn,k=on?'on':'off',v=mdS.vol,lvl=v<0||v>=.995?'up':v<=.005?'mute':'down'
@@ -139,9 +141,11 @@ mdPaintSet(){const T=MDC.set;if(!T)return;const on=mdS.setOn,k=on?'on':'off',v=m
  if(T.out){oi=T.out[mdS.out][k];b=mdS.out==='none'?'':T.badge[lvl][on?0:1]}else if(T.vol)oi=T.vol[lvl][k]
  if(this.mdOutIc!==oi)this.mdOutIc=oi;if(this.mdBadge!==b)this.mdBadge=b;const mi=T.more[k];if(this.mdMoreIc!==mi)this.mdMoreIc=mi},
 // press squish (IconButton animatedShapes: CornerFull -> shapes.small); disabled keys ignore the touch
-mdSbDown(id){if(mdS.setOn&&MDC.set)this.sqPress(id,MDC.set.r,MDC.set.rp)},
-mdOutTap(){if(mdS.setOn&&this.mdOnOutput)this.mdOnOutput()},
-mdMoreTap(){if(mdS.setOn&&this.mdOnMore)this.mdOnMore()},
+mdSbDown(id,e){mdS.sbDrag=false;const t=this.mdPt(e);if(t){mdS.sbX=t.clientX;mdS.sbY=t.clientY}if(mdS.setOn&&MDC.set){mdS.sbId=id;this.sqPress(id,MDC.set.r,MDC.set.rp)}},
+mdSbMove(e){if(!mdS.sbId)return;const t=this.mdPt(e);if(t&&Math.hypot(t.clientX-mdS.sbX,t.clientY-mdS.sbY)<9)return;mdS.sbDrag=true;mdS.sbId='';this.cancelPress()},
+mdSbUp(id){mdS.sbId='';this.release(id)},
+mdOutTap(){if(mdS.sbDrag){mdS.sbDrag=false;return}if(mdS.setOn&&this.mdOnOutput)this.mdOnOutput()},
+mdMoreTap(){if(mdS.sbDrag){mdS.sbDrag=false;return}if(mdS.setOn&&this.mdOnMore)this.mdOnMore()},
 // ---- volume level indicator (VolumeLevelIndicator: arc on round, straight bar elsewhere) ---------------------------
 // Each event shows it for 2500 ms (a new event restarts the delay, collectLatest); fadeIn fastEffects (178 ms),
 // fadeOut slowEffects (412 ms) as opacity transitions. While visible (or fading out) value changes tween 500 ms;
@@ -181,9 +185,9 @@ mdLvPaint(f){const L=MDC.lv
 // playing / paused: media ready, keys and settings enabled; loading: placeholders + loading ring; none: "未在播放"
 // (connected, no media); disconnected: golden notconnected = "未在播放", every key disabled, output off, no badge.
 mdSetState(st){const on=st!=='disconnected'
- if(MDC.ic){this.mdSetLoading(st==='loading');if(st==='playing'||st==='paused')this.mdSetPlaying(st==='playing');else if(!on)this.mdSetPlaying(false)}
+ if(MDC.ic){const ld=st==='loading';if(st==='playing'||st==='paused')mdS.playing=st==='playing';else if(!on||ld)mdS.playing=false;this.mdSetLoading(ld)}
  this.mdSetEnabled(on?{play:true}:{play:false,prev:false,next:false})
  if(st==='loading')this.mdSetInfo('loading');else if(st==='none'||!on){this.mdSetInfo('none');this.mdSetProgress(0)}else if(this.mdInfo!=='ready')this.mdSetInfo('ready')
- if(MDC.set){mdS.setOn=on;this.mdSetOutput(on?mdS.outPref:'none')}},
+ if(MDC.set){mdS.setOn=on;if(!on&&(this.pressId==='mdOut'||this.pressId==='mdMore')){mdS.sbId='';this.cancelPress()}this.mdSetOutput(on?mdS.outPref:'none')}},
 mdShow(){mdVisible=true;this.mdPaint();if(this.mdMq)this.mdMqArm();if(this.mdaShow)this.mdaShow();if(this.mdvShow)this.mdvShow()},
-mdHide(){this.mdTapFlush();mdVisible=false;['l','r'].forEach(k=>{if(mdLot.t[k])clearTimeout(mdLot.t[k]);mdLot.t[k]=null;mdLot[k]=0});this.mdMqStop();this.mdRelease(true);this.mdLvHide(true);if(this.mdaHide)this.mdaHide();if(this.mdvHide)this.mdvHide()},
+mdHide(){this.mdTapFlush();this.mdMqStop();mdVisible=false;['l','r'].forEach(k=>{if(mdLot.t[k])clearTimeout(mdLot.t[k]);mdLot.t[k]=null;mdLot[k]=0;this.mdLotShow(k==='l'?'L':'R',0)});if(mdPp.t){clearTimeout(mdPp.t);mdPp.t=null;this.mdLotShow('P',0)}mdS.sbId='';this.mdRelease(true);this.mdLvHide(true);if(this.mdaHide)this.mdaHide();if(this.mdvHide)this.mdvHide()},

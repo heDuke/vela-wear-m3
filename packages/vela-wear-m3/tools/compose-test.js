@@ -105,7 +105,7 @@ fun Player() {
 <script>
 export default { private: { isHome: false }, demoNext(){} }
 </script>`);
-assert(media3.includes('<scroll class="ml-scroll"') && media3.includes('#component media-actions') && media3.includes('"header":"true"'), media3);
+assert(media3.includes('<scroll id="mlScroll" class="ml-scroll"') && media3.includes('#component media-actions') && media3.includes('"header":"true"'), media3);
 assert(media3.includes('"time":"false"') && media3.includes('"level":"false"') && media3.includes('#component media-volume-level'), 'player inside MediaColumn drops its TimeText / level');
 assert(media3.includes('media-list.methods.js') || media3.includes('maTap('), 'media-list pack injected');
 assert((media3.match(/timetext\.tpl/g) || []).length === 1, 'one TimeText');

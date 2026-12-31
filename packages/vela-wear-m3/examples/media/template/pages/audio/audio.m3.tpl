@@ -1,6 +1,6 @@
 <template>
 fun Audio() {
-  PlayerScreen(left = "back5", right = "fwd5")
+  PlayerScreen(left = "back5", right = "fwd5", settingsRight = "none")
 }
 </template>
 <script>

@@ -2,9 +2,9 @@
 <div class="md-info">
 <div class="md-tl" if="{{mdInfo==='ready'}}">
 <!-- #if mdInf.marquee -->
-<marquee id="mdMarquee" class="md-mq" if="{{mdMq}}" scrollamount="$[JSON.parse(mdJs()).info.amt]" text-offset="$[JSON.parse(mdJs()).info.gap]" onbounce="mdMqBounce">{{mdTitle}}</marquee>
-<text class="md-tt" if="{{!mdMq}}">{{mdTitle}}</text>
-<image class="md-fl" if="{{mdMq}}" src="/common/img/md_fade_l.png"></image>
+<marquee id="mdMarquee" class="md-mq {{mdMqCls}}" scrollamount="$[JSON.parse(mdJs()).info.amt]" text-offset="$[JSON.parse(mdJs()).info.gap]" onbounce="mdMqBounce">{{mdTitle}}</marquee>
+<text class="md-tt {{mdTtCls}}">{{mdTitle}}</text>
+<image class="md-fl {{mdMqCls}}" src="/common/img/md_fade_l.png"></image>
 <!-- #else -->
 <text class="md-tt">{{mdTitle}}</text>
 <!-- #endif -->
